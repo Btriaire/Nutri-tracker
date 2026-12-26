@@ -1,3 +1,4 @@
+import { isIsoDate } from "@/app/lib/pause";
 import { getSession } from "@/app/lib/session";
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
@@ -12,13 +13,13 @@ export async function POST(req: NextRequest) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const USER = session.userId;
-  const body = await req.json() as { date?: string; sleepMinutes?: number };
+  const body = await req.json().catch(() => null) as { date?: string; sleepMinutes?: number } | null;
 
-  if (!body.date || !/^\d{4}-\d{2}-\d{2}$/.test(body.date))
+  if (!body || !isIsoDate(body.date))
     return NextResponse.json({ error: "Invalid date" }, { status: 400 });
 
   const min = Math.round(body.sleepMinutes ?? 0);
-  if (min < 1 || min > 1440)
+  if (!(min >= 1 && min <= 1440)) // refuse aussi NaN
     return NextResponse.json({ error: "Invalid sleepMinutes" }, { status: 400 });
 
   const db = getAdminFirestore();

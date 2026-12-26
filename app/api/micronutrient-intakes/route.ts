@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+import { isIsoDate } from "@/app/lib/pause";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
@@ -16,6 +17,8 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const date = searchParams.get("date") || format(new Date(), "yyyy-MM-dd");
+
+  if (!isIsoDate(date)) return NextResponse.json({ error: "Invalid date" }, { status: 400 });
 
   try {
     const db = getAdminFirestore();
@@ -42,7 +45,7 @@ export async function POST(req: NextRequest) {
     const source = body.source as string | undefined;
     const time = body.time as string | undefined;
 
-    if (!date || !code || amount === undefined || !unit) {
+    if (!isIsoDate(date) || !code || !Number.isFinite(amount) || !unit) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 

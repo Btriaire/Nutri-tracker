@@ -193,9 +193,9 @@ export async function POST(req: NextRequest) {
 
     // Drop any hallucinated reference key the model might invent
     const validRefs = new Set<string>(REFERENCE_KEYS);
-    const findings = (Array.isArray(parsed.findings) ? parsed.findings : []).map(f => ({
+    const findings = (Array.isArray(parsed.findings) ? parsed.findings : []).map(({ source, ...f }) => ({
       ...f,
-      ...(f.source && validRefs.has(f.source) ? { source: f.source } : {}),
+      ...(source && validRefs.has(source) ? { source } : {}),
     }));
 
     const analysis: FaceScanAnalysis = {

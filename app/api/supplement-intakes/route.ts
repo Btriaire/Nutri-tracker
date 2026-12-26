@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+import { isIsoDate } from "@/app/lib/pause";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
@@ -16,6 +17,7 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const date = searchParams.get("date") || format(new Date(), "yyyy-MM-dd");
+  if (!isIsoDate(date)) return NextResponse.json({ error: "Invalid date" }, { status: 400 });
 
   try {
     const db = getAdminFirestore();
@@ -37,13 +39,14 @@ export async function POST(req: NextRequest) {
     const body = await req.json() as Partial<SupplementIntake>;
     const { date, supplementId, supplementName, time, moment } = body;
 
-    if (!date || !supplementId || !supplementName || !time) {
+    if (!isIsoDate(date) || !supplementId || !supplementName || !time) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
     const db = getAdminFirestore();
     const docRef = db.collection(`users/${USER}/supplementLogs`).doc(date);
-    const snap = await docRef.get();
+    return await db.runTransaction(async (tx) => {
+    const snap = await tx.get(docRef);
     const log = snap.exists ? (snap.data() as SupplementLog) : { date, intakes: [] };
 
     const intake: SupplementIntake = {
@@ -59,9 +62,10 @@ export async function POST(req: NextRequest) {
 
     log.intakes.push(intake);
     log.updatedAt = Timestamp.now();
-    await docRef.set(log);
+    tx.set(docRef, log);
 
     return NextResponse.json({ intake, log }, { status: 201 });
+    });
   } catch (e) {
     console.error("[supplement-intakes POST]", e);
     return NextResponse.json({ error: "Failed to log intake" }, { status: 500 });
@@ -77,13 +81,14 @@ export async function PATCH(req: NextRequest) {
     const body = await req.json() as Partial<SupplementIntake> & { intakeId?: string };
     const { date, intakeId, time, moment } = body;
 
-    if (!date || !intakeId || !time) {
+    if (!isIsoDate(date) || !intakeId || !time) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
     const db = getAdminFirestore();
     const docRef = db.collection(`users/${USER}/supplementLogs`).doc(date);
-    const snap = await docRef.get();
+    return await db.runTransaction(async (tx) => {
+    const snap = await tx.get(docRef);
 
     if (!snap.exists) {
       return NextResponse.json({ error: "Log not found" }, { status: 404 });
@@ -109,9 +114,10 @@ export async function PATCH(req: NextRequest) {
     log.intakes[idx] = updated;
 
     log.updatedAt = Timestamp.now();
-    await docRef.set(log);
+    tx.set(docRef, log);
 
     return NextResponse.json({ intake: log.intakes[idx], log });
+    });
   } catch (e) {
     console.error("[supplement-intakes PATCH]", e);
     return NextResponse.json({ error: "Failed to update intake" }, { status: 500 });
@@ -128,13 +134,14 @@ export async function DELETE(req: NextRequest) {
     const date = searchParams.get("date");
     const intakeId = searchParams.get("intakeId");
 
-    if (!date || !intakeId) {
+    if (!isIsoDate(date) || !intakeId) {
       return NextResponse.json({ error: "Missing date or intakeId" }, { status: 400 });
     }
 
     const db = getAdminFirestore();
     const docRef = db.collection(`users/${USER}/supplementLogs`).doc(date);
-    const snap = await docRef.get();
+    return await db.runTransaction(async (tx) => {
+    const snap = await tx.get(docRef);
 
     if (!snap.exists) {
       return NextResponse.json({ error: "Log not found" }, { status: 404 });
@@ -143,9 +150,10 @@ export async function DELETE(req: NextRequest) {
     const log = snap.data() as SupplementLog;
     log.intakes = log.intakes.filter(i => i.id !== intakeId);
     log.updatedAt = Timestamp.now();
-    await docRef.set(log);
+    tx.set(docRef, log);
 
     return NextResponse.json({ log });
+    });
   } catch (e) {
     console.error("[supplement-intakes DELETE]", e);
     return NextResponse.json({ error: "Failed to delete intake" }, { status: 500 });

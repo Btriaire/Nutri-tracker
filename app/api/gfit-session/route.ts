@@ -1,3 +1,4 @@
+import { isIsoDate } from "@/app/lib/pause";
 import { getSession } from "@/app/lib/session";
 import { NextRequest, NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
@@ -17,14 +18,14 @@ export async function PATCH(req: NextRequest) {
   catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
 
   const { date, sessionId } = body;
-  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !sessionId)
+  if (!isIsoDate(date) || typeof sessionId !== "string" || !sessionId)
     return NextResponse.json({ error: "Missing/invalid date or sessionId" }, { status: 400 });
 
-  // Build dot-notation update object — only include defined fields
+  // Objet imbrique + merge : une cle avec un point ("a.b") reste une seule cle.
   const update: Record<string, unknown> = {};
-  if (body.name        !== undefined) update[`sessionEdits.${sessionId}.name`]        = body.name;
-  if (body.calories    !== undefined) update[`sessionEdits.${sessionId}.calories`]    = body.calories ?? FieldValue.delete();
-  if (body.durationMin !== undefined) update[`sessionEdits.${sessionId}.durationMin`] = body.durationMin;
+  if (body.name        !== undefined) update.name        = body.name;
+  if (body.calories    !== undefined) update.calories    = body.calories ?? FieldValue.delete();
+  if (body.durationMin !== undefined) update.durationMin = body.durationMin;
 
   if (Object.keys(update).length === 0)
     return NextResponse.json({ error: "Nothing to update" }, { status: 400 });
@@ -32,13 +33,7 @@ export async function PATCH(req: NextRequest) {
   const db  = getAdminFirestore();
   const ref = db.doc(`users/${USER}/fitnessData/${date}`);
 
-  try {
-    await ref.update(update);
-  } catch {
-    // Document might not exist yet — create it
-    await ref.set({ date, sessionEdits: { [sessionId]: {} } }, { merge: true });
-    await ref.update(update);
-  }
+  await ref.set({ date, sessionEdits: { [sessionId]: update } }, { merge: true });
 
   return NextResponse.json({ ok: true });
 }

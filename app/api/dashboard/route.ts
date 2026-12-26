@@ -1,3 +1,4 @@
+import { isIsoDate } from "@/app/lib/pause";
 import { NextRequest, NextResponse } from "next/server";
 import { format } from "date-fns";
 import { getSession } from "@/app/lib/session";
@@ -13,6 +14,7 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const date = searchParams.get("date") ?? format(new Date(), "yyyy-MM-dd");
+  if (!isIsoDate(date)) return NextResponse.json({ error: "Invalid date" }, { status: 400 });
 
   const db = getAdminFirestore();
   const userId = session.userId;

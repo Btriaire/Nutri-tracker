@@ -8,11 +8,11 @@ import type { SavedMeal, SavedMealEntry, FoodNutrition } from "@/app/lib/types";
 function sumNutrition(entries: SavedMealEntry[]): FoodNutrition {
   return entries.reduce<FoodNutrition>(
     (acc, e) => ({
-      calories:   acc.calories   + e.nutrition.calories,
-      proteinG:   acc.proteinG   + e.nutrition.proteinG,
-      carbsG:     acc.carbsG     + e.nutrition.carbsG,
-      fatG:       acc.fatG       + e.nutrition.fatG,
-      fiberG:     acc.fiberG     + e.nutrition.fiberG,
+      calories:   acc.calories   + (e.nutrition?.calories ?? 0),
+      proteinG:   acc.proteinG   + (e.nutrition?.proteinG ?? 0),
+      carbsG:     acc.carbsG     + (e.nutrition?.carbsG ?? 0),
+      fatG:       acc.fatG       + (e.nutrition?.fatG ?? 0),
+      fiberG:     acc.fiberG     + (e.nutrition?.fiberG ?? 0),
     }),
     { calories: 0, proteinG: 0, carbsG: 0, fatG: 0, fiberG: 0 },
   );

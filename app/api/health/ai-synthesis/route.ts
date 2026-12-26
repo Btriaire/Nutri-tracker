@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import { isIsoDate } from "@/app/lib/pause";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
@@ -62,7 +63,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { date } = body;
-  if (!date) return NextResponse.json({ error: "date required" }, { status: 400 });
+  if (!isIsoDate(date)) return NextResponse.json({ error: "date required" }, { status: 400 });
 
   const db      = getAdminFirestore();
   const userId  = session.userId;

@@ -1,3 +1,4 @@
+import { isIsoDate } from "@/app/lib/pause";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getTokens, activityLabel, fetchGlucoseReadings } from "@/app/lib/google-fit";
@@ -21,7 +22,7 @@ export async function POST(req: NextRequest) {
   if (!USER) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { from, to } = await req.json() as { from: string; to: string };
-  if (!from || !to) return NextResponse.json({ error: "from and to required" }, { status: 400 });
+  if (!isIsoDate(from) || !isIsoDate(to)) return NextResponse.json({ error: "from and to required" }, { status: 400 });
 
   const tokens = await getTokens(USER);
   if (!tokens) return NextResponse.json({ error: "Not connected" }, { status: 400 });

@@ -438,8 +438,10 @@ export default function ActivityCategoryPicker({
                       {/* Star toggle */}
                       <button
                         type="button"
+                        aria-label="Favori"
+                        aria-pressed={isFav}
                         onClick={ev => { ev.stopPropagation(); onToggleFav(e.id); }}
-                        className="w-8 h-8 flex-shrink-0 flex items-center justify-center rounded-xl transition-all"
+                        className="w-11 h-11 flex-shrink-0 flex items-center justify-center rounded-xl transition-all"
                         style={{
                           background: isFav ? `color-mix(in srgb, ${activeCat.c1} 13%, transparent)` : "var(--layer-1)",
                           border: `1px solid ${isFav ? alpha(activeCat.c1, 25) : "var(--layer-2)"}`,

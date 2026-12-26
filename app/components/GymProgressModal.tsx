@@ -116,7 +116,7 @@ export default function GymProgressModal({ onClose }: Props) {
             <p className="text-[14px] font-semibold" style={{ color: "var(--text-primary)" }}>Progression salle</p>
             <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>90 derniers jours</p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+          <button type="button" aria-label="Fermer" onClick={onClose} className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0"
             style={{ background: "var(--layer-2)", color: "var(--text-muted)" }}><IconX size={15} /></button>
         </div>
 

@@ -1,3 +1,4 @@
+import { isIsoDate } from "@/app/lib/pause";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
@@ -18,7 +19,7 @@ export async function GET(req: NextRequest) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const date = req.nextUrl.searchParams.get("date") ?? "";
-  if (!date) return NextResponse.json({ session: null });
+  if (!isIsoDate(date)) return NextResponse.json({ session: null });
 
   const db   = getAdminFirestore();
   const snap = await db.doc(`users/${session.userId}/fastingLog/${date}`).get();
@@ -37,6 +38,7 @@ export async function POST(req: NextRequest) {
     startedAtMs?:  number;   // optional custom start time (ms)
   };
   const { date, action, durationH = 16, startedAtMs } = body;
+  if (!isIsoDate(date)) return NextResponse.json({ error: "Invalid date" }, { status: 400 });
 
   const db  = getAdminFirestore();
   const ref = db.doc(`users/${session.userId}/fastingLog/${date}`);

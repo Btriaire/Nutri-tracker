@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import { isIsoDate } from "@/app/lib/pause";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
@@ -33,7 +34,7 @@ export async function GET(req: NextRequest) {
   const USER = session.userId;
 
   const date = req.nextUrl.searchParams.get("date");
-  if (!date) return NextResponse.json({ error: "date required" }, { status: 400 });
+  if (!isIsoDate(date)) return NextResponse.json({ error: "date required" }, { status: 400 });
 
   const db    = getAdminFirestore();
   const snap  = await db.doc(`users/${USER}/dayPhotos/${date}`).get();
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
   catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
 
   const { date, dataUrl } = body;
-  if (!date || !dataUrl) return NextResponse.json({ error: "date + dataUrl required" }, { status: 400 });
+  if (!isIsoDate(date) || typeof dataUrl !== "string" || !dataUrl) return NextResponse.json({ error: "date + dataUrl required" }, { status: 400 });
 
   const db   = getAdminFirestore();
   const ref  = db.doc(`users/${USER}/dayPhotos/${date}`);
@@ -105,7 +106,7 @@ export async function DELETE(req: NextRequest) {
   catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
 
   const { date, photoId } = body;
-  if (!date || !photoId) return NextResponse.json({ error: "date + photoId required" }, { status: 400 });
+  if (!isIsoDate(date) || !photoId) return NextResponse.json({ error: "date + photoId required" }, { status: 400 });
 
   const db   = getAdminFirestore();
   const ref  = db.doc(`users/${USER}/dayPhotos/${date}`);
