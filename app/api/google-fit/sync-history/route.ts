@@ -1,11 +1,11 @@
+import { onlyKnown } from "@/app/lib/keep-known";
 import { getSession } from "@/app/lib/session";
 import { NextRequest, NextResponse } from "next/server";
-import { getTokens, activityLabel, fetchGlucoseReadings } from "@/app/lib/google-fit";
+import { getTokens, activityLabel, fetchGlucoseReadings, mergeGlucoseDay } from "@/app/lib/google-fit";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
 import { format, subDays } from "date-fns";
-import type { GlucoseDay, GlucoseReading } from "@/app/lib/types";
-import { mergeReadings } from "@/app/lib/glucose";
+import type { GlucoseReading } from "@/app/lib/types";
 
 export const maxDuration = 60;
 
@@ -194,7 +194,7 @@ export async function POST(req: NextRequest) {
     const ref = db.doc(`users/${USER}/fitnessData/${date}`);
     batch.set(ref, {
       date,
-      googleFit: {
+      googleFit: onlyKnown({
         steps,
         activeCaloriesBurned: calories,
         activeMinutes:       activeMins,
@@ -203,7 +203,7 @@ export async function POST(req: NextRequest) {
         sleepMinutes:        sleep && sleep > 0 ? sleep : null,
         sessions,
         syncedAt:            FieldValue.serverTimestamp(),
-      },
+      }, ["steps", "activeCaloriesBurned", "activeMinutes"]),
     }, { merge: true });
     opCount++;
 
@@ -232,9 +232,7 @@ export async function POST(req: NextRequest) {
   if (opCount > 0) await batch.commit();
 
   for (const [date, incoming] of Object.entries(glucoseByDate)) {
-    const ref = db.doc(`users/${USER}/glucoseLog/${date}`);
-    const existing = (await ref.get()).data() as GlucoseDay | undefined;
-    await ref.set({ date, readings: mergeReadings(existing?.readings ?? [], incoming), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    await mergeGlucoseDay(USER, date, incoming);
   }
 
   return NextResponse.json({ ok: true, days: written });

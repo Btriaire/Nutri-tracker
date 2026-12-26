@@ -1,3 +1,4 @@
+import { onlyKnown } from "@/app/lib/keep-known";
 import { getAdminFirestore } from "./firebase-admin";
 import { encrypt, decrypt } from "./oauth";
 import { FieldValue } from "firebase-admin/firestore";
@@ -245,7 +246,7 @@ export async function syncRange(userId: string, from: string, to: string): Promi
       const ref = db.doc(`users/${userId}/fitnessData/${day.date}`);
       batch.set(ref, {
         date: day.date,
-        withings: {
+        withings: onlyKnown({
           weightKg:     day.weightKg,
           bodyFatPct:   day.bodyFatPct,
           bmi:          day.bmi,
@@ -261,7 +262,7 @@ export async function syncRange(userId: string, from: string, to: string): Promi
           diastolicBP:  day.diastolicBP  ?? null,
           measuredAt:   day.measuredAt ? new Date(day.measuredAt) : null,
           syncedAt:     ts,
-        },
+        }),
       }, { merge: true });
       written++;
     }
@@ -307,7 +308,7 @@ export async function syncRange(userId: string, from: string, to: string): Promi
       const ref = db.doc(`users/${userId}/fitnessData/${s.date}`);
       batch.set(ref, {
         date: s.date,
-        withingsSleep: {
+        withingsSleep: onlyKnown({
           totalSleepSec: s.totalSleepSec,
           deepSleepSec:  s.deepSleepSec,
           lightSleepSec: s.lightSleepSec,
@@ -317,7 +318,7 @@ export async function syncRange(userId: string, from: string, to: string): Promi
           snoringSec:    s.snoringSec,
           wakeupCount:   s.wakeupCount,
           syncedAt:      ts,
-        },
+        }),
       }, { merge: true });
     }
     await batch.commit();
@@ -334,7 +335,7 @@ export async function syncRange(userId: string, from: string, to: string): Promi
         const ref = db.doc(`users/${userId}/fitnessData/${a.date}`);
         batch.set(ref, {
           date: a.date,
-          withingsActivity: {
+          withingsActivity: onlyKnown({
             steps:           a.steps,
             distanceM:       a.distanceM,
             activeCalories:  a.activeCalories,
@@ -344,7 +345,7 @@ export async function syncRange(userId: string, from: string, to: string): Promi
             intenseMinutes:  a.intenseMinutes,
             hrAvg:           a.hrAvg,
             syncedAt:        ts,
-          },
+          }),
         }, { merge: true });
       }
       await batch.commit();

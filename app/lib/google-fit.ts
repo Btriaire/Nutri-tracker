@@ -1,3 +1,4 @@
+import { onlyKnown } from "@/app/lib/keep-known";
 import { getAdminFirestore } from "./firebase-admin";
 import { encrypt, decrypt } from "./oauth";
 import { FieldValue } from "firebase-admin/firestore";
@@ -754,15 +755,22 @@ function parseGlucosePoints(points: GoogleFitSleepPoint[] | undefined): GlucoseG
 
 // Lecture puis fusion (pas arrayUnion) pour dedupliquer par (horodatage, source) : un capteur CGM peut renvoyer une
 // lecture deja connue avec un flottant legerement different d'un sync a l'autre.
-async function writeGlucose(userId: string, date: string, data: GlucoseGoogleFitReading[]): Promise<number> {
-  const ref = getAdminFirestore().doc(`users/${userId}/glucoseLog/${date}`);
-  const existing = (await ref.get()).data() as GlucoseDay | undefined;
-  const incoming: GlucoseReading[] = data.map((r) => ({
+/** Fusionne des lectures dans le jour, en transaction : deux synchronisations simultanees n'en perdent aucune. */
+export async function mergeGlucoseDay(userId: string, date: string, incoming: GlucoseReading[]): Promise<number> {
+  const db = getAdminFirestore();
+  const ref = db.doc(`users/${userId}/glucoseLog/${date}`);
+  return db.runTransaction(async (tx) => {
+    const existing = (await tx.get(ref)).data() as GlucoseDay | undefined;
+    const readings = mergeReadings(existing?.readings ?? [], incoming);
+    tx.set(ref, { date, readings, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    return readings.length;
+  });
+}
+
+function writeGlucose(userId: string, date: string, data: GlucoseGoogleFitReading[]): Promise<number> {
+  return mergeGlucoseDay(userId, date, data.map((r) => ({
     timeMs: r.timeMs, mmol: r.mmol, mealRelation: r.mealRelation, mealType: r.mealType, source: "google_fit",
-  }));
-  const readings = mergeReadings(existing?.readings ?? [], incoming);
-  await ref.set({ date, readings, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
-  return readings.length;
+  })));
 }
 
 /**
@@ -807,7 +815,7 @@ export async function syncDay(userId: string, date: string): Promise<boolean> {
 
   await docRef.set({
     date,
-    googleFit: {
+    googleFit: onlyKnown({
       steps,
       activeCaloriesBurned,
       activeMinutes,
@@ -822,7 +830,7 @@ export async function syncDay(userId: string, date: string): Promise<boolean> {
       sleepSegments:       data.sleepSegments,
       sessions:            data.sessions,
       syncedAt:            FieldValue.serverTimestamp(),
-    },
+    }),
   }, { merge: true });
 
   // Blood pressure lives in healthLog, not fitnessData — same collection the

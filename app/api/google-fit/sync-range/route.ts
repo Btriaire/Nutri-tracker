@@ -1,12 +1,12 @@
+import { onlyKnown } from "@/app/lib/keep-known";
 import { isIsoDate } from "@/app/lib/pause";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
-import { getTokens, activityLabel, fetchGlucoseReadings } from "@/app/lib/google-fit";
+import { getTokens, activityLabel, fetchGlucoseReadings, mergeGlucoseDay } from "@/app/lib/google-fit";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { FieldValue } from "firebase-admin/firestore";
 import { format } from "date-fns";
-import type { GlucoseDay, GlucoseReading } from "@/app/lib/types";
-import { mergeReadings } from "@/app/lib/glucose";
+import type { GlucoseReading } from "@/app/lib/types";
 
 export const maxDuration = 60;
 
@@ -248,7 +248,7 @@ export async function POST(req: NextRequest) {
 
     batch.set(db.doc(`users/${USER}/fitnessData/${date}`), {
       date,
-      googleFit: {
+      googleFit: onlyKnown({
         steps:               getInt(0),
         activeCaloriesBurned: Math.round(getFp(1)),
         activeMinutes:       getInt(4),
@@ -257,7 +257,7 @@ export async function POST(req: NextRequest) {
         sleepMinutes:        sleep && sleep > 0 ? sleep : null,
         sessions,
         syncedAt:            FieldValue.serverTimestamp(),
-      },
+      }, ["steps", "activeCaloriesBurned", "activeMinutes"]),
     }, { merge: true });
     opCount++;
 
@@ -289,9 +289,7 @@ export async function POST(req: NextRequest) {
   // the main batch. This keeps repeated range syncs idempotent and preserves
   // manual readings while replacing a corrected Google Fit point.
   for (const [date, incoming] of Object.entries(glucoseByDate)) {
-    const ref = db.doc(`users/${USER}/glucoseLog/${date}`);
-    const existing = (await ref.get()).data() as GlucoseDay | undefined;
-    await ref.set({ date, readings: mergeReadings(existing?.readings ?? [], incoming), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    await mergeGlucoseDay(USER, date, incoming);
   }
 
   return NextResponse.json({ ok: true, days: written, from, to });
