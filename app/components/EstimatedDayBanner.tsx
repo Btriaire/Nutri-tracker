@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import DayPlanEditor from "@/app/components/DayPlanEditor";
 import type { DayPlan } from "@/app/lib/period-plan";
@@ -15,6 +17,7 @@ export default function EstimatedDayBanner({ date, onChanged }: { date: string; 
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState<DayPlan | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -22,12 +25,15 @@ export default function EstimatedDayBanner({ date, onChanged }: { date: string; 
     const fetchData = async () => {
       try {
         const response = await fetch(`/api/periods?date=${date}`, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error("Fetch failed");
+        }
         const data = await response.json();
 
         if (!cancelled) {
           setRes({ key: date, day: data.day });
         }
-      } catch (err) {
+      } catch {
         if (!cancelled) {
           setRes({ key: date, day: null });
         }
@@ -51,6 +57,8 @@ export default function EstimatedDayBanner({ date, onChanged }: { date: string; 
   const handleSave = async () => {
     if (!draft) return;
 
+    setBusy(true);
+
     try {
       const response = await fetch("/api/periods", {
         method: "PATCH",
@@ -70,8 +78,10 @@ export default function EstimatedDayBanner({ date, onChanged }: { date: string; 
       } else {
         setError("Enregistrement impossible.");
       }
-    } catch (err) {
+    } catch {
       setError("Enregistrement impossible.");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -95,7 +105,13 @@ export default function EstimatedDayBanner({ date, onChanged }: { date: string; 
       </p>
       {plan.note && <p className="text-[12px] text-[var(--text-secondary)]">{plan.note}</p>}
       <button
-        className="min-h-[44px]"
+        type="button"
+        className="min-h-[44px] px-3 rounded-md border text-[13px]"
+        style={{
+          color: "var(--text-primary)",
+          borderColor: "var(--border-strong)",
+          backgroundColor: "var(--layer-1)",
+        }}
         aria-expanded={isEditing}
         onClick={handleEditClick}
       >
@@ -104,12 +120,38 @@ export default function EstimatedDayBanner({ date, onChanged }: { date: string; 
       {isEditing && draft && (
         <div>
           <DayPlanEditor plan={draft} onChange={setDraft} />
-          <button onClick={handleSave}>Enregistrer</button>
-          <button onClick={handleCancel}>Annuler</button>
-          {error && <p role="alert">{error}</p>}
+          <div className="flex gap-2 mt-2">
+            <button
+              type="button"
+              className="min-h-[44px] px-3 rounded-md border text-[13px]"
+              style={{
+                color: "var(--text-primary)",
+                borderColor: "var(--border-strong)",
+                backgroundColor: "var(--layer-1)",
+              }}
+              disabled={busy}
+              onClick={handleSave}
+            >
+              Enregistrer
+            </button>
+            <button
+              type="button"
+              className="min-h-[44px] px-3 rounded-md border text-[13px]"
+              style={{
+                color: "var(--text-primary)",
+                borderColor: "var(--border-strong)",
+                backgroundColor: "var(--layer-1)",
+              }}
+              disabled={busy}
+              onClick={handleCancel}
+            >
+              Annuler
+            </button>
+          </div>
+          {error && <p role="alert" className="text-[12px]" style={{ color: "var(--danger)" }}>{error}</p>}
         </div>
       )}
-      <p className="text-[11px] text-[var(--text-muted)]">
+      <p className="text-[12px] text-[var(--text-secondary)]">
         Les aliments ajoutés à la main ce jour-là sont conservés.
       </p>
     </section>

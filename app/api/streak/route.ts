@@ -4,9 +4,11 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { recordReads } from "@/app/lib/quota-tracker";
-import { format, subDays, parseISO, differenceInDays } from "date-fns";
+import { format, subDays } from "date-fns";
 import type { DayLog } from "@/app/lib/types";
-import { computeCurrentStreak } from "@/app/lib/streak";
+import { computeCurrentStreak, computeLongestStreak } from "@/app/lib/streak";
+import { loadPauses } from "@/app/lib/pause-store";
+import { isPaused } from "@/app/lib/pause";
 
 
 export interface HeatmapDay {
@@ -43,7 +45,7 @@ export async function GET() {
     .get();
 
   // Also fetch goals + cached streak stats
-  const profileSnap = await db.doc(`users/${USER}`).get();
+  const [profileSnap, pauses] = await Promise.all([db.doc(`users/${USER}`).get(), loadPauses(USER)]);
   const profileData = profileSnap.exists ? profileSnap.data() as {
     goals?: { dailyCalories?: number };
     streakCache?: { longestStreak: number; totalLoggedDays: number; lastLoggedDate: string | null; computedDate: string };
@@ -74,7 +76,8 @@ export async function GET() {
 
   // Serie en cours (un jour de repos protege par fenetre de 7 jours, voir app/lib/streak.ts)
   const loggedFlags = Array.from({ length: 365 }, (_, i) => (logMap.get(format(subDays(new Date(), i), "yyyy-MM-dd")) ?? 0) > 0);
-  const { currentStreak, restDaysUsed } = computeCurrentStreak(loggedFlags);
+  const pausedFlags = loggedFlags.map((_, i) => isPaused(pauses, format(subDays(new Date(), i), "yyyy-MM-dd")));
+  const { currentStreak, restDaysUsed } = computeCurrentStreak(loggedFlags, pausedFlags);
 
   // Longest streak (over full history). A day only ever *adds* to this, so it's
   // safe to cache on the profile doc and only re-scan the whole foodLog collection
@@ -107,20 +110,7 @@ export async function GET() {
       if (cal > 0) allDates.push(log.date);
     }
 
-    longestStreak = 0;
-    let streak = 0;
-    let prevDate: string | null = null;
-    for (const date of allDates) {
-      if (prevDate) {
-        const gap = differenceInDays(parseISO(date), parseISO(prevDate));
-        streak = gap === 1 ? streak + 1 : 1;
-      } else {
-        streak = 1;
-      }
-      if (streak > longestStreak) longestStreak = streak;
-      prevDate = date;
-    }
-
+    longestStreak = computeLongestStreak(allDates, pauses);
     longestStreak = Math.max(longestStreak, currentStreak);
     totalLoggedDays = allDates.length;
     lastLoggedDate  = allDates.length > 0 ? allDates[allDates.length - 1] : null;

@@ -7,6 +7,8 @@ import { FieldPath } from "firebase-admin/firestore";
 import { format, subDays, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
 import type { DayLog, FitnessDay, HealthEntry, ManualActivity } from "@/app/lib/types";
+import { loadPauses } from "@/app/lib/pause-store";
+import { isPaused } from "@/app/lib/pause";
 import { GROQ_TEXT_MODEL } from "@/app/lib/groq";
 
 const USER    = "owner";
@@ -36,7 +38,7 @@ export async function GET(req: NextRequest) {
 
   const db = getAdminFirestore();
 
-  const [logSnap, fitnessSnap, healthSnap, actSnap] = await Promise.all([
+  const [logSnap, fitnessSnap, healthSnap, actSnap, pauses] = await Promise.all([
     db.collection(`users/${USER}/foodLog`)
       .where(FieldPath.documentId(), ">=", from)
       .where(FieldPath.documentId(), "<=", today)
@@ -53,6 +55,7 @@ export async function GET(req: NextRequest) {
       .where("date", ">=", from)
       .where("date", "<=", today)
       .get(),
+    loadPauses(USER),
   ]);
 
   // ── Nutrition aggregation ──────────────────────────────────────────────────
@@ -60,6 +63,7 @@ export async function GET(req: NextRequest) {
         fatArr: number[]  = [], fiberArr: number[] = [], waterArr: number[] = [];
 
   for (const d of logSnap.docs) {
+    if (isPaused(pauses, d.id)) continue;
     const log = d.data() as DayLog;
     if ((log.totals?.calories ?? 0) > 0) {
       calArr.push(log.totals!.calories);
@@ -229,6 +233,7 @@ Réponds en français. Maximum 300 mots.`;
       },
     });
   } catch (e) {
-    return NextResponse.json({ error: String(e) }, { status: 500 });
+    console.error("[ai/advanced-analysis]", e);
+    return NextResponse.json({ error: "Analyse indisponible pour le moment." }, { status: 500 });
   }
 }

@@ -21,7 +21,7 @@ export function dayStatus(entries: Pick<FoodEntry, "foodId" | "meal" | "nutritio
   }
 
   const meals = new Set(entries.map((entry) => entry.meal));
-  const totalKcal = entries.reduce((sum, entry) => sum + entry.nutrition.calories, 0);
+  const totalKcal = entries.reduce((sum, entry) => sum + (entry.nutrition?.calories ?? 0), 0);
 
   if (meals.size < 2 || (Number.isFinite(goalKcal) && goalKcal > 0 && totalKcal < goalKcal * 0.5)) {
     return "partiel";

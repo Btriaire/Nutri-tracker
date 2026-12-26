@@ -14,6 +14,7 @@ import TodayVerdict from "@/app/components/TodayVerdict";
 import AIInsightBox from "@/app/components/AIInsightBox";
 import WeightWidget from "@/app/components/WeightWidget";
 import WaterTracker from "@/app/components/WaterTracker";
+import ResumeBanner from "@/app/components/ResumeBanner";
 import FunFactsBanner from "@/app/components/FunFactsBanner";
 import WelcomeChime from "@/app/components/WelcomeChime";
 import FastingTimer from "@/app/components/FastingTimer";
@@ -132,9 +133,9 @@ export default function DashboardClient({
     const next = !deductBurned;
     setDeductBurned(next);
     await fetch("/api/goals", {
-      method: "PATCH",
+      method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ "goals.deductBurnedCalories": next }),
+      body: JSON.stringify({ deductBurnedCalories: next }),
     }).catch(() => {});
   };
   const router = useRouter();
@@ -145,7 +146,6 @@ export default function DashboardClient({
     fetch(`/api/mental-health?date=${date}`)
       .then((r) => r.json())
       .then((d: { entry: unknown }) => {
-        console.log("[bienetre] entry for", date, "→", d.entry);
         setMoodFilled(d.entry !== null);
       })
       .catch((err) => {
@@ -469,6 +469,8 @@ export default function DashboardClient({
         {goals.intermittentFasting?.enabled && (
           <FastingTimer date={date} fastingConfig={goals.intermittentFasting} />
         )}
+
+        <ResumeBanner />
 
         {/* Fun Facts banner */}
         <motion.div {...fade(0.04)} className="mb-4">

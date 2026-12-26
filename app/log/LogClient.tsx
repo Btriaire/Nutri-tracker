@@ -32,6 +32,7 @@ import LifeNoteModal from "@/app/components/LifeNoteModal";
 import type { LifeNote } from "@/app/api/life-notes/route";
 import { addDays } from "date-fns";
 import { flushLifeQueue } from "@/app/lib/life-keywords";
+import ResumeBanner from "@/app/components/ResumeBanner";
 import EggDietBanner from "@/app/components/EggDietBanner";
 import type { EggProgramPrefs } from "@/app/lib/egg-diet";
 import DietProgramInfoModal from "@/app/components/DietProgramInfoModal";
@@ -699,6 +700,7 @@ export default function LogClient({ date, initialLog, goals, lang = "fr", tracke
         {/* Hors ligne : saisie minimale d'un repas, envoyee au retour du reseau */}
         <OfflineMealCapture />
 
+        <ResumeBanner />
         <MeasurementReminderBanner />
         <FaceScanReminderBanner />
 

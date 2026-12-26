@@ -40,7 +40,8 @@ async function isAuthorized(req: NextRequest): Promise<boolean> {
   if (secret && auth === `Bearer ${secret}`) return true;
 
   const session = await getSession();
-  return !!session;
+  // Le rapport contient les donnees du proprietaire : aucun autre compte.
+  return session?.userId === USER_ID;
 }
 
 export async function POST(req: NextRequest) {
@@ -61,7 +62,7 @@ export async function POST(req: NextRequest) {
   }
 
   const baseUrl  = getBaseUrl();
-  const printUrl = `${baseUrl}/report/print?from=${from}&to=${to}&token=${secret}`;
+  const printUrl = `${baseUrl}/report/print?from=${from}&to=${to}&token=${encodeURIComponent(secret)}`;
 
   const CHROMIUM_PACK_URL = "https://github.com/Sparticuz/chromium/releases/download/v149.0.0/chromium-v149.0.0-pack.x64.tar";
 
@@ -84,9 +85,11 @@ export async function POST(req: NextRequest) {
       await browser.close();
     }
   } catch (e) {
-    console.error("[report/generate] PDF render failed", e);
-    const message = e instanceof Error ? e.message : String(e);
-    const stack   = e instanceof Error ? e.stack : undefined;
+    // Les erreurs de navigation citent l'URL d'impression, qui contient le secret.
+    const hide = (s: string) => s.replaceAll(secret, "[secret]").replaceAll(encodeURIComponent(secret), "[secret]");
+    const message = hide(e instanceof Error ? e.message : String(e));
+    const stack   = e instanceof Error && e.stack ? hide(e.stack) : undefined;
+    console.error("[report/generate] PDF render failed", message);
     try {
       await getAdminFirestore().doc("debug/report-generate-last-error").set({
         message, stack: stack ?? null, at: new Date().toISOString(),

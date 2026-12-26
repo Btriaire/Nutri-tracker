@@ -1,9 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
+import { timingSafeEqual, createHash } from "crypto";
 import { createSession } from "@/app/lib/session";
 import { getAdminAuth } from "@/app/lib/firebase-admin";
 import { resolveUserId } from "@/app/lib/tenant";
 
 export const dynamic = "force-dynamic";
+
+function sameSecret(a: unknown, b: string | undefined): boolean {
+  if (typeof a !== "string" || typeof b !== "string" || b.length === 0) return false;
+  const digestA = createHash("sha256").update(a).digest();
+  const digestB = createHash("sha256").update(b).digest();
+  return timingSafeEqual(digestA, digestB);
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -15,11 +23,9 @@ export async function POST(req: NextRequest) {
     // ── Email / password bypass ────────────────────────────────────────────
     if (bypass) {
       const { email, pass } = bypass;
-      if (
-        email === process.env.ADMIN_EMAIL &&
-        pass  === process.env.ADMIN_PASS  &&
-        process.env.ADMIN_EMAIL
-      ) {
+      const emailOk = sameSecret(email, process.env.ADMIN_EMAIL);
+      const passOk  = sameSecret(pass, process.env.ADMIN_PASS);
+      if (emailOk && passOk) {
         await createSession({ userId: "owner", email, name: "Bruno" });
         return NextResponse.json({ ok: true });
       }

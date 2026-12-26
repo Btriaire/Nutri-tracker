@@ -6,6 +6,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { Timestamp } from "firebase-admin/firestore";
 import { format, subDays } from "date-fns";
+import { mealForHour, normalizeEntries } from "@/app/lib/food-entry";
+import { calcTotals } from "@/app/lib/nutrition";
+import type { FoodEntry } from "@/app/lib/types";
 
 const CRON_SECRET = process.env.CRON_SECRET || "";
 
@@ -434,16 +437,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid food entry" }, { status: 400 });
     }
     const ref = db.doc(`users/${USER}/foodLog/${date}`);
-    const entry = {
+    const num = (v: unknown) => (Number.isFinite(Number(v)) ? Math.max(0, Number(v)) : 0);
+    // Meme forme que les entrees du Journal : tous les lecteurs lisent e.nutrition.
+    const entry: FoodEntry = {
       id: `vibefit-${Date.now()}-${Math.round(Math.random() * 1e6)}`,
-      name: body.name,
-      calories,
-      proteinG: body.proteinG ?? 0,
-      carbsG: body.carbsG ?? 0,
-      fatG: body.fatG ?? 0,
-      fiberG: 0,
-      sugarG: body.sugarG ?? 0,
-      source: "vibefit",
+      meal: mealForHour(new Date().getHours()),
+      foodId: "vibefit",
+      source: "custom",
+      name: String(body.name).slice(0, 200),
+      servingLabel: "1 portion", servingGrams: 100, servingQty: 1, servingUnit: "portion",
+      nutrition: { calories: num(calories), proteinG: num(body.proteinG), carbsG: num(body.carbsG), fatG: num(body.fatG), fiberG: 0, sugarG: num(body.sugarG) },
       loggedAt: Timestamp.now(),
     };
 
@@ -453,18 +456,8 @@ export async function POST(req: NextRequest) {
         ? snap.data()!
         : { date, entries: [], totals: { calories: 0, proteinG: 0, carbsG: 0, fatG: 0, fiberG: 0, sugarG: 0 } };
 
-      const entries = [...(existing.entries ?? []), entry];
-      const totals = entries.reduce(
-        (acc: { calories: number; proteinG: number; carbsG: number; fatG: number; fiberG: number; sugarG: number }, e: typeof entry) => ({
-          calories: acc.calories + (e.calories ?? 0),
-          proteinG: acc.proteinG + (e.proteinG ?? 0),
-          carbsG: acc.carbsG + (e.carbsG ?? 0),
-          fatG: acc.fatG + (e.fatG ?? 0),
-          fiberG: acc.fiberG + (e.fiberG ?? 0),
-          sugarG: acc.sugarG + (e.sugarG ?? 0),
-        }),
-        { calories: 0, proteinG: 0, carbsG: 0, fatG: 0, fiberG: 0, sugarG: 0 },
-      );
+      const entries = [...normalizeEntries(existing.entries), entry];
+      const totals = calcTotals(entries);
 
       tx.set(ref, { ...existing, date, entries, totals, updatedAt: Timestamp.now() });
     });

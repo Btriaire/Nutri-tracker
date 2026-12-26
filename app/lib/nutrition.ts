@@ -1,7 +1,8 @@
 import type { ActivityLevel, DayTotals, FoodEntry, FoodNutrition, Gender, NutritionGoals } from "./types";
+import { normalizeEntries } from "./food-entry";
 
 export function calcTotals(entries: FoodEntry[]): DayTotals {
-  return entries.reduce(
+  return normalizeEntries(entries).reduce<DayTotals>(
     (acc, e) => ({
       calories:       acc.calories + (e.nutrition.calories ?? 0),
       proteinG:       acc.proteinG + (e.nutrition.proteinG ?? 0),

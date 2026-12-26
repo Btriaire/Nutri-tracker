@@ -7,13 +7,15 @@ import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { defaultGoals } from "@/app/lib/nutrition";
 import type { DayLog, FoodEntry, UserProfile, TrackedNutrients, DietProgramPrefs } from "@/app/lib/types";
 import { format } from "date-fns";
+import { applyResume } from "@/app/lib/pause";
+import { normalizeEntries } from "@/app/lib/food-entry";
 import LogClient from "./LogClient";
 
 function serializeDayLog(raw: DayLog): DayLog {
   return {
     ...raw,
     updatedAt: { seconds: raw.updatedAt?.seconds ?? 0, nanoseconds: 0 } as DayLog["updatedAt"],
-    entries: (raw.entries ?? []).map((e: FoodEntry) => ({
+    entries: normalizeEntries(raw.entries).map((e: FoodEntry) => ({
       ...e,
       loggedAt: { seconds: e.loggedAt?.seconds ?? 0, nanoseconds: 0 } as FoodEntry["loggedAt"],
     })),
@@ -45,7 +47,7 @@ export default async function LogPage() {
     }
     if (profileSnap.exists) {
       const profile = profileSnap.data() as UserProfile;
-      goals             = profile.goals ?? defaultGoals();
+      goals             = applyResume(profile.goals ?? defaultGoals(), profile.resume, today);
       lang              = profile.lang ?? "fr";
       trackedNutrients  = profile.chartPrefs?.trackedNutrients;
       dietProgram       = profile.dietProgram;

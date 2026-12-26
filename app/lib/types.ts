@@ -329,6 +329,8 @@ export interface UserProfile {
   mealShares?: import("./meal-shares").MealShares;
   /** Regime aux oeufs : programme court qui remplit une journee de repas (voir lib/egg-diet.ts). */
   eggProgram?: import("./egg-diet").EggProgramPrefs | null;
+  /** Remontee progressive des objectifs apres une pause (voir lib/pause.ts). */
+  resume?: import("./pause").ResumePlan | null;
 }
 
 export type DietProgramId = "tl" | "tl_nk" | "cholesterol";

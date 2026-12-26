@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getSession } from "@/app/lib/session";
 import { GROQ_TEXT_MODEL } from "@/app/lib/groq";
 
 export const dynamic = "force-dynamic";
@@ -129,11 +130,13 @@ Choose the 3 best matches for this theme. Return ONLY a JSON array of indices, e
 
 // ── Route ─────────────────────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
+  // Le prefixe /api/meditation est public dans le middleware : la session se verifie ici.
+  if (!(await getSession())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   let body: { theme?: string };
   try { body = await req.json() as typeof body; }
   catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
 
-  const theme = (body.theme ?? "").trim();
+  const theme = String(body?.theme ?? "").trim().slice(0, 200);
   if (!theme) return NextResponse.json({ error: "Missing theme" }, { status: 400 });
 
   // Path 1: YouTube API available → real search + Groq-generated query

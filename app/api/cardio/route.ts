@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const USER = session.userId;
   const { searchParams } = req.nextUrl;
-  const days = Math.min(parseInt(searchParams.get("days") ?? "30"), 90);
+  const days = Math.min(Math.max(parseInt(searchParams.get("days") ?? "30", 10) || 30, 1), 90);
   const userId = USER;
 
   const db  = getAdminFirestore();

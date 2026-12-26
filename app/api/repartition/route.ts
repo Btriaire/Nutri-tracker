@@ -7,6 +7,8 @@ import { recordReads } from "@/app/lib/quota-tracker";
 import { inferFoodCategory } from "@/app/lib/food-substitution";
 import { MICRONUTRIENT_DB } from "@/app/lib/micronutrients";
 import { defaultGoals } from "@/app/lib/nutrition";
+import { loadPauses } from "@/app/lib/pause-store";
+import { isPaused } from "@/app/lib/pause";
 import type { DayLog, MicronutrientDay, UserProfile, MicronutrientCode } from "@/app/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -43,7 +45,7 @@ export async function GET(req: NextRequest) {
   }
 
   const db = getAdminFirestore();
-  const [logSnap, microSnap, profileSnap] = await Promise.all([
+  const [logSnap, microSnap, profileSnap, pauses] = await Promise.all([
     db.collection(`users/${USER}/foodLog`)
       .where(FieldPath.documentId(), ">=", from).where(FieldPath.documentId(), "<=", to)
       .orderBy(FieldPath.documentId(), "asc").get(),
@@ -51,6 +53,7 @@ export async function GET(req: NextRequest) {
       .where(FieldPath.documentId(), ">=", from).where(FieldPath.documentId(), "<=", to)
       .orderBy(FieldPath.documentId(), "asc").get(),
     db.doc(`users/${USER}`).get(),
+    loadPauses(USER),
   ]);
   void recordReads(logSnap.size + microSnap.size + 1);
 
@@ -61,7 +64,10 @@ export async function GET(req: NextRequest) {
   const dietEnabled   = !!dietProgramId;
   const dietExceptions = dietProgram?.exceptions ?? [];
 
-  const dayLogs = logSnap.docs.map((d) => d.data() as DayLog);
+  const dayLogs = logSnap.docs
+    .filter((d) => !isPaused(pauses, d.id))
+    .map((d) => d.data() as DayLog)
+    .filter((l) => (l.totals?.calories ?? 0) > 0); // un jour avec seulement de l'eau faussait les moyennes
   const rangeDayCount = Math.round((new Date(to).getTime() - new Date(from).getTime()) / 86400000) + 1;
   const loggedDays = dayLogs.length;
 

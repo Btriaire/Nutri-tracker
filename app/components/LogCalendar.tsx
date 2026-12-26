@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Sheet from "@/app/components/Sheet";
 import EstimatedPeriodsList from "@/app/components/EstimatedPeriodsList";
+import PausePanel from "@/app/components/PausePanel";
 import { monthGrid, DAY_STATUS_LABEL, type DayStatus } from "@/app/lib/day-status";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 
@@ -23,7 +24,7 @@ export default function LogCalendar({ date, open, onClose, onSelectRange, refres
   });
   const [periodMode, setPeriodMode] = useState(false);
   const [start, setStart] = useState<string | null>(null);
-  const [res, setRes] = useState<{ key: string; ok: boolean; goal: number; days: Record<string, { status: DayStatus; kcal: number }> } | null>(null);
+  const [res, setRes] = useState<{ key: string; ok: boolean; goal: number; days: Record<string, { status: DayStatus; kcal: number }>; paused: string[] } | null>(null);
   const [bump, setBump] = useState(0);
 
   const key = `${month.y}-${month.m}-${refreshKey}-${bump}`;
@@ -39,15 +40,15 @@ export default function LogCalendar({ date, open, onClose, onSelectRange, refres
     const to = `${month.y}-${pad(month.m)}-${pad(lastDay)}`;
 
     fetch(`/api/log/month?from=${from}&to=${to}`, { cache: "no-store" })
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((data) => {
         if (!cancelled.value) {
-          setRes({ key, ok: true, goal: data.goal, days: data.days });
+          setRes({ key, ok: true, goal: data.goal, days: data.days, paused: data.paused ?? [] });
         }
       })
       .catch(() => {
         if (!cancelled.value) {
-          setRes({ key, ok: false, goal: 0, days: {} });
+          setRes({ key, ok: false, goal: 0, days: {}, paused: [] });
         }
       });
 
@@ -103,7 +104,7 @@ export default function LogCalendar({ date, open, onClose, onSelectRange, refres
     let partiels = 0;
 
     grid.forEach((d) => {
-      if (!d || d > today) return;
+      if (!d || d > today || res?.paused.includes(d)) return;
       const status = res?.days[d]?.status ?? "vide";
       if (status === "vide") vides++;
       else if (status === "partiel") partiels++;
@@ -142,6 +143,7 @@ export default function LogCalendar({ date, open, onClose, onSelectRange, refres
                 const status = res.days[d]?.status ?? "vide";
                 const kcal = res.days[d]?.kcal;
                 const isFuture = d > today;
+                const paused = res.paused.includes(d);
                 const isCurrent = d === today;
                 const isSelected = periodMode && start && d >= (start < d ? start : d) && d <= (start < d ? d : start);
 
@@ -150,13 +152,18 @@ export default function LogCalendar({ date, open, onClose, onSelectRange, refres
                     key={i}
                     onClick={() => handleDateClick(d)}
                     disabled={isFuture}
-                    aria-label={`${Number(d.slice(8))} ${monthName} : ${DAY_STATUS_LABEL[status]}${kcal ? `, ${kcal} kcal` : ""}`}
+                    aria-label={`${Number(d.slice(8))} ${monthName} : ${paused ? "Pause" : DAY_STATUS_LABEL[status]}${kcal ? `, ${kcal} kcal` : ""}`}
                     className={`min-h-[44px] flex flex-col items-center justify-center ${isSelected ? "bg-[var(--layer-2)]" : ""}`}
                   >
                     <span className={`text-sm ${isCurrent ? "outline outline-2 outline-[var(--accent)] rounded-full" : ""}`}>
                       {Number(d.slice(8))}
                     </span>
-                    {!isFuture && (
+                    {paused && (
+                      <svg width="14" height="14" aria-hidden="true" className="mt-1">
+                        <path d="M4.5 2v10M9.5 2v10" stroke="var(--text-secondary)" strokeWidth="2.5" strokeLinecap="round" />
+                      </svg>
+                    )}
+                    {!isFuture && !paused && (
                       <svg width="14" height="14" aria-hidden="true" className="mt-1">
                         {status === "vide" && (
                           <circle cx="7" cy="7" r="6" fill="none" stroke="var(--text-muted)" strokeWidth="1" />
@@ -223,13 +230,19 @@ export default function LogCalendar({ date, open, onClose, onSelectRange, refres
                   </defs>
                   <circle cx="7" cy="7" r="6" fill="url(#diagonalHatch)" stroke="var(--text-muted)" strokeWidth="1" />
                 </svg>
-                <span className="text-xs text-[var(--text-secondary)]">Estime</span>
+                <span className="text-xs text-[var(--text-secondary)]">Estimé</span>
               </div>
               <div className="flex items-center gap-1">
                 <svg width="14" height="14" aria-hidden="true">
                   <circle cx="7" cy="7" r="6" fill="var(--ok)" />
                 </svg>
                 <span className="text-xs text-[var(--text-secondary)]">Complet</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <svg width="14" height="14" aria-hidden="true">
+                  <path d="M4.5 2v10M9.5 2v10" stroke="var(--text-secondary)" strokeWidth="2.5" strokeLinecap="round" />
+                </svg>
+                <span className="text-xs text-[var(--text-secondary)]">Pause</span>
               </div>
             </div>
             <p className="text-sm">
@@ -238,6 +251,7 @@ export default function LogCalendar({ date, open, onClose, onSelectRange, refres
             <div className="mt-4">
               <EstimatedPeriodsList refreshKey={refreshKey + bump} onChanged={() => { setBump(b => b + 1); router.refresh(); }} />
             </div>
+            <PausePanel today={today} onChanged={() => { setBump(b => b + 1); router.refresh(); }} />
           </>
         )}
       </div>

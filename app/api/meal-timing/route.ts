@@ -4,7 +4,11 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { format, subDays } from "date-fns";
-import type { DayLog, FoodEntry, MealType } from "@/app/lib/types";
+import type { DayLog, MealType } from "@/app/lib/types";
+import { loadPauses } from "@/app/lib/pause-store";
+import { isPaused } from "@/app/lib/pause";
+import { isEstimatedEntry } from "@/app/lib/day-status";
+import { normalizeEntries } from "@/app/lib/food-entry";
 
 const MEAL_TYPES: MealType[] = ["breakfast", "morning_snack", "lunch", "dinner", "snacks"];
 
@@ -63,22 +67,27 @@ export async function GET() {
   const today = format(new Date(), "yyyy-MM-dd");
   const from  = format(subDays(new Date(), 29), "yyyy-MM-dd"); // last 30 days
 
-  const snap = await db
-    .collection(`users/${USER}/foodLog`)
-    .where("date", ">=", from)
-    .where("date", "<=", today)
-    .orderBy("date", "desc")
-    .get();
+  const [snap, pauses] = await Promise.all([
+    db
+      .collection(`users/${USER}/foodLog`)
+      .where("date", ">=", from)
+      .where("date", "<=", today)
+      .orderBy("date", "desc")
+      .get(),
+    loadPauses(USER),
+  ]);
 
   const allPoints: MealTimingPoint[] = [];
 
   for (const doc of snap.docs) {
+    if (isPaused(pauses, doc.id)) continue;
     const log = doc.data() as DayLog;
-    for (const entry of (log.entries ?? []) as FoodEntry[]) {
+    for (const entry of normalizeEntries(log.entries)) {
+      if (isEstimatedEntry(entry)) continue;
       const min = msToMinutes(entry.loggedAt as unknown as { _seconds?: number; seconds?: number });
       if (min == null) continue;
       allPoints.push({
-        date:                 log.date,
+        date:                 doc.id,
         meal:                 entry.meal,
         minutesSinceMidnight: min,
         calories:             Math.round(entry.nutrition?.calories ?? 0),

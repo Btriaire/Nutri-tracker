@@ -6,6 +6,8 @@ import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { defaultGoals } from "@/app/lib/nutrition";
 import { mealGlucoseResponses, computeDayStats, DEFAULT_GLUCOSE_TARGET } from "@/app/lib/glucose";
 import type { GlucoseDay, MealType } from "@/app/lib/types";
+import { loadPauses } from "@/app/lib/pause-store";
+import { isPaused } from "@/app/lib/pause";
 import { MICRONUTRIENT_DB, mergeCustomNutrients } from "@/app/lib/micronutrients";
 import { generateReportSynthesis, type ReportSynthesis } from "@/app/lib/report-synthesis";
 import type {
@@ -249,7 +251,7 @@ export async function buildReportData(userId: string, from: string, to: string):
   const [
     foodSnaps, fitnessSnaps, healthSnaps, profileSnap,
     supplementProductsSnap, supplementLogsSnap, micronutrientLogsSnap, faceScansSnap,
-    customNutrientsSnap, measurementsSnap, glucoseSnap,
+    customNutrientsSnap, measurementsSnap, glucoseSnap, pauses,
   ] = await Promise.all([
     db.collection(`users/${userId}/foodLog`)
       .where("date", ">=", from).where("date", "<=", to)
@@ -279,6 +281,7 @@ export async function buildReportData(userId: string, from: string, to: string):
     db.collection(`users/${userId}/glucoseLog`)
       .where("__name__", ">=", from).where("__name__", "<=", to)
       .get(),
+    loadPauses(userId),
   ]);
 
   // User-defined nutrients (see /api/custom-nutrients) — merged so the micronutrient
@@ -297,7 +300,7 @@ export async function buildReportData(userId: string, from: string, to: string):
     const n = d.data() as { date: string; kind?: string; persistent?: boolean; keywords?: string[] };
     return { date: n.date, kind: n.kind ?? "comportement", persistent: !!n.persistent, keywords: n.keywords ?? [] };
   });
-  const dailyNutrition: DayNutrition[] = foodSnaps.docs.map(d => {
+  const dailyNutrition: DayNutrition[] = foodSnaps.docs.filter(d => !isPaused(pauses, d.id)).map(d => {
     const log = d.data() as DayLog;
     const t   = log.totals ?? { calories: 0, proteinG: 0, carbsG: 0, fatG: 0, fiberG: 0 };
     return {
@@ -311,7 +314,9 @@ export async function buildReportData(userId: string, from: string, to: string):
     };
   });
 
-  const daysLogged = dailyNutrition.length;
+  // Un jour avec seulement de l'eau n'est pas un jour saisi : il tirait les moyennes vers 0.
+  const loggedNutrition = dailyNutrition.filter(d => d.calories > 0);
+  const daysLogged = loggedNutrition.length;
   const avg = (arr: number[]) => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
 
   // ── Food frequency (for the AI food-habits synthesis) ─────────────────────
@@ -351,12 +356,12 @@ export async function buildReportData(userId: string, from: string, to: string):
         : { calories: 0, proteinG: 0, fiberG: 0 },
     }));
 
-  const avgCalories  = avg(dailyNutrition.map(d => d.calories));
-  const avgProteinG  = avg(dailyNutrition.map(d => d.proteinG));
-  const avgCarbsG    = avg(dailyNutrition.map(d => d.carbsG));
-  const avgFatG      = avg(dailyNutrition.map(d => d.fatG));
-  const avgFiberG    = avg(dailyNutrition.map(d => d.fiberG));
-  const avgWaterMl   = avg(dailyNutrition.map(d => d.waterMl));
+  const avgCalories  = avg(loggedNutrition.map(d => d.calories));
+  const avgProteinG  = avg(loggedNutrition.map(d => d.proteinG));
+  const avgCarbsG    = avg(loggedNutrition.map(d => d.carbsG));
+  const avgFatG      = avg(loggedNutrition.map(d => d.fatG));
+  const avgFiberG    = avg(loggedNutrition.map(d => d.fiberG));
+  const avgWaterMl   = avg(dailyNutrition.filter(d => d.waterMl > 0).map(d => d.waterMl));
 
   // ── Activity aggregation ──────────────────────────────────────────────────
   const dailyActivity: DayActivity[] = fitnessSnaps.docs.map(d => {

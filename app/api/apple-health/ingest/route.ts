@@ -28,7 +28,8 @@ interface IngestPayload {
 }
 
 export async function POST(req: NextRequest) {
-  const body = await req.json() as IngestPayload;
+  const body = await req.json().catch(() => null) as IngestPayload | null;
+  if (!body) return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
 
   // Validate token
   const db     = getAdminFirestore();
@@ -39,13 +40,7 @@ export async function POST(req: NextRequest) {
   const received = typeof body.token === "string" ? body.token.trim() : body.token;
 
   if (!stored || received !== stored) {
-    // Redacted diagnostic — lengths + first/last 4 chars only, never the full secret.
-    const redact = (s: unknown) => {
-      if (typeof s !== "string") return `<${typeof s}>`;
-      if (s.length <= 8) return `len=${s.length}`;
-      return `len=${s.length} ${s.slice(0, 4)}...${s.slice(-4)}`;
-    };
-    console.warn("[apple-health ingest] token mismatch — received:", redact(received), "stored:", redact(stored));
+    console.warn("[apple-health ingest] token mismatch");
     return NextResponse.json({ error: "Invalid token" }, { status: 401 });
   }
 

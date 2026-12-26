@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { format } from "date-fns";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { defaultGoals } from "@/app/lib/nutrition";
@@ -11,7 +12,7 @@ export async function GET(req: NextRequest) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { searchParams } = new URL(req.url);
-  const date = searchParams.get("date") ?? new Date().toISOString().slice(0, 10);
+  const date = searchParams.get("date") ?? format(new Date(), "yyyy-MM-dd");
 
   const db = getAdminFirestore();
   const userId = session.userId;

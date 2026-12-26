@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { FieldPath } from "firebase-admin/firestore";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { recordReads } from "@/app/lib/quota-tracker";
+import { loadPauses } from "@/app/lib/pause-store";
+import { isPaused } from "@/app/lib/pause";
 import type { DayLog, FitnessDay, DayTrendPoint, HealthEntry } from "@/app/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +26,7 @@ export async function GET(req: NextRequest) {
   // Query by document ID (which IS the date string YYYY-MM-DD).
   // This is more reliable than querying on a "date" field which may be
   // missing from documents created via merge:true paths (e.g. water-only days).
-  const [logSnap, fitnessSnap, healthSnap] = await Promise.all([
+  const [logSnap, fitnessSnap, healthSnap, pauses] = await Promise.all([
     db.collection(`users/${USER}/foodLog`)
       .where(FieldPath.documentId(), ">=", from)
       .where(FieldPath.documentId(), "<=", to)
@@ -40,6 +42,7 @@ export async function GET(req: NextRequest) {
       .where(FieldPath.documentId(), "<=", to)
       .orderBy(FieldPath.documentId(), "asc")
       .get(),
+    loadPauses(USER),
   ]);
   void recordReads(logSnap.size + fitnessSnap.size + healthSnap.size);
 
@@ -66,7 +69,8 @@ export async function GET(req: NextRequest) {
   }
 
   const points: DayTrendPoint[] = logSnap.docs.map((d) => {
-    const log     = d.data() as DayLog;
+    // Jour de pause : les apports ne comptent pas (0 = non saisi pour les graphiques), les mesures restent.
+    const log     = isPaused(pauses, d.id) ? ({} as Partial<DayLog>) : (d.data() as DayLog);
     const fitness = fitnessMap.get(d.id);
     const gf      = fitness?.googleFit;
     const bp      = bpMap.get(d.id);

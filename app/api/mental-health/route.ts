@@ -3,6 +3,8 @@ import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { Timestamp } from "firebase-admin/firestore";
 import { format, subDays } from "date-fns";
+import { isIsoDate } from "@/app/lib/pause";
+import { pickMentalHealth } from "@/app/lib/mental-health-input";
 
 export const dynamic = "force-dynamic";
 
@@ -89,6 +91,7 @@ export async function GET(req: NextRequest) {
 
   // ── Single-day mode: ?date= (default) ───────────────────────────────────
   const date = searchParams.get("date") ?? format(new Date(), "yyyy-MM-dd");
+  if (!isIsoDate(date)) return NextResponse.json({ error: "Invalid date" }, { status: 400 });
   const db   = getAdminFirestore();
   const snap = await db.doc(`users/${USER}/mentalHealth/${date}`).get();
   if (!snap.exists) return NextResponse.json({ entry: null });
@@ -96,7 +99,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     entry: {
       ...raw,
-      loggedAt: { seconds: (raw.loggedAt as Timestamp).seconds, nanoseconds: 0 },
+      loggedAt: { seconds: (raw.loggedAt as Timestamp | undefined)?.seconds ?? 0, nanoseconds: 0 },
     } as MentalHealthEntry,
   });
 }
@@ -110,7 +113,9 @@ export async function POST(req: NextRequest) {
   // Appels serveur (secret) : toujours le proprietaire ; sinon le compte connecte
   const USER = automated ? "owner" : session?.userId;
   if (!USER) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const body = await req.json() as Omit<MentalHealthEntry, "loggedAt">;
+  const body = await req.json().catch(() => null) as Omit<MentalHealthEntry, "loggedAt"> | null;
+  const data = pickMentalHealth(body);
+  if (!body || !data) return NextResponse.json({ error: "Invalid input" }, { status: 400 });
 
   // The automated path (Halcyon-PaLaMa) only ever sends {mood, tags} — no
   // date, no detailed fields. Validate it explicitly since it's now a real
@@ -131,7 +136,7 @@ export async function POST(req: NextRequest) {
     // midnight (west of Greenwich) under the wrong day otherwise. Falls
     // back to server-UTC "today" only for older callers that don't send one.
     const date =
-      typeof body.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.date)
+      typeof body.date === "string" && isIsoDate(body.date)
         ? body.date
         : format(new Date(), "yyyy-MM-dd");
     // {merge: true} is what keeps this quick push from wiping out a
@@ -147,8 +152,9 @@ export async function POST(req: NextRequest) {
 
   const db = getAdminFirestore();
   const date = body.date ?? format(new Date(), "yyyy-MM-dd");
+  if (!isIsoDate(date)) return NextResponse.json({ error: "Invalid date" }, { status: 400 });
   await db.doc(`users/${USER}/mentalHealth/${date}`).set(
-    { ...body, date, loggedAt: Timestamp.now() },
+    { ...data, date, loggedAt: Timestamp.now() },
     { merge: true }
   );
   return NextResponse.json({ ok: true });

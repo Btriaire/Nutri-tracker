@@ -7,6 +7,7 @@ import { defaultGoals } from "@/app/lib/nutrition";
 import type { DayLog, FitnessDay, UserProfile, WeightPoint, DayTrendPoint, NutritionPlan, TrackedNutrients, ManualActivity } from "@/app/lib/types";
 import type { RecentPhoto } from "@/app/api/photos/recent/route";
 import { format } from "date-fns";
+import { applyResume } from "@/app/lib/pause";
 import DashboardClient from "./DashboardClient";
 
 export default async function DashboardPage() {
@@ -62,7 +63,7 @@ export default async function DashboardPage() {
     ]);
 
     const profile = profileSnap.exists ? profileSnap.data() as UserProfile : null;
-    goals             = profile?.goals ?? defaultGoals();
+    goals             = applyResume(profile?.goals ?? defaultGoals(), profile?.resume, today);
     displayName       = profile?.displayName ?? "";
     photoUrl          = profile?.photoUrl ?? undefined;
     plan              = profile?.goals?.plan ?? undefined;

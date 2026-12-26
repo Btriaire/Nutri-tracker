@@ -6,6 +6,8 @@ import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { format, subDays } from "date-fns";
 import type { GoogleFitDay, UserProfile, WithingsActivityDay } from "@/app/lib/types";
 // WithingsActivityDay used for fallback steps/calories when Google Fit isn't connected
+import { applyResume } from "@/app/lib/pause";
+import { defaultGoals } from "@/app/lib/nutrition";
 import StepsClient from "./StepsClient";
 
 export interface StepsPoint {
@@ -32,7 +34,7 @@ export default async function StepsPage() {
   ]);
 
   const profile  = profileSnap.exists ? profileSnap.data() as UserProfile : null;
-  const stepsGoal = profile?.goals?.stepsGoal ?? 10000;
+  const stepsGoal = applyResume(profile?.goals ?? defaultGoals(), profile?.resume, format(today, "yyyy-MM-dd")).stepsGoal ?? 10000;
 
   const points: StepsPoint[] = snaps.map((snap, i) => {
     const data = snap.exists ? snap.data() as { googleFit?: GoogleFitDay; withingsActivity?: WithingsActivityDay } : undefined;

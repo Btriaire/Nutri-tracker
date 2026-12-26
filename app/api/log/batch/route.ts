@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { calcTotals } from "@/app/lib/nutrition";
 import type { DayLog, FoodEntry } from "@/app/lib/types";
+import { normalizeEntries } from "@/app/lib/food-entry";
 import { nanoid } from "nanoid";
 import { Timestamp } from "firebase-admin/firestore";
 import { getCachedFoodImage } from "@/app/lib/food-image-library";
@@ -45,9 +46,9 @@ export async function POST(req: NextRequest) {
       ? (snap.data() as DayLog)
       : { date: body.date, entries: [], totals: { calories: 0, proteinG: 0, carbsG: 0, fatG: 0, fiberG: 0 }, waterMl: 0, updatedAt: Timestamp.now() };
 
-    const entries = [...(existing.entries ?? []), ...newEntries];
+    const entries = [...normalizeEntries(existing.entries), ...newEntries];
     const totals  = calcTotals(entries);
-    tx.set(ref, { ...existing, entries, totals, updatedAt: Timestamp.now() });
+    tx.set(ref, { ...existing, date: body.date, entries, totals, updatedAt: Timestamp.now() });
   });
 
   return NextResponse.json({ ok: true, added: newEntries.length }, { status: 201 });

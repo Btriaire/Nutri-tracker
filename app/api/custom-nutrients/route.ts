@@ -64,12 +64,13 @@ export async function POST(req: NextRequest) {
   if (!code) return NextResponse.json({ error: "Invalid label" }, { status: 400 });
 
   // Avoid colliding with a built-in code or an existing custom one
-  const ref0 = db.doc(`${COLLECTION}/${code}`);
-  if (MICRONUTRIENT_DB[code] || (await ref0.get()).exists) {
-    code = `${code}_custom`;
+  const taken = new Set((await db.collection(COLLECTION).get()).docs.map((d) => d.id));
+  const base = code;
+  for (let n = 1; MICRONUTRIENT_DB[code] || taken.has(code); n++) {
+    code = n === 1 ? `${base}_custom` : `${base}_custom${n}`;
   }
 
-  const existingCount = (await db.collection(COLLECTION).get()).size;
+  const existingCount = taken.size;
   const color  = PALETTE[existingCount % PALETTE.length];
   const symbol = (body.symbol?.trim() || label.slice(0, 3)).toUpperCase();
 

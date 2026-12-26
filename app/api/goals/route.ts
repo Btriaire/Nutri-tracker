@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { defaultGoals } from "@/app/lib/nutrition";
-import type { NutritionGoals, UserProfile, ChartPrefs, DietProgramPrefs } from "@/app/lib/types";
+import type { UserProfile } from "@/app/lib/types";
 import { Timestamp } from "firebase-admin/firestore";
-import type { EggProgramPrefs } from "@/app/lib/egg-diet";
 import { sanitizeMealShares, DEFAULT_MEAL_SHARES } from "@/app/lib/meal-shares";
+import { pickGoals, pickProfile } from "@/app/lib/goals-input";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +39,10 @@ export async function PATCH(req: NextRequest) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const body = await req.json() as { chartPrefs?: ChartPrefs; goals?: Partial<NutritionGoals>; photoUrl?: string; dietProgram?: DietProgramPrefs; mealSlots?: { morningSnack?: boolean }; eggProgram?: EggProgramPrefs | null; mealShares?: unknown };
+  const body = pickProfile(await req.json().catch(() => null));
+  if (!body || Object.keys(body).length === 0) {
+    return NextResponse.json({ error: "Données invalides." }, { status: 400 });
+  }
 
   if ("mealShares" in body) {
     const ms = sanitizeMealShares(body.mealShares);
@@ -56,7 +59,10 @@ export async function PUT(req: NextRequest) {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const updates = await req.json() as Partial<NutritionGoals>;
+  const updates = pickGoals(await req.json().catch(() => null));
+  if (!updates) {
+    return NextResponse.json({ error: "Données invalides." }, { status: 400 });
+  }
 
   const db = getAdminFirestore();
   const ref = db.doc(`users/${session.userId}`);

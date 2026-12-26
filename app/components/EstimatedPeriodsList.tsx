@@ -28,9 +28,12 @@ export default function EstimatedPeriodsList({ refreshKey, onChanged }: { refres
         const response = await fetch("/api/periods", { cache: "no-store" });
         if (!response.ok) throw new Error("Failed to fetch periods");
         const data = await response.json();
-        if (!cancelled) setPeriods(data.periods);
-      } catch (err) {
-        if (!cancelled) setError("Failed to load periods");
+        if (!cancelled) {
+          setPeriods(data.periods);
+          setError(null);
+        }
+      } catch {
+        if (!cancelled) setError("Périodes estimées indisponibles.");
       }
     };
 
@@ -45,30 +48,32 @@ export default function EstimatedPeriodsList({ refreshKey, onChanged }: { refres
     try {
       const response = await fetch(`/api/periods?id=${encodeURIComponent(id)}`, { method: "DELETE" });
       if (!response.ok) throw new Error("Failed to delete period");
-      setPeriods(periods.filter(period => period.id !== id));
+      setPeriods(prev => prev.filter(period => period.id !== id));
       onChanged();
-    } catch (err) {
+    } catch {
       setError("Suppression impossible.");
     }
   };
 
-  if (error) return <div role="alert" className="text-[12px] text-[var(--danger)]">{error}</div>;
-  if (periods.length === 0) return null;
-
   const fr = (dateString: string) => new Date(dateString + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+
+  if (periods.length === 0 && !error) return null;
 
   return (
     <section aria-label="Périodes estimées" className="mt-4">
       <h3 className="text-[13px] font-semibold text-[var(--text-primary)]">Périodes estimées</h3>
+      {error && <p role="alert" className="text-[12px] text-[var(--danger)] mt-2">{error}</p>}
       <ul className="mt-2 space-y-2">
         {periods.map(({ id, params: { from, to, note }, added }) => (
           <li key={id} className="flex flex-col p-2 border border-[var(--border)] rounded">
             <div className="text-[12px]">
-              Du {fr(from)} au {fr(to)} · {added} jours estimés
+              Du {fr(from)} au {fr(to)} · {added} {added === 1 ? "jour estimé" : "jours estimés"}
             </div>
             {note && <div className="text-[12px] mt-1">{note}</div>}
             <button
+              type="button"
               onClick={() => handleDelete(id, added)}
+              aria-label={`Annuler la période du ${fr(from)} au ${fr(to)}`}
               className="mt-2 min-h-[44px] text-[12px] text-[var(--danger)]"
             >
               Annuler cette période

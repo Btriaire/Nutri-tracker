@@ -6,6 +6,8 @@ import type { DayLog, FoodEntry, MealType } from "@/app/lib/types";
 
 const MEAL_TYPES: MealType[] = ["breakfast", "morning_snack", "lunch", "snacks", "dinner"];
 import { nanoid } from "nanoid";
+import { format } from "date-fns";
+import { normalizeEntries } from "@/app/lib/food-entry";
 import { Timestamp, FieldValue } from "firebase-admin/firestore";
 import { getCachedFoodImage } from "@/app/lib/food-image-library";
 import { enrichNutrition } from "@/app/lib/nutrition-enrich";
@@ -25,7 +27,7 @@ export async function GET(req: NextRequest) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { searchParams } = new URL(req.url);
-  const date = searchParams.get("date") ?? new Date().toISOString().slice(0, 10);
+  const date = searchParams.get("date") ?? format(new Date(), "yyyy-MM-dd");
 
   try {
     dateKey(date);
@@ -35,7 +37,8 @@ export async function GET(req: NextRequest) {
 
   const db = getAdminFirestore();
   const doc = await db.doc(`users/${session.userId}/foodLog/${date}`).get();
-  return NextResponse.json({ dayLog: doc.exists ? doc.data() : null });
+  const dayLog = doc.exists ? (doc.data() as DayLog) : null;
+  return NextResponse.json({ dayLog: dayLog && { ...dayLog, entries: normalizeEntries(dayLog.entries) } });
 }
 
 // ─── POST /api/log — add food entry ──────────────────────────────────────────
@@ -76,10 +79,10 @@ export async function POST(req: NextRequest) {
       ? (snap.data() as DayLog)
       : { date: body.date, entries: [], totals: { calories: 0, proteinG: 0, carbsG: 0, fatG: 0, fiberG: 0 }, updatedAt: Timestamp.now() };
 
-    const entries = [...(existing.entries ?? []), newEntry];
+    const entries = [...normalizeEntries(existing.entries), newEntry];
     const totals = calcTotals(entries);
 
-    tx.set(ref, { ...existing, entries, totals, updatedAt: Timestamp.now() });
+    tx.set(ref, { ...existing, date: body.date, entries, totals, updatedAt: Timestamp.now() });
   });
 
   const snap = await ref.get();
@@ -111,7 +114,7 @@ export async function PATCH(req: NextRequest) {
   const ref = db.doc(`users/${session.userId}/foodLog/${body.date}`);
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const update: Record<string, any> = { updatedAt: Timestamp.now() };
+  const update: Record<string, any> = { date: body.date, updatedAt: Timestamp.now() };
   if (body.validated  !== undefined) update.validated  = body.validated;
   if (body.mealHunger !== undefined) update.mealHunger = body.mealHunger;
   if (body.dayType    !== undefined) update.dayType    = body.dayType;
