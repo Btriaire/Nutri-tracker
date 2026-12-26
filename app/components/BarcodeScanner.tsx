@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useRef, useState, useEffect } from "react";
 import { IconX } from "@tabler/icons-react";
 
@@ -64,7 +65,7 @@ export default function BarcodeScanner({ onDetect, onClose }: { onDetect: (code:
               firedRef.current = true;
               const code = result.getText();
               setDetected(code);
-              setHint("✅ Code détecté !");
+              setHint("Code détecté !");
               setTimeout(() => { if (!cancelled) onDetect(code); }, 700);
             }
           });
@@ -78,7 +79,7 @@ export default function BarcodeScanner({ onDetect, onClose }: { onDetect: (code:
               firedRef.current = true;
               const code = result.getText();
               setDetected(code);
-              setHint("✅ Code détecté !");
+              setHint("Code détecté !");
               setTimeout(() => { if (!cancelled) onDetect(code); }, 700);
             }
           });
@@ -173,7 +174,7 @@ export default function BarcodeScanner({ onDetect, onClose }: { onDetect: (code:
             {detected && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2"
                 style={{ background: "rgba(52,211,153,0.15)" }}>
-                <span className="text-5xl">✅</span>
+                <span className="text-5xl"><Glyph name="circle-check" /></span>
                 <span className="text-white text-[13px] font-semibold px-3 py-1 rounded-full"
                   style={{ background: "rgba(52,211,153,0.3)" }}>{detected}</span>
               </div>

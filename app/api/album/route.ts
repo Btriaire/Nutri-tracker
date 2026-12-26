@@ -35,8 +35,8 @@ export interface AlbumDay {
 }
 
 const MEAL_EMOJI: Record<string, string> = {
-  0: "🏅", 1: "🏃", 7: "🚴", 17: "🏋️", 46: "🚶", 93: "🏊",
-  82: "🧘", 9: "💪", 83: "💃", 45: "⚽", 54: "🎾", 104: "🥊",
+  0: "medal", 1: "run", 7: "bike", 17: "barbell", 46: "walk", 93: "swimming",
+  82: "yoga", 9: "barbell", 83: "music", 45: "ball-football", 54: "ball-tennis", 104: "karate",
 };
 
 export async function GET(req: NextRequest) {
@@ -106,7 +106,7 @@ export async function GET(req: NextRequest) {
     actMap.get(date)!.push({
       id:    d.id,
       name:  a.name ?? "Activité",
-      emoji: MEAL_EMOJI[a.activityType] ?? "🏅",
+      emoji: MEAL_EMOJI[a.activityType] ?? "medal",
       thumb: a.photoDataUrl,
     });
   }

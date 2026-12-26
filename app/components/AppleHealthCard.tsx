@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconCircleCheck, IconCircleX, IconCopy, IconCheck, IconRefresh, IconAlertCircle, IconLoader2, IconUpload } from "@tabler/icons-react";
@@ -269,7 +270,7 @@ export default function AppleHealthCard({ connected: initConnected = false, last
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
             style={{ background: "linear-gradient(135deg,rgba(255,45,85,0.2),rgba(255,149,0,0.2))", border: "1px solid var(--layer-3)" }}>
-            🍎
+            <Glyph name="apple" />
           </div>
           <div>
             <p className="font-semibold text-[14px]" style={{ color: "var(--text-primary)" }}>Apple Health</p>
@@ -300,7 +301,7 @@ export default function AppleHealthCard({ connected: initConnected = false, last
               color:      tab === t ? "var(--text-primary)"   : "var(--text-muted)",
               border:     tab === t ? "1px solid var(--border-strong)" : "1px solid transparent",
             }}>
-            {t === "shortcut" ? "⚡ Shortcut iOS" : "📥 Import XML"}
+            {t === "shortcut" ? <><Glyph name="bolt" /> Shortcut iOS</> : <><Glyph name="download" /> Import XML</>}
           </button>
         ))}
       </div>

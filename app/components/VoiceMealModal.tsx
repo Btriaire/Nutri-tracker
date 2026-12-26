@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconX, IconSparkles, IconCheck, IconPlus, IconMinus, IconMicrophone, IconPlayerStopFilled } from "@tabler/icons-react";
@@ -45,11 +46,11 @@ interface SpeechRecognitionLike {
 }
 
 const MEAL_META: Record<MealType, { label: string; emoji: string; color: string }> = {
-  breakfast: { label: "Petit-déj",  emoji: "🍳", color: "var(--carbs)" },
-  morning_snack: { label: "Coll. matin", emoji: "🍎", color: "var(--fiber)" },
-  lunch:     { label: "Déjeuner",   emoji: "🥗", color: "var(--fiber)" },
-  dinner:    { label: "Dîner",      emoji: "🍽️", color: "var(--protein)" },
-  snacks:    { label: "Collation",  emoji: "🍎", color: "var(--calories)" },
+  breakfast: { label: "Petit-déj",  emoji: "egg", color: "var(--carbs)" },
+  morning_snack: { label: "Coll. matin", emoji: "apple", color: "var(--fiber)" },
+  lunch:     { label: "Déjeuner",   emoji: "salad", color: "var(--fiber)" },
+  dinner:    { label: "Dîner",      emoji: "tools-kitchen-2", color: "var(--protein)" },
+  snacks:    { label: "Collation",  emoji: "apple", color: "var(--calories)" },
 };
 const MEAL_ORDER: MealType[] = ["breakfast", "lunch", "dinner", "snacks"];
 
@@ -395,7 +396,7 @@ export default function VoiceMealModal({ date, onAdded, onClose }: Props) {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[12px]" style={{ color: "var(--text-muted)" }}>
-                  ✨ {items.length} aliment{items.length > 1 ? "s" : ""} reconnu{items.length > 1 ? "s" : ""}
+                  <Glyph name="sparkles" /> {items.length} aliment{items.length > 1 ? "s" : ""} reconnu{items.length > 1 ? "s" : ""}
                 </span>
                 <button onClick={() => { setPhase("idle"); setItems([]); }}
                   className="text-[12px] px-2 py-0.5 rounded-md" style={{ background: "var(--layer-3)", color: "var(--text-muted)" }}>
@@ -443,7 +444,7 @@ export default function VoiceMealModal({ date, onAdded, onClose }: Props) {
                           <button onClick={() => !isSaving && cycleMeal(idx)}
                             className="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full text-[12px] font-medium transition-all active:scale-95"
                             style={{ background: `color-mix(in srgb, ${mm.color} 12%, transparent)`, border: `1px solid color-mix(in srgb, ${mm.color} 33%, transparent)`, color: mm.color }}>
-                            <span>{mm.emoji}</span>{mm.label}
+                            <span><Glyph name={mm.emoji} /></span>{mm.label}
                           </button>
                           <div className="mt-1.5"><MacroBar proteinG={n.proteinG} carbsG={n.carbsG} fatG={n.fatG} /></div>
                           <p className="text-[12px] mt-1" style={{ color: "var(--text-muted)" }}>
@@ -485,7 +486,7 @@ export default function VoiceMealModal({ date, onAdded, onClose }: Props) {
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-[14px] font-semibold transition-all active:scale-[0.98]"
                 style={{ background: phase === "saving" ? `color-mix(in srgb, ${ACCENT} 44%, transparent)` : ACCENT, color: "var(--bg)", boxShadow: phase !== "saving" ? `0 4px 20px color-mix(in srgb, ${ACCENT} 21%, transparent)` : "none" }}>
                 {phase === "saving" ? (
-                  <><motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}>⏳</motion.span> Ajout en cours…</>
+                  <><motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}><Glyph name="hourglass" /></motion.span> Ajout en cours…</>
                 ) : (
                   <><IconCheck size={16} stroke={2.5} /> Ajouter {selected.length} aliment{selected.length > 1 ? "s" : ""} · {totals.calories} kcal</>
                 )}

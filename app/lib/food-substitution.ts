@@ -154,19 +154,19 @@ const CATEGORY_KEYWORDS: Record<string, string[]> = {
  *  every screen that groups foods by inferFoodCategory() (meal habits, the
  *  food bank, future ones) shows the same label/emoji for the same category. */
 export const CATEGORY_META: Record<string, { label: string; emoji: string }> = {
-  feculents:    { label: "Féculents",       emoji: "🌾" },
-  legumineuses: { label: "Légumineuses",    emoji: "🫘" },
-  viande:       { label: "Viandes",         emoji: "🥩" },
-  poisson:      { label: "Poissons",        emoji: "🐟" },
-  oeuf:         { label: "Œufs",            emoji: "🥚" },
-  laitage:      { label: "Laitages",        emoji: "🧀" },
-  legume:       { label: "Légumes",         emoji: "🥦" },
-  fruit:        { label: "Fruits",          emoji: "🍎" },
-  oleagineux:   { label: "Oléagineux",      emoji: "🥜" },
-  corpsgras:    { label: "Corps gras",      emoji: "🧈" },
-  sucrerie:     { label: "Sucré",           emoji: "🍫" },
-  boisson:      { label: "Boissons",        emoji: "🥤" },
-  autre:        { label: "Autre",           emoji: "🍽️" },
+  feculents:    { label: "Féculents",       emoji: "wheat" },
+  legumineuses: { label: "Légumineuses",    emoji: "seedling" },
+  viande:       { label: "Viandes",         emoji: "meat" },
+  poisson:      { label: "Poissons",        emoji: "fish" },
+  oeuf:         { label: "Œufs",            emoji: "egg" },
+  laitage:      { label: "Laitages",        emoji: "cheese" },
+  legume:       { label: "Légumes",         emoji: "carrot" },
+  fruit:        { label: "Fruits",          emoji: "apple" },
+  oleagineux:   { label: "Oléagineux",      emoji: "acorn" },
+  corpsgras:    { label: "Corps gras",      emoji: "droplet" },
+  sucrerie:     { label: "Sucré",           emoji: "chocolate" },
+  boisson:      { label: "Boissons",        emoji: "cup" },
+  autre:        { label: "Autre",           emoji: "tools-kitchen-2" },
 };
 
 function normalizeForCategory(s: string): string {

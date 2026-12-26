@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { format } from "date-fns";
@@ -97,10 +98,11 @@ export default function PhotoStrip({ photos }: Props) {
             </motion.div>
             <button
               onClick={() => setLightbox(null)}
+              aria-label="Fermer"
               className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
               style={{ background: "rgba(255,255,255,0.15)", color: "white" }}
             >
-              ✕
+              <Glyph name="x" />
             </button>
           </motion.div>
         )}

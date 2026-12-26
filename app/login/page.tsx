@@ -121,7 +121,7 @@ export default function LoginPage() {
                 <IconMail size={14} className="absolute left-3 top-1/2 -translate-y-1/2"
                   style={{ color: "var(--text-muted)" }} />
                 <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-                  className="input pl-9" placeholder="vous@exemple.com"
+                  className="input !pl-9" placeholder="vous@exemple.com"
                   required autoComplete="email" />
               </div>
             </div>
@@ -132,7 +132,7 @@ export default function LoginPage() {
                 <IconLock size={14} className="absolute left-3 top-1/2 -translate-y-1/2"
                   style={{ color: "var(--text-muted)" }} />
                 <input type="password" value={pass} onChange={(e) => setPass(e.target.value)}
-                  className="input pl-9" placeholder="••••••••"
+                  className="input !pl-9" placeholder="••••••••"
                   required autoComplete="current-password" />
               </div>
             </div>

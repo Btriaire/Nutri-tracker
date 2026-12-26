@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useEffect, useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -52,7 +53,7 @@ function musculationDuration(sets: string): number {
 }
 
 function activityEmoji(type: number): string {
-  return ACTIVITY_OPTIONS.find((a) => a.type === type)?.emoji ?? "🏅";
+  return ACTIVITY_OPTIONS.find((a) => a.type === type)?.emoji ?? "medal";
 }
 
 // ─── Activity color palette ───────────────────────────────────────────────────
@@ -199,7 +200,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
       const json = await res.json() as { activity?: ManualActivity };
       if (json.activity) {
         setActivities(prev => [json.activity!, ...prev]);
-        showToast(`✓ ${data.name} ajouté · ${Math.round(data.durationMin)} min · ${data.caloriesBurned ?? 0} kcal`, true);
+        showToast(`${data.name} ajouté · ${Math.round(data.durationMin)} min · ${data.caloriesBurned ?? 0} kcal`, true);
         setDetailExercise(null);
       } else {
         showToast("Réponse inattendue du serveur", false);
@@ -424,7 +425,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
       const json = await res.json() as { activity?: ManualActivity };
       if (json.activity) {
         setActivities((prev) => [json.activity!, ...prev]);
-        showToast(`✓ ${tpl.name} enregistré`, true);
+        showToast(`${tpl.name} enregistré`, true);
         setShowTemplates(false);
       } else {
         showToast("Réponse inattendue du serveur", false);
@@ -477,7 +478,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
       const json = await res.json() as { activity?: ManualActivity };
       if (json.activity) {
         setActivities((prev) => [json.activity!, ...prev]);
-        showToast(`✓ ${exercise.name} ajouté (30 min · ${caloriesBurned} kcal)`, true);
+        showToast(`${exercise.name} ajouté (30 min · ${caloriesBurned} kcal)`, true);
       } else {
         showToast("Réponse inattendue du serveur", false);
       }
@@ -743,7 +744,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
                 color: "var(--text-secondary)",
               }}
             >
-              🔍 Sport
+              <Glyph name="search" /> Sport
             </button>
             <button onClick={() => setShowForm((x) => !x)} className="btn btn-primary gap-2 px-3 py-2 text-[13px]">
               <IconPlus size={14} /> Ajouter
@@ -1128,7 +1129,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
                                 <div className="flex-1 min-w-0">
                                   <p className="text-[14px] font-bold leading-tight mb-1" style={{ color: "var(--text-primary)" }}>
                                     {dispName}
-                                    {edit.name && <span className="text-[12px] ml-1.5" style={{ color: "var(--protein)" }}>✎</span>}
+                                    {edit.name && <span className="text-[12px] ml-1.5" style={{ color: "var(--protein)" }}><Glyph name="pencil" /></span>}
                                   </p>
                                   <div className="flex items-center gap-2">
                                     <span className="text-[12px] font-bold px-1.5 py-0.5 rounded-full"
@@ -1392,7 +1393,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
                 {Math.floor(gf.sleepMinutes / 60)}h{String(gf.sleepMinutes % 60).padStart(2, "0")} de sommeil
               </p>
               <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
-                {gf.sleepMinutes >= 420 ? "✓ Bonne récupération" : "⚠ Sommeil insuffisant"}
+                {gf.sleepMinutes >= 420 ? <><Glyph name="check" /> Bonne récupération</> : <><Glyph name="alert-triangle" /> Sommeil insuffisant</>}
               </p>
             </div>
           </motion.div>
@@ -1400,7 +1401,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
 
         {(gf?.sessions?.length ?? 0) === 0 && activities.length === 0 && !showForm && (
           <div className="flex flex-col items-center gap-3 py-12">
-            <span className="text-5xl">🏃</span>
+            <span className="text-5xl"><Glyph name="run" /></span>
             <p className="text-[14px] font-medium" style={{ color: "var(--text-secondary)" }}>
               {isOnToday ? "Aucune activité aujourd'hui" : "Aucune activité ce jour"}
             </p>
@@ -1467,7 +1468,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
             onAdded={() => {
               setShowVoice(false);
               navigate(date);
-              showToast("✓ Activité(s) ajoutée(s) par Nutri-IA", true);
+              showToast("Activité(s) ajoutée(s) par Nutri-IA", true);
             }}
           />
         )}
@@ -1482,7 +1483,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
             onSaved={() => {
               setShowGym(false);
               navigate(date);
-              showToast("✓ Séance enregistrée", true);
+              showToast("Séance enregistrée", true);
             }}
           />
         )}

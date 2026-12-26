@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -257,7 +258,7 @@ export default function FaceScanClient() {
               <p className="text-[12px] mt-1 italic" style={{ color: "var(--text-secondary)" }}>{f.relevance}</p>
               {f.source && REFERENCE_LABELS[f.source] && (
                 <p className="text-[12px] mt-1.5 font-medium" style={{ color: "var(--indigo)" }}>
-                  📎 {REFERENCE_LABELS[f.source]}
+                  <Glyph name="paperclip" /> {REFERENCE_LABELS[f.source]}
                 </p>
               )}
             </div>
@@ -283,7 +284,7 @@ export default function FaceScanClient() {
 
       {scan.analysis.conseil && (
         <div className="rounded-lg p-3" style={{ background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.25)" }}>
-          <p className="text-[12px] font-semibold mb-1" style={{ color: "var(--fiber)" }}>💡 Conseil bien-être</p>
+          <p className="text-[12px] font-semibold mb-1" style={{ color: "var(--fiber)" }}><Glyph name="bulb" /> Conseil bien-être</p>
           <p className="text-[12px]" style={{ color: "var(--text-secondary)" }}>{scan.analysis.conseil}</p>
         </div>
       )}

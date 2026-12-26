@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import {
@@ -40,28 +41,12 @@ const MOOD_LABELS: Record<number, string> = {
   5: "Excellente humeur",
 };
 
-const MOOD_EMOJIS: Record<number, string> = {
-  1: "😞",
-  2: "😔",
-  3: "😐",
-  4: "🙂",
-  5: "😄",
-};
-
 const WEEK_LABEL_NAMES: Record<number, string> = {
   1: "Sérénité",
   2: "Inquiétude",
   3: "Neutralité",
   4: "Bien-être",
   5: "Euphorie",
-};
-
-const WEEK_LABEL_COLORS: Record<number, string> = {
-  1: "🔴",
-  2: "🟠",
-  3: "🔵",
-  4: "🟢",
-  5: "🟡",
 };
 
 // ISO weekday: Monday = 0 … Sunday = 6 (for our column layout)
@@ -190,7 +175,7 @@ export default function PixelWall({ points, today }: Props) {
                 const dayLabel = format(day, "EEEE d MMMM", { locale: fr });
                 const dayLabelCap = dayLabel.charAt(0).toUpperCase() + dayLabel.slice(1);
                 const tooltipText = mood != null
-                  ? `${dayLabelCap} · ${MOOD_EMOJIS[mood]} ${MOOD_LABELS[mood]}`
+                  ? `${dayLabelCap} · ${MOOD_LABELS[mood]}`
                   : isFuture
                     ? dayLabelCap
                     : `${dayLabelCap} · Pas de donnée`;
@@ -249,7 +234,7 @@ export default function PixelWall({ points, today }: Props) {
         >
           Cette semaine, couleur dominante&nbsp;:&nbsp;
           <span className="font-semibold" style={{ color: "var(--text-primary)" }}>
-            {WEEK_LABEL_COLORS[weekSummary]} {WEEK_LABEL_NAMES[weekSummary]}
+            <Glyph name="circle-filled" style={{ color: MOOD_COLORS[weekSummary] }} /> {WEEK_LABEL_NAMES[weekSummary]}
           </span>
         </div>
       )}

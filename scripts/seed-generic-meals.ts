@@ -63,7 +63,7 @@ async function main() {
       updatedAt:       now,
     });
 
-    console.log(`✔ Repas générique ${kcal} kcal créé`);
+    console.log(`Repas générique ${kcal} kcal créé`);
   }
   console.log("Done.");
 }

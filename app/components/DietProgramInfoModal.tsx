@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconX } from "@tabler/icons-react";
@@ -51,7 +52,7 @@ export default function DietProgramInfoModal({ onClose, programId = "tl" }: Prop
         >
           <div className="flex items-center justify-between px-4 py-3 flex-shrink-0" style={{ borderBottom: "1px solid var(--border)" }}>
             <p className="text-[13.5px] font-semibold flex items-center gap-1.5" style={{ color: "var(--text-primary)" }}>
-              {program.icon} {program.name}
+              <Glyph name={program.icon} /> {program.name}
             </p>
             <button onClick={onClose} className="p-1 rounded-lg" style={{ color: "var(--text-muted)" }}>
               <IconX size={17} stroke={1.5} />

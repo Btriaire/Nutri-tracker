@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { format, subDays } from "date-fns";
@@ -192,7 +193,7 @@ export default function GymSessionModal({ date, onSaved, onClose }: Props) {
       if (!res.ok) throw new Error("api");
       const d = await res.json() as { program?: GymProgram };
       if (d.program) setPrograms((prev) => [d.program as GymProgram, ...prev]);
-      setSavedNote("✓ Programme enregistré");
+      setSavedNote("Programme enregistré");
       setTimeout(() => setSavedNote(null), 2500);
     } catch {
       setSavedNote("Erreur d'enregistrement");
@@ -563,7 +564,7 @@ export default function GymSessionModal({ date, onSaved, onClose }: Props) {
               className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-[14px] font-semibold transition-all active:scale-[0.98] disabled:opacity-40"
               style={{ background: ACCENT_SOLID, color: "#fff", boxShadow: exercises.length > 0 ? `0 4px 20px color-mix(in srgb, ${ACCENT} 21%, transparent)` : "none" }}>
               {saving ? (
-                <><motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}>⏳</motion.span> Enregistrement…</>
+                <><motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}><Glyph name="hourglass" /></motion.span> Enregistrement…</>
               ) : (
                 <><IconCheck size={16} stroke={2.5} /> Enregistrer · {totalSets} séries · {Math.round(totalVolume)} kg</>
               )}

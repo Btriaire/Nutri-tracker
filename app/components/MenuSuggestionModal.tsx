@@ -1,5 +1,7 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
+import { getFoodPic } from "@/app/components/FoodPictogram";
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -117,7 +119,7 @@ function SuggestionCard({
         <div className="flex items-start gap-3 mb-3">
           <div className="flex items-center justify-center w-10 h-10 rounded-xl flex-shrink-0 text-[22px]"
             style={{ background: "var(--layer-2)", border: "1px solid var(--border)" }}>
-            {suggestion.emoji}
+            <Glyph name={getFoodPic(suggestion.name).emoji} />
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-[14px] font-semibold leading-tight" style={{ color: "var(--text-primary)" }}>
@@ -213,7 +215,7 @@ function SuggestionCard({
             border: "1px solid rgba(139,92,246,0.2)",
           }}>
           <p className="text-[12px] leading-relaxed" style={{ color: "#c4b5fd" }}>
-            <span className="font-semibold">💡 Conseil ·</span> {suggestion.tip}
+            <span className="font-semibold"><Glyph name="bulb" /> Conseil ·</span> {suggestion.tip}
           </p>
         </div>
       )}
@@ -469,7 +471,7 @@ export default function MenuSuggestionModal({ open, meal, date, goals, alreadyKc
             {/* Footer note */}
             <div className="px-5 pb-6 pt-0 flex-shrink-0">
               <p className="text-center text-[12px]" style={{ color: "var(--text-muted)" }}>
-                ✨ Suggestions générées par IA · inspirées de l&apos;approche Jean-Michel Cohen
+                <Glyph name="sparkles" /> Suggestions générées par IA · inspirées de l&apos;approche Jean-Michel Cohen
               </p>
             </div>
           </motion.div>

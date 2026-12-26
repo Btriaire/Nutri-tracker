@@ -56,7 +56,6 @@ export interface SuggestionIngredient {
 export interface MealSuggestion {
   id:          string;
   name:        string;
-  emoji:       string;
   description: string;
   prepTimeMin: number;
   difficulty:  "facile" | "moyen";
@@ -156,7 +155,6 @@ Format JSON exact :
     {
       "id": "s1",
       "name": "Œufs cocotte aux tomates",
-      "emoji": "🥚",
       "description": "Œufs en ramequin avec tomates concassées, cuisson au four 12 min.",
       "prepTimeMin": 12,
       "difficulty": "facile",

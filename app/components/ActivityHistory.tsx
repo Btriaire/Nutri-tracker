@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { format as dateFmt, parseISO } from "date-fns";
@@ -62,8 +63,8 @@ export default function ActivityHistory({ history, stepsGoal }: { history: Activ
                   <div className="px-3 py-2 rounded-xl text-[12px] space-y-1"
                     style={{ background: "var(--surface-hover)", border: "1px solid var(--border)" }}>
                     <p style={{ color: "var(--text-muted)" }}>{label}</p>
-                    {steps > 0 && <p style={{ color: "#63b3ed" }}>👟 {steps.toLocaleString("fr-FR")} pas</p>}
-                    {sport > 0 && <p style={{ color: "var(--calories)" }}>🏅 {sport} min sport</p>}
+                    {steps > 0 && <p style={{ color: "#63b3ed" }}><Glyph name="shoe" /> {steps.toLocaleString("fr-FR")} pas</p>}
+                    {sport > 0 && <p style={{ color: "var(--calories)" }}><Glyph name="medal" /> {sport} min sport</p>}
                   </div>
                 );
               }}
@@ -123,7 +124,7 @@ export default function ActivityHistory({ history, stepsGoal }: { history: Activ
                   <div className="flex items-center gap-1 w-[60px] flex-shrink-0">
                     {p.steps > 0 ? (
                       <>
-                        <span className="text-[12px]">👟</span>
+                        <span className="text-[12px]"><Glyph name="shoe" /></span>
                         <span className="text-[12px] font-semibold tabular-nums"
                           style={{ color: stepsOk ? "var(--fit-green)" : "var(--text-secondary)" }}>
                           {p.steps >= 1000 ? `${(p.steps / 1000).toFixed(1)}k` : String(p.steps)}
@@ -139,7 +140,7 @@ export default function ActivityHistory({ history, stepsGoal }: { history: Activ
                     {p.sessions.slice(0, 3).map((s, i) => (
                       <span key={i} className="text-[12px] px-1.5 py-0.5 rounded-md flex-shrink-0"
                         style={{ background: "rgba(249,115,22,0.1)", color: "var(--calories)", fontSize: 11 }}>
-                        {s.emoji} {s.durationMin}min
+                        <Glyph name={s.emoji} /> {s.durationMin}min
                       </span>
                     ))}
                     {p.sessions.length === 0 && (
@@ -177,7 +178,7 @@ export default function ActivityHistory({ history, stepsGoal }: { history: Activ
                         {p.sessions.map((s, i) => (
                           <div key={i} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg"
                             style={{ background: "var(--layer-1)", border: "1px solid var(--layer-2)" }}>
-                            <span className="text-[14px] flex-shrink-0">{s.emoji}</span>
+                            <span className="text-[14px] flex-shrink-0"><Glyph name={s.emoji} /></span>
                             <span className="flex-1 text-[12px] font-medium truncate"
                               style={{ color: "var(--text-secondary)" }}>{s.name}</span>
                             <span className="text-[12px] tabular-nums flex-shrink-0"

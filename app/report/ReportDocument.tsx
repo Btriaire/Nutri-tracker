@@ -1,3 +1,4 @@
+import Glyph from "@/app/components/Glyph";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import {
@@ -289,7 +290,7 @@ function SectionTitle({ icon, title, color }: { icon: string; title: string; col
       style={{ borderBottom: `2px solid color-mix(in srgb, ${color} 20%, transparent)` }}>
       <div className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
         style={{ background: `color-mix(in srgb, ${color} 9%, transparent)` }}>
-        <span className="text-[15px]">{icon}</span>
+        <span className="text-[15px]"><Glyph name={icon} /></span>
       </div>
       <h2 className="text-[15px] font-bold tracking-tight" style={{ color: "var(--text-primary)" }}>
         {title}
@@ -343,7 +344,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center"
               style={{ background: "linear-gradient(135deg,var(--calories),#fb923c)" }}>
-              <span className="text-[18px]">🥦</span>
+              <span className="text-[18px]"><Glyph name="carrot" /></span>
             </div>
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-widest" style={{ color: "var(--calories)" }}>NutriTracker</p>
@@ -374,15 +375,15 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           {/* Period + meta */}
           <div className="grid grid-cols-2 gap-3">
             {[
-              { icon: "📅", label: "Période analysée", value: `${fmtDate(data.meta.from)} → ${fmtDate(data.meta.to)}` },
-              { icon: "📊", label: "Durée",            value: `${data.meta.totalDays} jours calendaires` },
-              { icon: "🍽️", label: "Jours enregistrés (nutrition)", value: `${data.nutrition.daysLogged} jours` },
-              { icon: "🏃", label: "Jours avec activité",           value: `${data.activity.daysWithData} jours` },
-              { icon: "📏", label: "Relevés de mensurations",       value: data.measurements.entriesCount ? `${data.measurements.entriesCount}` : "—" },
-              { icon: "🔎", label: "Scans visage",                  value: `${data.faceScan.scansCount}` },
+              { icon: "calendar", label: "Période analysée", value: `${fmtDate(data.meta.from)} → ${fmtDate(data.meta.to)}` },
+              { icon: "chart-bar", label: "Durée",            value: `${data.meta.totalDays} jours calendaires` },
+              { icon: "tools-kitchen-2", label: "Jours enregistrés (nutrition)", value: `${data.nutrition.daysLogged} jours` },
+              { icon: "run", label: "Jours avec activité",           value: `${data.activity.daysWithData} jours` },
+              { icon: "ruler", label: "Relevés de mensurations",       value: data.measurements.entriesCount ? `${data.measurements.entriesCount}` : "—" },
+              { icon: "search", label: "Scans visage",                  value: `${data.faceScan.scansCount}` },
             ].map(({ icon, label, value }) => (
               <div key={label} className="glass p-3 rounded-xl">
-                <p className="text-[12px] mb-1" style={{ color: "var(--text-muted)" }}>{icon} {label}</p>
+                <p className="text-[12px] mb-1" style={{ color: "var(--text-muted)" }}><Glyph name={icon} /> {label}</p>
                 <p className="text-[13px] font-semibold" style={{ color: "var(--text-primary)" }}>{value}</p>
               </div>
             ))}
@@ -398,7 +399,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           RÉSUMÉ EXÉCUTIF
       ═══════════════════════════════════════════════════════════ */}
       <div className="glass p-5 mb-5 report-page-break">
-        <SectionTitle icon="📋" title="Résumé exécutif" color="var(--calories)" />
+        <SectionTitle icon="clipboard" title="Résumé exécutif" color="var(--calories)" />
 
         <div className="grid grid-cols-2 gap-3 mb-4">
           <KpiCard
@@ -478,7 +479,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           NUTRITION
       ═══════════════════════════════════════════════════════════ */}
       <div className="glass p-5 mb-5">
-        <SectionTitle icon="🍽️" title="Nutrition" color="var(--calories)" />
+        <SectionTitle icon="tools-kitchen-2" title="Nutrition" color="var(--calories)" />
 
         <div className="grid grid-cols-2 gap-4 mb-5">
           {/* Macro donut */}
@@ -508,14 +509,14 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           {/* Water + fiber stats */}
           <div className="space-y-2">
             {[
-              { icon: "💧", label: "Eau / jour",     val: data.nutrition.avgWaterMl,  goal: data.profile.goals.waterMl,   unit: " mL",  color: "var(--fat)" },
-              { icon: "🌿", label: "Fibres / jour",  val: data.nutrition.avgFiberG,   goal: data.profile.goals.fiberGrams, unit: " g",  color: "var(--fiber)" },
-              { icon: "📅", label: "Jours loggés",   val: data.nutrition.daysLogged,  goal: data.meta.totalDays,          unit: " j",  color: "var(--calories)" },
+              { icon: "droplet", label: "Eau / jour",     val: data.nutrition.avgWaterMl,  goal: data.profile.goals.waterMl,   unit: " mL",  color: "var(--fat)" },
+              { icon: "leaf", label: "Fibres / jour",  val: data.nutrition.avgFiberG,   goal: data.profile.goals.fiberGrams, unit: " g",  color: "var(--fiber)" },
+              { icon: "calendar", label: "Jours loggés",   val: data.nutrition.daysLogged,  goal: data.meta.totalDays,          unit: " j",  color: "var(--calories)" },
             ].map(({ icon, label, val, goal, unit, color }) => (
               <div key={label} className="flex items-center justify-between px-3 py-2 rounded-xl"
                 style={{ background: "var(--layer-1)", border: "1px solid var(--border)" }}>
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px]">{icon}</span>
+                  <span className="text-[12px]"><Glyph name={icon} /></span>
                   <span className="text-[12px]" style={{ color: "var(--text-muted)" }}>{label}</span>
                 </div>
                 <span className="text-[12px] font-semibold" style={{ color }}>
@@ -596,13 +597,13 @@ export default function ReportDocument({ data }: { data: ReportData }) {
         (data.reportSynthesis.bonnesHabitudes.length > 0 || data.reportSynthesis.mauvaisesHabitudes.length > 0
           || data.reportSynthesis.alimentsAFavoriser.length > 0 || data.reportSynthesis.alimentsAEviter.length > 0) && (
           <div className="glass p-5 mb-5 report-page-break">
-            <SectionTitle icon="🍎" title="Habitudes alimentaires" color="var(--ok)" />
+            <SectionTitle icon="apple" title="Habitudes alimentaires" color="var(--ok)" />
 
             <div className="grid grid-cols-2 gap-3 mb-4">
               {data.reportSynthesis.bonnesHabitudes.length > 0 && (
                 <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(52,211,153,0.25)" }}>
                   <div className="px-3 py-2" style={{ background: "rgba(52,211,153,0.08)", borderBottom: "1px solid rgba(52,211,153,0.15)" }}>
-                    <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--fiber)" }}>👍 Bonnes habitudes</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--fiber)" }}><Glyph name="thumb-up" /> Bonnes habitudes</p>
                   </div>
                   <div className="divide-y" style={{ borderColor: "rgba(52,211,153,0.15)" }}>
                     {data.reportSynthesis.bonnesHabitudes.map((h, i) => (
@@ -614,7 +615,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
               {data.reportSynthesis.mauvaisesHabitudes.length > 0 && (
                 <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(248,113,113,0.25)" }}>
                   <div className="px-3 py-2" style={{ background: "rgba(248,113,113,0.08)", borderBottom: "1px solid rgba(248,113,113,0.15)" }}>
-                    <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--danger)" }}>👎 À corriger</p>
+                    <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--danger)" }}><Glyph name="thumb-down" /> À corriger</p>
                   </div>
                   <div className="divide-y" style={{ borderColor: "rgba(248,113,113,0.15)" }}>
                     {data.reportSynthesis.mauvaisesHabitudes.map((h, i) => (
@@ -628,7 +629,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
             {data.reportSynthesis.alimentsAFavoriser.length > 0 && (
               <div className="rounded-xl overflow-hidden mb-3" style={{ border: "1px solid rgba(52,211,153,0.25)" }}>
                 <div className="px-3 py-2" style={{ background: "rgba(52,211,153,0.08)", borderBottom: "1px solid rgba(52,211,153,0.15)" }}>
-                  <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--fiber)" }}>✅ Aliments à favoriser</p>
+                  <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--fiber)" }}><Glyph name="circle-check" /> Aliments à favoriser</p>
                 </div>
                 <div className="divide-y" style={{ borderColor: "rgba(52,211,153,0.15)" }}>
                   {data.reportSynthesis.alimentsAFavoriser.map((f, i) => (
@@ -644,7 +645,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
             {data.reportSynthesis.alimentsAEviter.length > 0 && (
               <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(248,113,113,0.25)" }}>
                 <div className="px-3 py-2" style={{ background: "rgba(248,113,113,0.08)", borderBottom: "1px solid rgba(248,113,113,0.15)" }}>
-                  <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--danger)" }}>⛔ Aliments à limiter / éviter</p>
+                  <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--danger)" }}><Glyph name="ban" /> Aliments à limiter / éviter</p>
                 </div>
                 <div className="divide-y" style={{ borderColor: "rgba(248,113,113,0.15)" }}>
                   {data.reportSynthesis.alimentsAEviter.map((f, i) => (
@@ -668,7 +669,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           ACTIVITÉ PHYSIQUE
       ═══════════════════════════════════════════════════════════ */}
       <div className="glass p-5 mb-5 report-page-break">
-        <SectionTitle icon="🏃" title="Activité physique" color="var(--fit-green)" />
+        <SectionTitle icon="run" title="Activité physique" color="var(--fit-green)" />
 
         <div className="grid grid-cols-2 gap-3 mb-4">
           {[
@@ -729,7 +730,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           MICRONUTRIMENTS & SUPPLÉMENTS
       ═══════════════════════════════════════════════════════════ */}
       <div className="glass p-5 mb-5 report-page-break">
-        <SectionTitle icon="💊" title="Micronutriments & Suppléments" color="var(--protein)" />
+        <SectionTitle icon="pill" title="Micronutriments & Suppléments" color="var(--protein)" />
 
         {/* KPIs */}
         <div className="grid grid-cols-3 gap-2 mb-4">
@@ -874,13 +875,13 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           SANTÉ & VITAUX
       ═══════════════════════════════════════════════════════════ */}
       <div className="glass p-5 mb-5">
-        <SectionTitle icon="❤️" title="Santé & Constantes vitales" color="var(--fit-red)" />
+        <SectionTitle icon="heart" title="Santé & Constantes vitales" color="var(--fit-red)" />
 
         {/* Weight */}
         {(data.health.weightStart || data.health.weightEnd) && (
           <div className="glass p-4 mb-4 rounded-xl">
             <p className="text-[12px] font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-muted)" }}>
-              ⚖️ Évolution du poids
+              <Glyph name="scale" /> Évolution du poids
             </p>
             <div className="flex items-center justify-between">
               <div className="text-center">
@@ -974,7 +975,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
         {data.measurements.latest && (
           <div className="glass p-4 mb-4 rounded-xl">
             <p className="text-[12px] font-semibold uppercase tracking-wider mb-3" style={{ color: "var(--text-muted)" }}>
-              📏 Mensurations {data.measurements.entriesCount > 1 ? `(${data.measurements.first?.month} → ${data.measurements.latest?.month})` : `(${data.measurements.latest.month})`}
+              <Glyph name="ruler" /> Mensurations {data.measurements.entriesCount > 1 ? `(${data.measurements.first?.month} → ${data.measurements.latest?.month})` : `(${data.measurements.latest.month})`}
             </p>
             <div className="space-y-1.5">
               {MEASUREMENT_FIELDS.map(key => {
@@ -1002,12 +1003,12 @@ export default function ReportDocument({ data }: { data: ReportData }) {
         {/* Vitals grid */}
         <div className="grid grid-cols-2 gap-3 mb-4">
           {[
-            { icon: "❤️", label: "FC moyenne",   val: fmtN(data.health.avgHR, " bpm"),   color: "var(--fit-red)" },
-            { icon: "🩸", label: "Tension moy",  val: data.health.avgSys ? `${data.health.avgSys}/${data.health.avgDia}` : "—", unit: "mmHg", color: "var(--danger)" },
-            { icon: "💨", label: "SpO₂",         val: fmtN(data.health.latestSpO2, "%"),  color: "var(--fat)" },
+            { icon: "heart", label: "FC moyenne",   val: fmtN(data.health.avgHR, " bpm"),   color: "var(--fit-red)" },
+            { icon: "droplet", label: "Tension moy",  val: data.health.avgSys ? `${data.health.avgSys}/${data.health.avgDia}` : "—", unit: "mmHg", color: "var(--danger)" },
+            { icon: "wind", label: "SpO₂",         val: fmtN(data.health.latestSpO2, "%"),  color: "var(--fat)" },
           ].filter(v => v.val !== "—").map(({ icon, label, val, unit, color }) => (
             <div key={label} className="glass px-3 py-2.5 rounded-xl flex items-center gap-3">
-              <span className="text-[14px]">{icon}</span>
+              <span className="text-[14px]"><Glyph name={icon} /></span>
               <div>
                 <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>{label}</p>
                 <p className="text-[15px] font-bold" style={{ color }}>
@@ -1056,7 +1057,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           <div className="rounded-xl overflow-hidden mb-3" style={{ border: "1px solid var(--border)" }}>
             <div className="px-3 py-2.5 flex items-center justify-between" style={{ background: "var(--layer-1)", borderBottom: "1px solid var(--border)" }}>
               <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
-                🩺 Symptômes enregistrés
+                <Glyph name="stethoscope" /> Symptômes enregistrés
               </p>
               <span className="text-[12px] px-2 py-0.5 rounded-full"
                 style={{ background: "rgba(251,146,60,0.12)", color: "var(--calories)", border: "1px solid rgba(251,146,60,0.3)" }}>
@@ -1085,7 +1086,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           <div className="flex items-center justify-between px-3 py-2.5 rounded-xl"
             style={{ background: "rgba(192,132,252,0.07)", border: "1px solid rgba(192,132,252,0.2)" }}>
             <div className="flex items-center gap-2">
-              <span className="text-[14px]">💊</span>
+              <span className="text-[14px]"><Glyph name="pill" /></span>
               <p className="text-[12px]" style={{ color: "var(--text-secondary)" }}>Médicaments enregistrés</p>
             </div>
             <p className="text-[13px] font-semibold" style={{ color: "var(--accent)" }}>{data.health.medicationsTotal} prises</p>
@@ -1098,13 +1099,13 @@ export default function ReportDocument({ data }: { data: ReportData }) {
       ═══════════════════════════════════════════════════════════ */}
       {data.glucose.enabled && data.glucose.daysWithData > 0 && (
         <div className="glass p-5 mb-5">
-          <SectionTitle icon="🩸" title="Glycémie" color="var(--fat)" />
+          <SectionTitle icon="droplet" title="Glycémie" color="var(--fat)" />
 
           <div className="grid grid-cols-3 gap-3 mb-4">
-            <KpiCard icon={<span>📊</span>} label="Moyenne" value={fmtN(data.glucose.avgMmol, "", 1)} unit="mmol/L" color="var(--fat)" />
-            <KpiCard icon={<span>🎯</span>} label="Dans la cible" value={fmtN(data.glucose.timeInRangePct, "", 0)} unit="%"
+            <KpiCard icon={<span><Glyph name="chart-bar" /></span>} label="Moyenne" value={fmtN(data.glucose.avgMmol, "", 1)} unit="mmol/L" color="var(--fat)" />
+            <KpiCard icon={<span><Glyph name="target" /></span>} label="Dans la cible" value={fmtN(data.glucose.timeInRangePct, "", 0)} unit="%"
               sub={`${data.glucose.targetMinMmol}–${data.glucose.targetMaxMmol} mmol/L`} color="var(--fiber)" />
-            <KpiCard icon={<span>📅</span>} label="Jours suivis" value={String(data.glucose.daysWithData)} color="var(--protein)" />
+            <KpiCard icon={<span><Glyph name="calendar" /></span>} label="Jours suivis" value={String(data.glucose.daysWithData)} color="var(--protein)" />
           </div>
 
           {data.glucose.daily.length >= 2 && (
@@ -1150,7 +1151,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
       ═══════════════════════════════════════════════════════════ */}
       {data.health.symptomHistory.length > 0 && (
         <div className="glass p-5 mb-5 report-page-break">
-          <SectionTitle icon="🩺" title="Historique des symptômes" color="var(--calories)" />
+          <SectionTitle icon="stethoscope" title="Historique des symptômes" color="var(--calories)" />
 
           <div className="space-y-4">
             {data.health.symptomHistory.map(day => {
@@ -1159,16 +1160,16 @@ export default function ReportDocument({ data }: { data: ReportData }) {
                 general: "var(--carbs)", neurologique: "var(--protein)", cutane: "var(--fiber)",
               };
               const SCAT_ICON: Record<string, string> = {
-                douleur: "🤕", digestif: "🫃", respiratoire: "🫁",
-                general: "🌡️", neurologique: "🧠", cutane: "🩹",
+                douleur: "bandage", digestif: "mood-sick", respiratoire: "lungs",
+                general: "temperature", neurologique: "brain", cutane: "bandage",
               };
               const SEV_COLOR: Record<string, string> = {
                 "léger": "var(--fiber)", "modéré": "var(--carbs)", "sévère": "var(--danger)",
               };
-              const ALERT_CFG: Record<string, { color: string; dot: string }> = {
-                vert:   { color: "var(--fiber)", dot: "🟢" },
-                orange: { color: "var(--carbs)", dot: "🟡" },
-                rouge:  { color: "var(--danger)", dot: "🔴" },
+              const ALERT_CFG: Record<string, { color: string }> = {
+                vert:   { color: "var(--fiber)" },
+                orange: { color: "var(--carbs)" },
+                rouge:  { color: "var(--danger)" },
               };
               return (
                 <div key={day.date} className="report-card">
@@ -1193,7 +1194,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
                         <span key={i}
                           className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px] font-medium"
                           style={{ background: `color-mix(in srgb, ${sevColor} 8%, transparent)`, border: `1px solid color-mix(in srgb, ${sevColor} 27%, transparent)`, color: sevColor }}>
-                          <span>{SCAT_ICON[s.category] ?? "🩺"}</span>
+                          <span><Glyph name={SCAT_ICON[s.category] ?? "stethoscope"} /></span>
                           {s.name}
                           {s.severity && <span style={{ opacity: 0.7 }}>· {s.severity}</span>}
                           {s.time && <span style={{ opacity: 0.5 }}>· {s.time}</span>}
@@ -1208,7 +1209,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
                     return (
                       <div className="flex items-start gap-2 pl-3.5 py-1.5 rounded-lg"
                         style={{ background: `color-mix(in srgb, ${cfg.color} 5%, transparent)`, border: `1px solid color-mix(in srgb, ${cfg.color} 19%, transparent)` }}>
-                        <span className="text-[12px] flex-shrink-0">{cfg.dot}</span>
+                        <span className="text-[12px] flex-shrink-0"><Glyph name="circle-filled" style={{ color: cfg.color }} /></span>
                         <div>
                           <p className="text-[12px] font-semibold" style={{ color: cfg.color }}>
                             Nutri-IA-Med · {day.synthesis.alertLabel}
@@ -1234,7 +1235,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
         <div className="glass p-4 mb-5">
           <div className="flex items-center justify-between mb-2.5">
             <div className="flex items-center gap-2">
-              <span className="text-[13px]">🔎</span>
+              <span className="text-[13px]"><Glyph name="search" /></span>
               <p className="text-[12px] font-bold" style={{ color: "var(--text-primary)" }}>Scan Visage</p>
               <span className="text-[12px]" style={{ color: "var(--text-muted)" }}>
                 {data.faceScan.scansCount} scan{data.faceScan.scansCount > 1 ? "s" : ""}
@@ -1296,20 +1297,20 @@ export default function ReportDocument({ data }: { data: ReportData }) {
       ═══════════════════════════════════════════════════════════ */}
       {data.latestSynthesis && (() => {
         const s = data.latestSynthesis;
-        const ALERT_CFG: Record<string, { color: string; bg: string; border: string; dot: string }> = {
-          vert:   { color: "var(--fiber)", bg: "rgba(52,211,153,0.10)",  border: "rgba(52,211,153,0.3)",  dot: "🟢" },
-          orange: { color: "var(--carbs)", bg: "rgba(251,191,36,0.10)",  border: "rgba(251,191,36,0.3)",  dot: "🟡" },
-          rouge:  { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", border: "rgba(248,113,113,0.3)", dot: "🔴" },
+        const ALERT_CFG: Record<string, { color: string; bg: string; border: string }> = {
+          vert:   { color: "var(--fiber)", bg: "rgba(52,211,153,0.10)",  border: "rgba(52,211,153,0.3)" },
+          orange: { color: "var(--carbs)", bg: "rgba(251,191,36,0.10)",  border: "rgba(251,191,36,0.3)" },
+          rouge:  { color: "var(--danger)", bg: "rgba(248,113,113,0.10)", border: "rgba(248,113,113,0.3)" },
         };
         const cfg = ALERT_CFG[s.alertLevel] ?? ALERT_CFG.vert;
         return (
           <div className="glass p-5 mb-5">
-            <SectionTitle icon="🤖" title="Synthèse Nutri-IA-Med" color="var(--protein)" />
+            <SectionTitle icon="robot" title="Synthèse Nutri-IA-Med" color="var(--protein)" />
 
             {/* Alert badge */}
             <div className="flex items-center gap-2 px-3 py-2 rounded-xl mb-4"
               style={{ background: cfg.bg, border: `1px solid ${cfg.border}` }}>
-              <span className="text-[14px]">{cfg.dot}</span>
+              <span className="text-[14px]"><Glyph name="circle-filled" style={{ color: cfg.color }} /></span>
               <span className="text-[13px] font-semibold" style={{ color: cfg.color }}>{s.alertLabel}</span>
               {s.generatedAt && (
                 <span className="ml-auto text-[12px]" style={{ color: "var(--text-muted)" }}>
@@ -1325,15 +1326,15 @@ export default function ReportDocument({ data }: { data: ReportData }) {
             {/* Sections */}
             <div className="space-y-2 mb-4">
               {[
-                { icon: "❤️", label: "Constantes",  text: s.vitaux,    show: true },
-                { icon: "🩺", label: "Symptômes",   text: s.symptomes, show: !!s.symptomes },
-                { icon: "🥗", label: "Nutrition",   text: s.nutrition, show: true },
-                { icon: "🏃", label: "Activité",    text: s.activite,  show: !!s.activite },
+                { icon: "heart", label: "Constantes",  text: s.vitaux,    show: true },
+                { icon: "stethoscope", label: "Symptômes",   text: s.symptomes, show: !!s.symptomes },
+                { icon: "salad", label: "Nutrition",   text: s.nutrition, show: true },
+                { icon: "run", label: "Activité",    text: s.activite,  show: !!s.activite },
               ].filter(sec => sec.show).map(({ icon, label, text }) => (
                 <div key={label}
                   className="flex items-start gap-2.5 px-3 py-2.5 rounded-xl"
                   style={{ background: "rgba(167,139,250,0.05)", border: "1px solid rgba(167,139,250,0.15)" }}>
-                  <span className="text-[13px] flex-shrink-0 mt-0.5">{icon}</span>
+                  <span className="text-[13px] flex-shrink-0 mt-0.5"><Glyph name={icon} /></span>
                   <div className="min-w-0">
                     <p className="text-[12px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--text-muted)" }}>{label}</p>
                     <p className="text-[12px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>{text}</p>
@@ -1347,7 +1348,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
               <div className="rounded-xl overflow-hidden mb-3" style={{ border: "1px solid rgba(167,139,250,0.25)" }}>
                 <div className="px-3 py-2" style={{ background: "rgba(167,139,250,0.08)", borderBottom: "1px solid rgba(167,139,250,0.15)" }}>
                   <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--protein)" }}>
-                    💡 Recommandations
+                    <Glyph name="bulb" /> Recommandations
                   </p>
                 </div>
                 <div className="divide-y" style={{ borderColor: "rgba(167,139,250,0.15)" }}>
@@ -1377,7 +1378,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
       ═══════════════════════════════════════════════════════════ */}
       {data.reportSynthesis && (
         <div className="glass p-5 mb-5 report-page-break">
-          <SectionTitle icon="📝" title="Synthèse & plan d'action" color="var(--fiber)" />
+          <SectionTitle icon="notes" title="Synthèse & plan d'action" color="var(--fiber)" />
 
           <p className="text-[12px] leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
             {data.reportSynthesis.resume}
@@ -1386,7 +1387,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           <div className="space-y-2 mb-4">
             <div className="flex items-start gap-2.5 px-3 py-2.5 rounded-xl"
               style={{ background: "rgba(52,211,153,0.05)", border: "1px solid rgba(52,211,153,0.15)" }}>
-              <span className="text-[13px] flex-shrink-0 mt-0.5">🔁</span>
+              <span className="text-[13px] flex-shrink-0 mt-0.5"><Glyph name="repeat" /></span>
               <div className="min-w-0">
                 <p className="text-[12px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--text-muted)" }}>Habitudes observées</p>
                 <p className="text-[12px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>{data.reportSynthesis.habitudes}</p>
@@ -1394,7 +1395,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
             </div>
             <div className="flex items-start gap-2.5 px-3 py-2.5 rounded-xl"
               style={{ background: "rgba(96,165,250,0.05)", border: "1px solid rgba(96,165,250,0.15)" }}>
-              <span className="text-[13px] flex-shrink-0 mt-0.5">📈</span>
+              <span className="text-[13px] flex-shrink-0 mt-0.5"><Glyph name="trending-up" /></span>
               <div className="min-w-0">
                 <p className="text-[12px] font-semibold uppercase tracking-wider mb-0.5" style={{ color: "var(--text-muted)" }}>Évolution sur la période</p>
                 <p className="text-[12px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>{data.reportSynthesis.evolution}</p>
@@ -1406,7 +1407,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
             <div className="rounded-xl overflow-hidden mb-3" style={{ border: "1px solid rgba(248,113,113,0.25)" }}>
               <div className="px-3 py-2" style={{ background: "rgba(248,113,113,0.08)", borderBottom: "1px solid rgba(248,113,113,0.15)" }}>
                 <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--danger)" }}>
-                  ⚠️ Défis identifiés
+                  <Glyph name="alert-triangle" /> Défis identifiés
                 </p>
               </div>
               <div className="divide-y" style={{ borderColor: "rgba(248,113,113,0.15)" }}>
@@ -1424,7 +1425,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
             <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(52,211,153,0.25)" }}>
               <div className="px-3 py-2" style={{ background: "rgba(52,211,153,0.08)", borderBottom: "1px solid rgba(52,211,153,0.15)" }}>
                 <p className="text-[12px] font-semibold uppercase tracking-wider" style={{ color: "var(--fiber)" }}>
-                  💡 Propositions pour la prochaine période
+                  <Glyph name="bulb" /> Propositions pour la prochaine période
                 </p>
               </div>
               <div className="divide-y" style={{ borderColor: "rgba(52,211,153,0.15)" }}>

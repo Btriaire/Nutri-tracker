@@ -1,18 +1,19 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconLoader2, IconChevronDown, IconChevronUp } from "@tabler/icons-react";
 
 const CHART_TYPE_OPTIONS: { value: string; label: string; icon: string }[] = [
-  { value: "area", label: "Aire",     icon: "📈" },
-  { value: "bar",  label: "Barres",   icon: "📊" },
-  { value: "line", label: "Ligne",    icon: "〰️" },
+  { value: "area", label: "Aire",     icon: "chart-area" },
+  { value: "bar",  label: "Barres",   icon: "chart-bar" },
+  { value: "line", label: "Ligne",    icon: "chart-line" },
 ];
 
 const MACRO_DISPLAY_OPTIONS: { value: string; label: string; icon: string }[] = [
-  { value: "rings", label: "Anneaux", icon: "🔵" },
-  { value: "bars",  label: "Barres",  icon: "📊" },
-  { value: "pie",   label: "Camembert", icon: "🥧" },
+  { value: "rings", label: "Anneaux", icon: "circle-filled" },
+  { value: "bars",  label: "Barres",  icon: "chart-bar" },
+  { value: "pie",   label: "Camembert", icon: "chart-pie" },
 ];
 
 export default function ChartPrefsPanel() {
@@ -72,7 +73,7 @@ export default function ChartPrefsPanel() {
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base flex-shrink-0"
             style={{ background: "rgba(167,139,250,0.12)", border: "1px solid rgba(167,139,250,0.2)" }}>
-            🎨
+            <Glyph name="palette" />
           </div>
           <div className="text-left">
             <p className="font-semibold text-[13.5px]" style={{ color: "var(--text-primary)" }}>Graphiques</p>
@@ -109,7 +110,7 @@ export default function ChartPrefsPanel() {
                         background: calType === opt.value ? "rgba(167,139,250,0.15)" : "var(--layer-1)",
                         border: `1.5px solid ${calType === opt.value ? "rgba(167,139,250,0.5)" : "var(--layer-2)"}`,
                       }}>
-                      <span style={{ fontSize: 20 }}>{opt.icon}</span>
+                      <span style={{ fontSize: 20 }}><Glyph name={opt.icon} /></span>
                       <span className="text-[12px] font-medium"
                         style={{ color: calType === opt.value ? "var(--protein)" : "var(--text-muted)" }}>
                         {opt.label}
@@ -132,7 +133,7 @@ export default function ChartPrefsPanel() {
                         background: macroDisp === opt.value ? "rgba(52,211,153,0.12)" : "var(--layer-1)",
                         border: `1.5px solid ${macroDisp === opt.value ? "rgba(52,211,153,0.4)" : "var(--layer-2)"}`,
                       }}>
-                      <span style={{ fontSize: 20 }}>{opt.icon}</span>
+                      <span style={{ fontSize: 20 }}><Glyph name={opt.icon} /></span>
                       <span className="text-[12px] font-medium"
                         style={{ color: macroDisp === opt.value ? "var(--fiber)" : "var(--text-muted)" }}>
                         {opt.label}
@@ -155,7 +156,7 @@ export default function ChartPrefsPanel() {
                         background: wtType === opt.value ? "rgba(251,191,36,0.12)" : "var(--layer-1)",
                         border: `1.5px solid ${wtType === opt.value ? "rgba(251,191,36,0.4)" : "var(--layer-2)"}`,
                       }}>
-                      <span style={{ fontSize: 20 }}>{opt.icon}</span>
+                      <span style={{ fontSize: 20 }}><Glyph name={opt.icon} /></span>
                       <span className="text-[12px] font-medium"
                         style={{ color: wtType === opt.value ? "var(--carbs)" : "var(--text-muted)" }}>
                         {opt.label}
@@ -173,7 +174,7 @@ export default function ChartPrefsPanel() {
                   onClick={() => setShowMicro(v => !v)}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-base">🔬</span>
+                    <span className="text-base"><Glyph name="microscope" /></span>
                     <span className="text-[12.5px]" style={{ color: "var(--text-secondary)" }}>Micro-nutriments</span>
                   </div>
                   <div className="w-10 h-5.5 rounded-full relative flex-shrink-0 transition-all"
@@ -187,7 +188,7 @@ export default function ChartPrefsPanel() {
               {/* ── Save ── */}
               <button onClick={handleSave} disabled={saving}
                 className="btn btn-primary w-full gap-2 text-[13px]" style={{ height: "42px" }}>
-                {saved ? "✓ Préférences sauvegardées" : saving ? <><IconLoader2 size={12} className="animate-spin" /> Sauvegarde…</> : "Appliquer les préférences"}
+                {saved ? <><Glyph name="check" /> Préférences sauvegardées</> : saving ? <><IconLoader2 size={12} className="animate-spin" /> Sauvegarde…</> : "Appliquer les préférences"}
               </button>
             </div>
           </motion.div>

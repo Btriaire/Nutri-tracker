@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
     }
     return line;
   });
-  const medLines = medications.map(m => `- ${m.name}${m.dose ? ` ${m.dose}` : ""}${m.taken ? " ✓ pris" : " (non pris)"}`);
+  const medLines = medications.map(m => `- ${m.name}${m.dose ? ` ${m.dose}` : ""}${m.taken ? " (pris)" : " (non pris)"}`);
 
   // ── Compose the user message ───────────────────────────────────────────────
 

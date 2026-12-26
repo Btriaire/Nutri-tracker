@@ -34,8 +34,8 @@ function stripTimestamps(obj: unknown): unknown {
 }
 
 const EMOJI: Record<number, string> = {
-  1: "🏃", 3: "🏃", 7: "🚴", 8: "🚴", 9: "💪", 17: "🏋️", 46: "🚶",
-  82: "🧘", 83: "💃", 93: "🏊", 104: "🥊", 45: "⚽", 54: "🎾",
+  1: "run", 3: "run", 7: "bike", 8: "bike", 9: "barbell", 17: "barbell", 46: "walk",
+  82: "yoga", 83: "music", 93: "swimming", 104: "karate", 45: "ball-football", 54: "ball-tennis",
 };
 
 export default async function ActivityPage() {
@@ -84,7 +84,7 @@ export default async function ActivityPage() {
       const sessions = ((gf?.sessions ?? []) as { name: string; activityType: number; durationMin: number; calories?: number | null }[])
         .map(s => ({
           name:        s.name,
-          emoji:       EMOJI[s.activityType] ?? "🏅",
+          emoji:       EMOJI[s.activityType] ?? "medal",
           durationMin: s.durationMin,
           calories:    s.calories ?? null,
         }));
@@ -113,7 +113,7 @@ export default async function ActivityPage() {
       entry.sportKcal += kcal;
       entry.sessions.push({
         name:        (m.customName as string) || "Activité",
-        emoji:       EMOJI[actType] ?? "🏅",
+        emoji:       EMOJI[actType] ?? "medal",
         durationMin: dur,
         calories:    kcal || null,
       });

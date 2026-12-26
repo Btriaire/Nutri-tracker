@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconPlus, IconMinus, IconX, IconChevronDown } from "@tabler/icons-react";
@@ -20,14 +21,14 @@ function uid() {
 // ─── Presets ──────────────────────────────────────────────────────────────────
 
 const PRESETS = [
-  { type: "Vin rouge",  emoji: "🍷", ml: 150, abv: 13 },
-  { type: "Vin blanc",  emoji: "🥂", ml: 150, abv: 12 },
-  { type: "Bière 25cl", emoji: "🍺", ml: 250, abv: 5  },
-  { type: "Bière 33cl", emoji: "🍺", ml: 330, abv: 5  },
-  { type: "Champagne",  emoji: "🍾", ml: 125, abv: 12 },
-  { type: "Whisky",     emoji: "🥃", ml: 40,  abv: 40 },
-  { type: "Vodka",      emoji: "🥃", ml: 40,  abv: 40 },
-  { type: "Cocktail",   emoji: "🍹", ml: 200, abv: 8  },
+  { type: "Vin rouge",  emoji: "glass-full", ml: 150, abv: 13 },
+  { type: "Vin blanc",  emoji: "glass-champagne", ml: 150, abv: 12 },
+  { type: "Bière 25cl", emoji: "beer", ml: 250, abv: 5  },
+  { type: "Bière 33cl", emoji: "beer", ml: 330, abv: 5  },
+  { type: "Champagne",  emoji: "glass-champagne", ml: 125, abv: 12 },
+  { type: "Whisky",     emoji: "glass", ml: 40,  abv: 40 },
+  { type: "Vodka",      emoji: "glass", ml: 40,  abv: 40 },
+  { type: "Cocktail",   emoji: "glass-cocktail", ml: 200, abv: 8  },
 ] as const;
 
 // ─── Drink SVG Icons ──────────────────────────────────────────────────────────
@@ -276,7 +277,7 @@ export default function AlcoolTracker({ date, initialDrinks = [], weeklyGoalUnit
   const addCustom = async () => {
     if (customMl <= 0 || customAbv <= 0) return;
     const drink: AlcoolDrink = {
-      id: uid(), type: customType.trim() || "Boisson", emoji: "🥂",
+      id: uid(), type: customType.trim() || "Boisson", emoji: "glass-champagne",
       ml: customMl, abv: customAbv,
       units: calcUnits(customMl, customAbv), kcal: calcKcal(customMl, customAbv),
     };
@@ -356,7 +357,7 @@ export default function AlcoolTracker({ date, initialDrinks = [], weeklyGoalUnit
               exit={{ opacity: 0, scale: 0.85 }}
               className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[12px]"
               style={{ background: "rgba(192,132,252,0.10)", border: "1px solid rgba(192,132,252,0.25)" }}>
-              <span>{d.emoji}</span>
+              <span><Glyph name={d.emoji} /></span>
               <span style={{ color: "var(--text-secondary)" }}>{d.type}</span>
               <span className="font-semibold tabular-nums" style={{ color: "var(--accent)" }}>
                 {d.units.toFixed(1)}u

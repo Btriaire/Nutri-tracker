@@ -4,18 +4,18 @@
 // fichier qui l'importe).
 
 export const ACTIVITY_OPTIONS = [
-  { type: 0,   emoji: "🏅", label: "Activité libre" },
-  { type: 1,   emoji: "🏃", label: "Course à pied" },
-  { type: 7,   emoji: "🚴", label: "Vélo" },
-  { type: 17,  emoji: "🏋️", label: "Musculation" },
-  { type: 46,  emoji: "🚶", label: "Marche" },
-  { type: 93,  emoji: "🏊", label: "Natation" },
-  { type: 82,  emoji: "🧘", label: "Yoga" },
-  { type: 9,   emoji: "💪", label: "Aérobic / HIIT" },
-  { type: 83,  emoji: "💃", label: "Danse" },
-  { type: 45,  emoji: "⚽", label: "Football" },
-  { type: 54,  emoji: "🎾", label: "Tennis" },
-  { type: 104, emoji: "🥊", label: "Boxe" },
+  { type: 0,   emoji: "medal", label: "Activité libre" },
+  { type: 1,   emoji: "run", label: "Course à pied" },
+  { type: 7,   emoji: "bike", label: "Vélo" },
+  { type: 17,  emoji: "barbell", label: "Musculation" },
+  { type: 46,  emoji: "walk", label: "Marche" },
+  { type: 93,  emoji: "swimming", label: "Natation" },
+  { type: 82,  emoji: "yoga", label: "Yoga" },
+  { type: 9,   emoji: "barbell", label: "Aérobic / HIIT" },
+  { type: 83,  emoji: "music", label: "Danse" },
+  { type: 45,  emoji: "ball-football", label: "Football" },
+  { type: 54,  emoji: "ball-tennis", label: "Tennis" },
+  { type: 104, emoji: "karate", label: "Boxe" },
 ];
 
 export const MET: Record<number, number> = {

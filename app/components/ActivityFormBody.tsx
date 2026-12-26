@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { ACTIVITY_OPTIONS, isMuscu } from "@/app/lib/activity-form";
 import type { FormState } from "@/app/lib/activity-form";
 
@@ -76,7 +77,7 @@ export default function ActivityFormBody({
             color: "var(--protein)",
           }}
         >
-          🔍 NutriTrack-Sport — parcourir les exercices
+          <Glyph name="search" /> NutriTrack-Sport — parcourir les exercices
         </button>
       )}
 
@@ -89,7 +90,7 @@ export default function ActivityFormBody({
               background: form.actType === opt.type ? "rgba(167,139,250,0.12)" : "var(--layer-1)",
               border: `1px solid ${form.actType === opt.type ? "rgba(167,139,250,0.5)" : "var(--border)"}`,
             }}>
-            <span className="text-[18px]">{opt.emoji}</span>
+            <span className="text-[18px]"><Glyph name={opt.emoji} /></span>
             <span className="text-[12px] leading-tight" style={{ color: form.actType === opt.type ? "var(--protein)" : "var(--text-muted)" }}>
               {opt.label.split(" ")[0]}
             </span>

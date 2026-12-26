@@ -17,9 +17,9 @@ import type { DietProgramId, DietProgramPrefs, FoodEntry, MealType } from "./typ
 // (l'utilisateur peut avoir mangé l'aliment sans le logger précisément).
 
 export const DIET_PROGRAMS: Record<DietProgramId, { name: string; shortDesc: string; icon: string }> = {
-  tl:          { name: "Programme Dr.T-L",       shortDesc: "Régime prescrit — repères précis par repas", icon: "🩺" },
-  tl_nk:       { name: "Dr.T-L · NK (12/10/26)", shortDesc: "Ordonnance personnalisée du 12/10/26", icon: "🩺" },
-  cholesterol: { name: "Anti-cholestérol (LDL)", shortDesc: "Limiter graisses saturées/trans, favoriser fibres et oméga-3", icon: "❤️" },
+  tl:          { name: "Programme Dr.T-L",       shortDesc: "Régime prescrit — repères précis par repas", icon: "stethoscope" },
+  tl_nk:       { name: "Dr.T-L · NK (12/10/26)", shortDesc: "Ordonnance personnalisée du 12/10/26", icon: "stethoscope" },
+  cholesterol: { name: "Anti-cholestérol (LDL)", shortDesc: "Limiter graisses saturées/trans, favoriser fibres et oméga-3", icon: "heart" },
 };
 
 /** Résout le programme actif en gérant la compat avec l'ancien flag booléen

@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -135,7 +136,7 @@ export default function BankDashboard({ foods }: { foods: BankFood[] }) {
                   return (
                     <div key={c.cat} className="flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: colorForIndex(i) }} />
-                      <span className="text-[12px] flex-1 truncate" style={{ color: "var(--text-secondary)" }}>{meta.emoji} {meta.label}</span>
+                      <span className="text-[12px] flex-1 truncate" style={{ color: "var(--text-secondary)" }}><Glyph name={meta.emoji} /> {meta.label}</span>
                       <span className="text-[12px] tabular-nums flex-shrink-0" style={{ color: "var(--text-muted)" }}>{c.pct}%</span>
                     </div>
                   );

@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useMemo, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,12 +22,12 @@ interface Props {
 type CategoryFilter = "tous" | ExerciseEntry["category"];
 
 const CATEGORY_TABS: { id: CategoryFilter; label: string; emoji: string }[] = [
-  { id: "tous",          label: "Tous",       emoji: "🏅" },
-  { id: "cardio",        label: "Cardio",     emoji: "🏃" },
-  { id: "musculation",   label: "Muscu",      emoji: "🏋️" },
-  { id: "sport",         label: "Sport",      emoji: "⚽" },
-  { id: "fonctionnel",   label: "Fonct.",     emoji: "🔥" },
-  { id: "flexibilite",   label: "Flex",       emoji: "🧘" },
+  { id: "tous",          label: "Tous",       emoji: "medal" },
+  { id: "cardio",        label: "Cardio",     emoji: "run" },
+  { id: "musculation",   label: "Muscu",      emoji: "barbell" },
+  { id: "sport",         label: "Sport",      emoji: "ball-football" },
+  { id: "fonctionnel",   label: "Fonct.",     emoji: "flame" },
+  { id: "flexibilite",   label: "Flex",       emoji: "yoga" },
 ];
 
 const CATEGORY_COLORS: Record<ExerciseEntry["category"], string> = {
@@ -116,7 +117,7 @@ export default function SportSearchModal({ open, onClose, onSelect, onCustomize,
 
             {/* Header */}
             <div className="flex items-center gap-3 px-4 pb-3 flex-shrink-0">
-              <span className="text-xl">🔍</span>
+              <span className="text-xl"><Glyph name="search" /></span>
               <div className="flex-1">
                 <p className="text-[15px] font-semibold" style={{ color: "var(--text-primary)" }}>
                   NutriTrack-Sport
@@ -171,7 +172,7 @@ export default function SportSearchModal({ open, onClose, onSelect, onCustomize,
                       color: active ? "var(--protein)" : "var(--text-secondary)",
                     }}
                   >
-                    <span>{tab.emoji}</span>
+                    <span><Glyph name={tab.emoji} /></span>
                     {tab.label}
                   </button>
                 );
@@ -182,7 +183,7 @@ export default function SportSearchModal({ open, onClose, onSelect, onCustomize,
             <div className="flex-1 overflow-y-auto px-4 pb-6" style={{ overscrollBehavior: "contain" }}>
               {filtered.length === 0 ? (
                 <div className="flex flex-col items-center gap-3 py-12">
-                  <span className="text-4xl">😶</span>
+                  <span className="text-4xl"><Glyph name="mood-empty" /></span>
                   <p className="text-[14px] font-medium" style={{ color: "var(--text-secondary)" }}>
                     Aucun exercice trouvé
                   </p>
@@ -244,7 +245,7 @@ function ExerciseCard({
         className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0"
         style={{ background: "var(--layer-2)", border: "1px solid var(--border)" }}
       >
-        {exercise.emoji}
+        <Glyph name={exercise.emoji} />
       </div>
 
       {/* Info */}

@@ -133,9 +133,9 @@ export async function GET(req: NextRequest) {
 
   const userMsg = `Analyse holistique — ${periodLabel}
 
-📅 Données disponibles : ${logDays} jours de nutrition, ${fitDays} jours d'activité/santé
+Données disponibles : ${logDays} jours de nutrition, ${fitDays} jours d'activité/santé
 
-🍽️ NUTRITION (${calArr.length} jours loggués)
+NUTRITION (${calArr.length} jours loggués)
 - Calories moy. : ${avg(calArr) ?? "—"} kcal/j
 - Protéines moy. : ${avg(protArr) ?? "—"} g/j
 - Glucides moy. : ${avg(carbArr) ?? "—"} g/j
@@ -143,22 +143,22 @@ export async function GET(req: NextRequest) {
 - Fibres moy. : ${avg(fiberArr) ?? "—"} g/j
 - Eau moy. : ${waterArr.length ? Math.round(avg(waterArr)! / 10) / 100 : "—"} L/j
 
-⚖️ POIDS
+POIDS
 - Début de période : ${firstW ? `${firstW} kg` : "—"}
 - Fin de période : ${lastW ? `${lastW} kg` : "—"}
 - Variation : ${weightDelta !== null ? `${weightDelta > 0 ? "+" : ""}${weightDelta} kg` : "—"}
 
-🏃 ACTIVITÉ
+ACTIVITÉ
 - Pas moy. : ${avg(stepsArr)?.toLocaleString("fr-FR") ?? "—"} pas/j
 - Minutes actives moy. : ${avg(activeMinArr) ?? "—"} min/j
 - Calories brûlées moy. : ${avg(burnedArr) ?? "—"} kcal/j
 - Séances manuelles : ${actSnap.size} (${totalActivityMin} min, ${totalActivityKcal} kcal)
 - Activités principales : ${topActivities.length ? topActivities.join(", ") : "aucune"}
 
-😴 SOMMEIL
+SOMMEIL
 - Durée moy. : ${sleepArr.length ? `${Math.floor((avg(sleepArr)! / 60))}h${String(avg(sleepArr)! % 60).padStart(2, "0")}` : "—"}/nuit (${sleepArr.length} nuits)
 
-❤️ CARDIO & SANTÉ
+CARDIO & SANTÉ
 - FC repos moy. : ${avg(hrArr) ?? "—"} bpm
 - PA moy. : ${avgBpSys ? `${avgBpSys}/${avgBpDia} mmHg` : "—"} (${bpReadings.length} mesures)`;
 
@@ -166,14 +166,14 @@ export async function GET(req: NextRequest) {
 
 Génère une analyse approfondie STRUCTURÉE en 5 sections courtes (2-3 phrases chacune) :
 
-1. 🍽️ **Nutrition** — bilan macro, équilibre alimentaire, points forts et axes d'amélioration
-2. ⚖️ **Poids & Composition** — tendance, interprétation, projection
-3. 🏃 **Activité & Performance** — volume, régularité, qualité des séances
-4. 😴 **Récupération** — sommeil et signaux de récupération
-5. 🎯 **Plan d'action** — 3 actions concrètes et prioritaires pour la semaine prochaine
+1. **Nutrition** — bilan macro, équilibre alimentaire, points forts et axes d'amélioration
+2. **Poids & Composition** — tendance, interprétation, projection
+3. **Activité & Performance** — volume, régularité, qualité des séances
+4. **Récupération** — sommeil et signaux de récupération
+5. **Plan d'action** — 3 actions concrètes et prioritaires pour la semaine prochaine
 
-Ton : expert bienveillant, factuel, motivant. Utilise des emojis pour les titres. Sois précis avec les chiffres fournis.
-Ne commence pas par "Bien sûr" ou "Voici". Commence directement par "🍽️ Nutrition".
+Ton : expert bienveillant, factuel, motivant. Garde exactement ces titres en gras, sans emoji. Sois précis avec les chiffres fournis.
+Ne commence pas par "Bien sûr" ou "Voici". Commence directement par "**Nutrition**".
 Réponds en français. Maximum 300 mots.`;
 
   try {

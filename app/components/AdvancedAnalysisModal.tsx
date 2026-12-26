@@ -1,5 +1,7 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
+import { parseAnalysis } from "@/app/lib/parse-analysis";
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconX, IconLoader2, IconBrain, IconFlame, IconScale, IconRun, IconMoon, IconHeart } from "@tabler/icons-react";
@@ -63,26 +65,6 @@ function StatRow({ icon, label, value, unit, color }: {
       </span>
     </div>
   );
-}
-
-// Parse AI markdown text into sections for nice rendering
-function parseAnalysis(text: string): { emoji: string; title: string; body: string }[] {
-  const sections: { emoji: string; title: string; body: string }[] = [];
-  // Split on lines starting with emoji + **
-  const parts = text.split(/\n(?=[🍽️⚖️🏃😴🎯])/u);
-  for (const part of parts) {
-    const trimmed = part.trim();
-    if (!trimmed) continue;
-    // Extract emoji + title from **…**
-    const m = trimmed.match(/^([🍽️⚖️🏃😴🎯]\s*)\*\*([^*]+)\*\*\s*[—–-]?\s*([\s\S]*)$/u);
-    if (m) {
-      sections.push({ emoji: m[1].trim(), title: m[2].trim(), body: m[3].trim() });
-    } else {
-      // Fallback: no title, whole thing is body
-      sections.push({ emoji: "", title: "", body: trimmed });
-    }
-  }
-  return sections;
 }
 
 export default function AdvancedAnalysisModal({ open, onClose }: Props) {
@@ -231,14 +213,14 @@ export default function AdvancedAnalysisModal({ open, onClose }: Props) {
                   Données brutes
                 </p>
                 <StatRow icon={<IconFlame size={14} />} label="Calories moy." value={d.avgCalories} unit="kcal/j" color="var(--calories)" />
-                <StatRow icon={<span className="text-[12px]">🥩</span>} label="Protéines moy." value={d.avgProtein} unit="g/j" color="var(--protein)" />
-                <StatRow icon={<span className="text-[12px]">💧</span>} label="Eau moy." value={d.avgWaterL} unit="L/j" color="#38bdf8" />
+                <StatRow icon={<span className="text-[12px]"><Glyph name="meat" /></span>} label="Protéines moy." value={d.avgProtein} unit="g/j" color="var(--protein)" />
+                <StatRow icon={<span className="text-[12px]"><Glyph name="droplet" /></span>} label="Eau moy." value={d.avgWaterL} unit="L/j" color="#38bdf8" />
                 {d.lastWeight && (
                   <StatRow icon={<IconScale size={14} />} label="Poids actuel" value={d.lastWeight} unit="kg" color="var(--fiber)" />
                 )}
                 {d.weightDelta !== null && (
                   <StatRow
-                    icon={<span className="text-[12px]">{(d.weightDelta ?? 0) <= 0 ? "📉" : "📈"}</span>}
+                    icon={<span className="text-[12px]">{(d.weightDelta ?? 0) <= 0 ? <Glyph name="trending-down" /> : <Glyph name="trending-up" />}</span>}
                     label="Variation poids"
                     value={`${(d.weightDelta ?? 0) > 0 ? "+" : ""}${d.weightDelta}`}
                     unit="kg"
@@ -249,10 +231,10 @@ export default function AdvancedAnalysisModal({ open, onClose }: Props) {
                 <StatRow icon={<IconMoon size={14} />} label="Sommeil moy." value={SleepLabel(d.avgSleepMin)} color="#818cf8" />
                 <StatRow icon={<IconHeart size={14} />} label="FC repos moy." value={d.avgHR} unit="bpm" color="var(--fit-red)" />
                 {d.avgBpSys && (
-                  <StatRow icon={<span className="text-[12px]">🩺</span>} label="Tension moy." value={`${d.avgBpSys}/${d.avgBpDia}`} unit="mmHg" color="var(--text-secondary)" />
+                  <StatRow icon={<span className="text-[12px]"><Glyph name="stethoscope" /></span>} label="Tension moy." value={`${d.avgBpSys}/${d.avgBpDia}`} unit="mmHg" color="var(--text-secondary)" />
                 )}
                 {d.activityCount > 0 && (
-                  <StatRow icon={<span className="text-[12px]">🏋️</span>} label="Séances sport" value={d.activityCount} color="var(--protein)" />
+                  <StatRow icon={<span className="text-[12px]"><Glyph name="barbell" /></span>} label="Séances sport" value={d.activityCount} color="var(--protein)" />
                 )}
               </div>
 
@@ -266,7 +248,7 @@ export default function AdvancedAnalysisModal({ open, onClose }: Props) {
                   >
                     {s.title && (
                       <p className="text-[13px] font-semibold mb-1.5" style={{ color: "var(--text-primary)" }}>
-                        {s.emoji} {s.title}
+                        <Glyph name={s.icon} /> {s.title}
                       </p>
                     )}
                     <p className="text-[12px] leading-relaxed" style={{ color: "var(--text-secondary)" }}>

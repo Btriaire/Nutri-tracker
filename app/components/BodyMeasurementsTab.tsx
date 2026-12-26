@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { alpha } from "@/app/lib/color";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -172,7 +173,7 @@ export default function BodyMeasurementsTab() {
             Mensurations corporelles
           </p>
           <p className="text-[12px] mt-0.5" style={{ color: "var(--text-muted)" }}>
-            📅 {latestEntry ? `Dernière saisie : ${format(parseISO(latestEntry.date), "d MMM yyyy", { locale: fr })}` : "Aucune saisie"} · {entries.length} mesure{entries.length > 1 ? "s" : ""}
+            <Glyph name="calendar" /> {latestEntry ? `Dernière saisie : ${format(parseISO(latestEntry.date), "d MMM yyyy", { locale: fr })}` : "Aucune saisie"} · {entries.length} mesure{entries.length > 1 ? "s" : ""}
           </p>
         </div>
         <button
@@ -257,7 +258,7 @@ export default function BodyMeasurementsTab() {
           </div>
         </div>
         <p className="text-[12px] mt-3 text-center" style={{ color: "var(--text-muted)" }}>
-          💡 Mesurez toujours au même moment · Une saisie par jour, chacune reste dans l&apos;historique
+          <Glyph name="bulb" /> Mesurez toujours au même moment · Une saisie par jour, chacune reste dans l&apos;historique
         </p>
       </div>
 
@@ -373,7 +374,7 @@ export default function BodyMeasurementsTab() {
         </div>
 
         <p className="text-[12px] mb-4" style={{ color: "var(--text-muted)" }}>
-          💡 Mesurez à jeun, le matin, toujours au même endroit.
+          <Glyph name="bulb" /> Mesurez à jeun, le matin, toujours au même endroit.
           Tour de taille : au nombril. Bras : à mi-chemin entre coude et épaule.
         </p>
 

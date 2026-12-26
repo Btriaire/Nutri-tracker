@@ -53,11 +53,11 @@ function downloadFile(url: string, dest: string): Promise<void> {
 }
 
 async function main() {
-  console.log("📥  Downloading Ciqual 2020 XLS from Zenodo…");
+  console.log("Downloading Ciqual 2020 XLS from Zenodo…");
   await downloadFile(ZENODO_URL, TMP_XLS);
-  console.log("✅  Download complete");
+  console.log("Download complete");
 
-  console.log("📊  Parsing XLS…");
+  console.log("Parsing XLS…");
   const workbook = XLSX.readFile(TMP_XLS, { type: "file", cellDates: false });
 
   // Find the main data sheet (usually the first or the one with food data)
@@ -72,7 +72,7 @@ async function main() {
 
   console.log(`   Rows found: ${rows.length}`);
   if (rows.length === 0) {
-    console.error("❌  No data rows found");
+    console.error("No data rows found");
     process.exit(1);
   }
 
@@ -119,15 +119,15 @@ async function main() {
   });
 
   fs.writeFileSync(OUT_JSON, JSON.stringify(output, null, 2), "utf-8");
-  console.log(`\n✅  Written ${output.length} rows → ${OUT_JSON}`);
+  console.log(`\nWritten ${output.length} rows → ${OUT_JSON}`);
 
   // Clean up temp file
   fs.unlinkSync(TMP_XLS);
-  console.log("🗑   Removed temp XLS file");
-  console.log("\n👉  Now run: npx tsx scripts/import-ciqual.ts");
+  console.log("Removed temp XLS file");
+  console.log("\nNow run: npx tsx scripts/import-ciqual.ts");
 }
 
 main().catch((err) => {
-  console.error("❌ ", err);
+  console.error(err);
   process.exit(1);
 });

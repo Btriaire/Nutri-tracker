@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { motion } from "framer-motion";
 import { IconShoe } from "@tabler/icons-react";
 
@@ -49,7 +50,7 @@ export default function StepsWidget({ steps, goal = 10000 }: Props) {
       <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
         {steps != null
           ? pct >= 1
-            ? "🎉 Objectif atteint !"
+            ? <><Glyph name="confetti" /> Objectif atteint !</>
             : `${Math.round((1 - pct) * goal).toLocaleString("fr-FR")} pas restants`
           : "Synchroniser Google Fit pour voir vos pas"}
       </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { alpha } from "@/app/lib/color";
 import { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
@@ -192,7 +193,7 @@ export default function ActivityDetailSheet({
                     border: `1.5px solid color-mix(in srgb, ${catColor} 19%, transparent)`,
                     boxShadow: `0 0 20px color-mix(in srgb, ${catColor} 13%, transparent)`,
                   }}>
-                  {exercise.emoji}
+                  <Glyph name={exercise.emoji} />
                 </div>
                 <div className="min-w-0">
                   <p className="text-[19px] font-bold leading-tight"

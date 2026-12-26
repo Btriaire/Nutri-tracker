@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { IconPlayerPlay, IconPlayerPause, IconVolume, IconVolume2, IconVolumeOff, IconClock } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -15,13 +16,13 @@ interface SoundDef {
 }
 
 const SOUNDS: SoundDef[] = [
-  { id: "rain",     emoji: "🌧️", name: "Pluie douce",    desc: "Bruissement de pluie légère",       color: "var(--fat)" },
-  { id: "ocean",    emoji: "🌊", name: "Vagues",          desc: "Vagues rythmiques de l'océan",      color: "var(--fiber)" },
-  { id: "forest",   emoji: "🌲", name: "Forêt",           desc: "Oiseaux et feuillages frémissants", color: "var(--fiber)" },
-  { id: "fire",     emoji: "🔥", name: "Feu de cheminée", desc: "Crépitement chaleureux du bois",    color: "var(--calories)" },
-  { id: "tibetan",  emoji: "🎵", name: "Bol tibétain",    desc: "432 Hz · vibrations méditatives",   color: "var(--accent)" },
-  { id: "wind",     emoji: "🍃", name: "Brise zen",       desc: "Vent doux et apaisant",             color: "var(--warn)" },
-  { id: "binaural", emoji: "🧘", name: "Ondes alpha",     desc: "Binaural 10 Hz · relaxation profonde (casque)", color: "var(--weight)" },
+  { id: "rain",     emoji: "cloud-rain", name: "Pluie douce",    desc: "Bruissement de pluie légère",       color: "var(--fat)" },
+  { id: "ocean",    emoji: "ripple", name: "Vagues",          desc: "Vagues rythmiques de l'océan",      color: "var(--fiber)" },
+  { id: "forest",   emoji: "trees", name: "Forêt",           desc: "Oiseaux et feuillages frémissants", color: "var(--fiber)" },
+  { id: "fire",     emoji: "flame", name: "Feu de cheminée", desc: "Crépitement chaleureux du bois",    color: "var(--calories)" },
+  { id: "tibetan",  emoji: "music", name: "Bol tibétain",    desc: "432 Hz · vibrations méditatives",   color: "var(--accent)" },
+  { id: "wind",     emoji: "leaf", name: "Brise zen",       desc: "Vent doux et apaisant",             color: "var(--warn)" },
+  { id: "binaural", emoji: "yoga", name: "Ondes alpha",     desc: "Binaural 10 Hz · relaxation profonde (casque)", color: "var(--weight)" },
 ];
 
 const TIMERS = [
@@ -354,7 +355,7 @@ export default function RelaxationPlayer() {
   return (
     <div className="glass p-4">
       <div className="flex items-center justify-between mb-3">
-        <p className="label-xs">🎧 Relaxation</p>
+        <p className="label-xs"><Glyph name="headphones" /> Relaxation</p>
         {timerLeft !== null && (
           <span className="text-[12px] font-medium tabular-nums px-2 py-0.5 rounded-full"
             style={{ background: "rgba(167,139,250,0.15)", color: "var(--protein)" }}>
@@ -379,7 +380,7 @@ export default function RelaxationPlayer() {
                 border:     `1px solid ${active ? `color-mix(in srgb, ${s.color} 33%, transparent)` : "var(--border)"}`,
               }}
             >
-              <span className="text-[22px] flex-shrink-0">{s.emoji}</span>
+              <span className="text-[22px] flex-shrink-0"><Glyph name={s.emoji} /></span>
               <div className="min-w-0">
                 <p className="text-[12px] font-semibold truncate" style={{ color: active ? s.color : "var(--text-primary)" }}>
                   {s.name}

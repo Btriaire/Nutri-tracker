@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
@@ -208,7 +209,7 @@ export default function MealSection({
               }}
               title={dietMealReport.status === "ecarts" ? dietMealReport.violations.map(v => v.reason).join(", ") : "Aucun écart détecté"}
             >
-              {dietMealReport.status === "ecarts" ? `⚠️ ${dietMealReport.violations.length}` : "✓"}
+              {dietMealReport.status === "ecarts" ? <><Glyph name="alert-triangle" /> {dietMealReport.violations.length}</> : <Glyph name="check" />}
             </span>
           )}
         </button>
@@ -271,7 +272,7 @@ export default function MealSection({
           aria-label="Photo du repas"
         >
           {uploading
-            ? <span className="animate-spin text-[12px]">⏳</span>
+            ? <span className="animate-spin text-[12px]"><Glyph name="hourglass" /></span>
             : <IconCamera size={16} stroke={photoUrl ? 2 : 1.5} />
           }
         </button>
@@ -551,7 +552,7 @@ function SaveMealModal({ defaultName, entries, onClose }: {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim(),
-          icon: "🍽️",
+          icon: "tools-kitchen-2",
           entries: entries.map((e) => ({
             foodId:       e.foodId,
             source:       e.source,
@@ -720,7 +721,7 @@ function PhotoThumb({ url, onDelete }: { url: string; onDelete: () => void }) {
         {/* Expand hint */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
           style={{ background: "rgba(0,0,0,0.35)" }}>
-          <span className="text-white text-[18px]">🔍</span>
+          <span className="text-white text-[18px]"><Glyph name="search" /></span>
         </div>
       </button>
       {/* Inline delete */}

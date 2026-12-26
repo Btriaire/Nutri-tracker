@@ -1,4 +1,5 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconCircleCheck, IconLoader2, IconChevronDown, IconChevronUp, IconDeviceFloppy } from "@tabler/icons-react";
@@ -152,7 +153,7 @@ export default function AlcoolPanel({ initialGoals }: { initialGoals: NutritionG
                         <span className="text-[12px]" style={{ color: "var(--text-muted)" }}>unités / semaine</span>
                       </div>
                       <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
-                        🌍 OMS : ≤ 10 u/sem pour les femmes · ≤ 14 u/sem pour les hommes.
+                        <Glyph name="world" /> OMS : ≤ 10 u/sem pour les femmes · ≤ 14 u/sem pour les hommes.
                         1 unité standard = 10 g d&apos;alcool pur.
                       </p>
                     </div>

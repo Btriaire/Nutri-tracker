@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -555,7 +556,7 @@ function SleepEntryModal({ date, current, onClose, onSaved }: ModalProps) {
             <div>
               <p className="text-[15px] font-semibold capitalize">{label}</p>
               <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
-                {saved ? "✓ Enregistré" : saving ? "Enregistrement…" : current ? "Modifier · sauvegarde auto" : "Sauvegarde automatique"}
+                {saved ? <><Glyph name="check" /> Enregistré</> : saving ? "Enregistrement…" : current ? "Modifier · sauvegarde auto" : "Sauvegarde automatique"}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -636,7 +637,7 @@ function SleepEntryModal({ date, current, onClose, onSaved }: ModalProps) {
               style={{ background: "rgba(121,134,203,0.1)", border: "1px solid rgba(121,134,203,0.25)" }}>
               <IconMoon size={14} style={{ color: "var(--fit-indigo)" }} />
               <span className="flex-1 text-[12px]" style={{ color: "var(--fit-indigo)" }}>
-                {fmtSleep(totalMin)} · {saving ? "enregistrement…" : saved ? "✓ enregistré" : "sauvegarde auto"}
+                {fmtSleep(totalMin)} · {saving ? "enregistrement…" : saved ? <><Glyph name="check" /> enregistré</> : "sauvegarde auto"}
               </span>
               {saving && <IconLoader2 size={13} className="animate-spin" style={{ color: "var(--fit-indigo)" }} />}
             </motion.div>
@@ -791,7 +792,7 @@ export default function SleepClient({ points: initialPoints, sleepGoalMin }: Pro
           </div>
           <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
             {avgMin >= sleepGoalMin
-              ? `✓ Objectif atteint en moyenne sur ${rangeDays}j`
+              ? <><Glyph name="check" /> Objectif atteint en moyenne sur {rangeDays}j</>
               : avgMin > 0
                 ? `${fmtSleep(sleepGoalMin - avgMin)} de moins que l'objectif`
                 : "Aucune donnée — saisis ta première nuit ↗"}

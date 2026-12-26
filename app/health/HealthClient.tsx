@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import Sheet from "@/app/components/Sheet";
 import { alpha } from "@/app/lib/color";
 import Link from "next/link";
@@ -998,7 +999,7 @@ export default function HealthClient({ date: initialDate, initialEntry, trend, c
                           {sleepH}h
                         </span>
                         <span className="text-[13px]" style={{ color: "var(--text-muted)" }}>/ 7h objectif</span>
-                        {sleepOk && <span className="text-[12px] font-medium ml-1" style={{ color: "var(--fit-green)" }}>✓ Objectif atteint</span>}
+                        {sleepOk && <span className="text-[12px] font-medium ml-1" style={{ color: "var(--fit-green)" }}><Glyph name="check" /> Objectif atteint</span>}
                       </div>
                     </>
                   ) : (
@@ -1360,7 +1361,7 @@ export default function HealthClient({ date: initialDate, initialEntry, trend, c
                               {isEnded && (
                                 <span className="text-[12px] font-semibold px-1.5 py-0.5 rounded-full flex items-center gap-1"
                                   style={{ background: "rgba(52,211,153,0.12)", border: "1px solid rgba(52,211,153,0.3)", color: "var(--fiber)" }}>
-                                  ✓ Terminé
+                                  <Glyph name="check" /> Terminé
                                 </span>
                               )}
                             </div>

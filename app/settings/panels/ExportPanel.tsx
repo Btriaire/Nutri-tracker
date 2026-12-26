@@ -1,4 +1,5 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconLoader2, IconDatabase, IconChevronDown } from "@tabler/icons-react";
@@ -35,21 +36,21 @@ export default function ExportPanel() {
   }
 
   const FIELDS_JSON = [
-    { icon: "👤", label: "Profil & objectifs",       desc: "Poids cible, macros, TDEE, plan actif" },
-    { icon: "🍽️", label: "Journal alimentaire",      desc: "Toutes les entrées repas, totaux, eau" },
-    { icon: "❤️", label: "Données de santé",          desc: "Tension, température, SpO2, notes" },
-    { icon: "📊", label: "Fitness (Google Fit)",      desc: "Pas, FC, calories actives, sommeil" },
-    { icon: "⚖️", label: "Composition corporelle",    desc: "Poids, % graisse, masse musculaire (Withings)" },
-    { icon: "🏃", label: "Activités manuelles",       desc: "Séances saisies manuellement" },
-    { icon: "🍳", label: "Recettes & repas sauvegardés", desc: "Ingrédients, macros calculés" },
-    { icon: "🥦", label: "Aliments personnalisés",    desc: "Base alimentaire custom" },
-    { icon: "🧠", label: "Bien-être mental",          desc: "Humeur, stress, énergie" },
-    { icon: "💪", label: "Templates d'entraînement",  desc: "Programmes, exercices" },
+    { icon: "user", label: "Profil & objectifs",       desc: "Poids cible, macros, TDEE, plan actif" },
+    { icon: "tools-kitchen-2", label: "Journal alimentaire",      desc: "Toutes les entrées repas, totaux, eau" },
+    { icon: "heart", label: "Données de santé",          desc: "Tension, température, SpO2, notes" },
+    { icon: "chart-bar", label: "Fitness (Google Fit)",      desc: "Pas, FC, calories actives, sommeil" },
+    { icon: "scale", label: "Composition corporelle",    desc: "Poids, % graisse, masse musculaire (Withings)" },
+    { icon: "run", label: "Activités manuelles",       desc: "Séances saisies manuellement" },
+    { icon: "egg", label: "Recettes & repas sauvegardés", desc: "Ingrédients, macros calculés" },
+    { icon: "carrot", label: "Aliments personnalisés",    desc: "Base alimentaire custom" },
+    { icon: "brain", label: "Bien-être mental",          desc: "Humeur, stress, énergie" },
+    { icon: "barbell", label: "Templates d'entraînement",  desc: "Programmes, exercices" },
   ];
 
   const FIELDS_CSV = [
-    { icon: "🍽️", label: "Journal alimentaire uniquement", desc: "1 ligne par aliment · séparateur « ; » et accents compatibles Excel" },
-    { icon: "📋", label: "Colonnes", desc: "date, repas, aliment, marque, source, grammes, calories, protéines, glucides, lipides, fibres, sel, graisses saturées, sodium, eau" },
+    { icon: "tools-kitchen-2", label: "Journal alimentaire uniquement", desc: "1 ligne par aliment · séparateur « ; » et accents compatibles Excel" },
+    { icon: "clipboard", label: "Colonnes", desc: "date, repas, aliment, marque, source, grammes, calories, protéines, glucides, lipides, fibres, sel, graisses saturées, sodium, eau" },
   ];
 
   return (
@@ -101,7 +102,7 @@ export default function ExportPanel() {
               border:     exportFmt === f ? `1px solid ${f === "json" ? "rgba(96,165,250,0.4)" : "rgba(52,211,153,0.35)"}` : "1px solid var(--border)",
               color:      exportFmt === f ? (f === "json" ? "var(--fat)" : "var(--fiber)") : "var(--text-muted)",
             }}>
-            {f === "json" ? "📦 JSON" : "📊 CSV"}
+            {f === "json" ? <><Glyph name="package" /> JSON</> : <><Glyph name="chart-bar" /> CSV</>}
           </button>
         ))}
       </div>
@@ -116,7 +117,7 @@ export default function ExportPanel() {
         <div className="divide-y" style={{ borderColor: "var(--border)" }}>
           {(exportFmt === "json" ? FIELDS_JSON : FIELDS_CSV).map(({ icon, label, desc }) => (
             <div key={label} className="flex items-start gap-2.5 px-3 py-2.5">
-              <span className="text-[13px] flex-shrink-0 mt-0.5">{icon}</span>
+              <span className="text-[13px] flex-shrink-0 mt-0.5"><Glyph name={icon} /></span>
               <div>
                 <p className="text-[12px] font-medium" style={{ color: "var(--text-primary)" }}>{label}</p>
                 <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>{desc}</p>
@@ -172,7 +173,7 @@ export default function ExportPanel() {
         {loading ? (
           <><IconLoader2 size={14} className="animate-spin" /> Préparation du fichier…</>
         ) : done ? (
-          <>✓ Téléchargement démarré</>
+          <><Glyph name="check" /> Téléchargement démarré</>
         ) : (
           <><IconDatabase size={14} /> Télécharger {exportFmt.toUpperCase()}</>
         )}

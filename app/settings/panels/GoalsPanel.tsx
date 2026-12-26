@@ -1,4 +1,5 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconCircleCheck, IconBolt, IconLoader2, IconChevronDown, IconChevronUp, IconAlertCircle, IconRuler, IconUser, IconHeartbeat, IconShoe, IconCalculator, IconDeviceFloppy } from "@tabler/icons-react";
@@ -64,37 +65,37 @@ const ACTIVITY_DESCS: Record<ActivityLevel, string> = {
 
 const ACTIVITY_CATALOG: Omit<PlannedActivity, 'id' | 'durationMin'>[] = [
   // Sport
-  { label: "Course à pied",   emoji: "🏃", category: "sport",   kcalPer30min: 300 },
-  { label: "Vélo",            emoji: "🚴", category: "sport",   kcalPer30min: 200 },
-  { label: "Natation",        emoji: "🏊", category: "sport",   kcalPer30min: 250 },
-  { label: "Musculation",     emoji: "🏋️", category: "sport",   kcalPer30min: 150 },
-  { label: "Tennis",          emoji: "🎾", category: "sport",   kcalPer30min: 200 },
-  { label: "Football",        emoji: "⚽", category: "sport",   kcalPer30min: 250 },
-  { label: "Yoga",            emoji: "🧘", category: "sport",   kcalPer30min: 80  },
-  { label: "Marche rapide",   emoji: "🚶", category: "sport",   kcalPer30min: 120 },
+  { label: "Course à pied",   emoji: "run", category: "sport",   kcalPer30min: 300 },
+  { label: "Vélo",            emoji: "bike", category: "sport",   kcalPer30min: 200 },
+  { label: "Natation",        emoji: "swimming", category: "sport",   kcalPer30min: 250 },
+  { label: "Musculation",     emoji: "barbell", category: "sport",   kcalPer30min: 150 },
+  { label: "Tennis",          emoji: "ball-tennis", category: "sport",   kcalPer30min: 200 },
+  { label: "Football",        emoji: "ball-football", category: "sport",   kcalPer30min: 250 },
+  { label: "Yoga",            emoji: "yoga", category: "sport",   kcalPer30min: 80  },
+  { label: "Marche rapide",   emoji: "walk", category: "sport",   kcalPer30min: 120 },
   // Loisirs
-  { label: "Jardinage",       emoji: "🌱", category: "leisure", kcalPer30min: 120 },
-  { label: "Danse",           emoji: "💃", category: "leisure", kcalPer30min: 150 },
-  { label: "Ménage intensif", emoji: "🧹", category: "leisure", kcalPer30min: 90  },
-  { label: "Bricolage",       emoji: "🔨", category: "leisure", kcalPer30min: 100 },
-  { label: "Promenade",       emoji: "🌳", category: "leisure", kcalPer30min: 80  },
-  { label: "Stretching",      emoji: "🤸", category: "leisure", kcalPer30min: 60  },
+  { label: "Jardinage",       emoji: "seedling", category: "leisure", kcalPer30min: 120 },
+  { label: "Danse",           emoji: "music", category: "leisure", kcalPer30min: 150 },
+  { label: "Ménage intensif", emoji: "sparkles", category: "leisure", kcalPer30min: 90  },
+  { label: "Bricolage",       emoji: "hammer", category: "leisure", kcalPer30min: 100 },
+  { label: "Promenade",       emoji: "trees", category: "leisure", kcalPer30min: 80  },
+  { label: "Stretching",      emoji: "stretching", category: "leisure", kcalPer30min: 60  },
 ];
 
 // ─── Programmes & ajustements (module-level pour useEffect) ─────────────────
 
 const PROGRAMS: Record<string, { label: string; emoji: string; desc: string; protPct: number; carbPct: number; fatPct: number; fiber: number; calorieBonus?: number; fixedCalories?: number; group?: string; tip?: string }> = {
   // ── Programmes standard ──
-  balanced:    { label: "Équilibré",           emoji: "⚖️",  desc: "50% G · 25% P · 25% L",              protPct: 0.25, carbPct: 0.50, fatPct: 0.25, fiber: 30 },
-  keto:        { label: "Cétogène",            emoji: "🥑",  desc: "5% G · 25% P · 70% L",               protPct: 0.25, carbPct: 0.05, fatPct: 0.70, fiber: 25 },
-  lowcarb:     { label: "Sans sucre",          emoji: "🚫🍬", desc: "20% G · 30% P · 50% L",              protPct: 0.30, carbPct: 0.20, fatPct: 0.50, fiber: 28 },
-  highprot:    { label: "Hyperprotéiné",       emoji: "💪",  desc: "25% G · 40% P · 35% L",              protPct: 0.40, carbPct: 0.25, fatPct: 0.35, fiber: 30 },
-  mediter:     { label: "Méditerranéen",       emoji: "🫒",  desc: "45% G · 20% P · 35% L",              protPct: 0.20, carbPct: 0.45, fatPct: 0.35, fiber: 35 },
-  bulk:        { label: "Prise de masse",      emoji: "🏋️",  desc: "45% G · 30% P · 25% L",              protPct: 0.30, carbPct: 0.45, fatPct: 0.25, fiber: 30, calorieBonus: 300 },
+  balanced:    { label: "Équilibré",           emoji: "scale",  desc: "50% G · 25% P · 25% L",              protPct: 0.25, carbPct: 0.50, fatPct: 0.25, fiber: 30 },
+  keto:        { label: "Cétogène",            emoji: "avocado",  desc: "5% G · 25% P · 70% L",               protPct: 0.25, carbPct: 0.05, fatPct: 0.70, fiber: 25 },
+  lowcarb:     { label: "Sans sucre",          emoji: "ban", desc: "20% G · 30% P · 50% L",              protPct: 0.30, carbPct: 0.20, fatPct: 0.50, fiber: 28 },
+  highprot:    { label: "Hyperprotéiné",       emoji: "barbell",  desc: "25% G · 40% P · 35% L",              protPct: 0.40, carbPct: 0.25, fatPct: 0.35, fiber: 30 },
+  mediter:     { label: "Méditerranéen",       emoji: "avocado",  desc: "45% G · 20% P · 35% L",              protPct: 0.20, carbPct: 0.45, fatPct: 0.35, fiber: 35 },
+  bulk:        { label: "Prise de masse",      emoji: "barbell",  desc: "45% G · 30% P · 25% L",              protPct: 0.30, carbPct: 0.45, fatPct: 0.25, fiber: 30, calorieBonus: 300 },
   // ── Méthode Dr.C (Dr Jean-Michel Cohen) — calories fixes ──
-  drc_confort: { label: "Dr.C Confort",        emoji: "🥗",  desc: "1 400 kcal · 45%G · 30%P · 25%L",   protPct: 0.30, carbPct: 0.45, fatPct: 0.25, fiber: 30, fixedCalories: 1400, group: "drc", tip: "Phase principale · perte 2–4 kg/mois" },
-  drc_boost:   { label: "Dr.C Boost",          emoji: "⚡",  desc: "900 kcal · 35%G · 40%P · 25%L",     protPct: 0.40, carbPct: 0.35, fatPct: 0.25, fiber: 20, fixedCalories: 900,  group: "drc", tip: "1–2 sem/mois · relance après plateau" },
-  drc_stab:    { label: "Dr.C Stabilisation",  emoji: "🏆",  desc: "1 600 kcal · 50%G · 25%P · 25%L",   protPct: 0.25, carbPct: 0.50, fatPct: 0.25, fiber: 30, fixedCalories: 1600, group: "drc", tip: "Maintien du poids · long terme" },
+  drc_confort: { label: "Dr.C Confort",        emoji: "salad",  desc: "1 400 kcal · 45%G · 30%P · 25%L",   protPct: 0.30, carbPct: 0.45, fatPct: 0.25, fiber: 30, fixedCalories: 1400, group: "drc", tip: "Phase principale · perte 2–4 kg/mois" },
+  drc_boost:   { label: "Dr.C Boost",          emoji: "bolt",  desc: "900 kcal · 35%G · 40%P · 25%L",     protPct: 0.40, carbPct: 0.35, fatPct: 0.25, fiber: 20, fixedCalories: 900,  group: "drc", tip: "1–2 sem/mois · relance après plateau" },
+  drc_stab:    { label: "Dr.C Stabilisation",  emoji: "trophy",  desc: "1 600 kcal · 50%G · 25%P · 25%L",   protPct: 0.25, carbPct: 0.50, fatPct: 0.25, fiber: 30, fixedCalories: 1600, group: "drc", tip: "Maintien du poids · long terme" },
 };
 
 const WEEKLY_ADJUSTMENTS: Record<string, number> = { lose: -500, maintain: 0, gain: 300 };
@@ -496,7 +497,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                     <div className="flex items-center justify-between">
                       <span className="text-[12px] font-semibold"
                         style={{ color: projLive.isUnrealistic ? "var(--danger)" : projLive.isAmbitious ? "var(--carbs)" : "var(--fiber)" }}>
-                        {projLive.isUnrealistic ? "❌ Irréaliste" : projLive.isAmbitious ? "⚠️ Ambitieux" : "✅ Réaliste"}
+                        {projLive.isUnrealistic ? <><Glyph name="x" /> Irréaliste</> : projLive.isAmbitious ? <><Glyph name="alert-triangle" /> Ambitieux</> : <><Glyph name="circle-check" /> Réaliste</>}
                       </span>
                       <span className="text-[12px]" style={{ color: "var(--text-muted)" }}>
                         {Math.abs(projLive.totalKg).toFixed(1)} kg à {projLive.totalKg > 0 ? "perdre" : "prendre"}
@@ -535,7 +536,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                     </div>
                     {projLive.isUnrealistic && (
                       <p className="text-[12px]" style={{ color: "var(--danger)" }}>
-                        ⚠️ Date mini réaliste pour {Math.abs(projLive.totalKg).toFixed(1)} kg :{" "}
+                        <Glyph name="alert-triangle" /> Date mini réaliste pour {Math.abs(projLive.totalKg).toFixed(1)} kg :{" "}
                         <strong>{projLive.minDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</strong>
                       </p>
                     )}
@@ -695,7 +696,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                                 border: `1px solid ${isSelected ? "rgba(249,115,22,0.4)" : "var(--border)"}`,
                               }}>
                               <div className="flex items-center gap-2 mb-1">
-                                <span className="text-base">{act.emoji}</span>
+                                <span className="text-base"><Glyph name={act.emoji} /></span>
                                 <p className="text-[12px] font-medium flex-1 leading-tight" style={{ color: isSelected ? "var(--calories)" : "var(--text-primary)" }}>
                                   {act.label}
                                 </p>
@@ -735,7 +736,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                                 border: "1px solid rgba(249,115,22,0.25)",
                                 color: "var(--calories)",
                               }}>
-                              ✓ Valider le plan d&apos;activité
+                              <Glyph name="check" /> Valider le plan d&apos;activité
                             </button>
                           </div>
                         );
@@ -756,7 +757,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                   <div className="flex items-center gap-2">
                     {selectedProgram && !programOpen && (
                       <span className="text-[12px] font-medium" style={{ color: "var(--calories)" }}>
-                        {PROGRAMS[selectedProgram].emoji} {PROGRAMS[selectedProgram].label}
+                        <Glyph name={PROGRAMS[selectedProgram].emoji} /> {PROGRAMS[selectedProgram].label}
                       </span>
                     )}
                     {programOpen
@@ -780,7 +781,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                                 background: active ? "rgba(249,115,22,0.12)" : "var(--layer-1)",
                                 border: `1px solid ${active ? "rgba(249,115,22,0.5)" : "var(--border)"}`,
                               }}>
-                              <span className="text-base mb-1">{prog.emoji}</span>
+                              <span className="text-base mb-1"><Glyph name={prog.emoji} /></span>
                               <p className="text-[12px] font-semibold leading-tight" style={{ color: active ? "var(--calories)" : "var(--text-primary)" }}>
                                 {prog.label}
                               </p>
@@ -813,7 +814,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                                   background: active ? "rgba(34,197,94,0.15)" : "var(--layer-1)",
                                   border: `1px solid ${active ? "rgba(34,197,94,0.5)" : "rgba(34,197,94,0.15)"}`,
                                 }}>
-                                <span className="text-base mb-1">{prog.emoji}</span>
+                                <span className="text-base mb-1"><Glyph name={prog.emoji} /></span>
                                 <p className="text-[12px] font-semibold leading-tight" style={{ color: active ? "var(--ok)" : "var(--text-primary)" }}>
                                   {prog.label}
                                 </p>
@@ -933,7 +934,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="text-[12px] font-semibold" style={{ color: "var(--fiber)" }}>
-                        {PROGRAMS[selectedProgram].emoji} {PROGRAMS[selectedProgram].label}
+                        <Glyph name={PROGRAMS[selectedProgram].emoji} /> {PROGRAMS[selectedProgram].label}
                       </p>
                       <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
                         {parseInt(calories)} kcal/j · {PROGRAMS[selectedProgram].desc}
@@ -942,7 +943,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                     {projLive && (
                       <div className="text-right">
                         <p className="text-[12px] font-bold" style={{ color: projLive.isUnrealistic ? "var(--danger)" : projLive.isAmbitious ? "var(--carbs)" : "var(--fiber)" }}>
-                          {projLive.isUnrealistic ? "⚠️ Irréaliste" : projLive.isAmbitious ? "⚡ Ambitieux" : "✅ Réaliste"}
+                          {projLive.isUnrealistic ? <><Glyph name="alert-triangle" /> Irréaliste</> : projLive.isAmbitious ? <><Glyph name="bolt" /> Ambitieux</> : <><Glyph name="circle-check" /> Réaliste</>}
                         </p>
                         {targetDate && (
                           <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
@@ -992,7 +993,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                     }}>
                     {planLoading
                       ? <><IconLoader2 size={12} className="animate-spin" /> Calcul…</>
-                      : <>🚀 Démarrer le plan</>
+                      : <><Glyph name="rocket" /> Démarrer le plan</>
                     }
                   </button>
 
@@ -1007,7 +1008,7 @@ export default function GoalsPanel({ initialGoals }: { initialGoals: NutritionGo
                         style={{ background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.25)" }}>
                         {planResult.projectedTargetDate && planResult.projectedWeeklyLossKg !== null && (
                           <p className="text-[12px] font-semibold" style={{ color: "var(--fiber)" }}>
-                            📅 {formatDate(new Date(planResult.projectedTargetDate + "T00:00:00"), "d MMM yyyy")}
+                            <Glyph name="calendar" /> {formatDate(new Date(planResult.projectedTargetDate + "T00:00:00"), "d MMM yyyy")}
                             {" · "}{planResult.projectedWeeklyLossKg > 0 ? "+" : ""}{planResult.projectedWeeklyLossKg?.toFixed(2)} kg/sem
                           </p>
                         )}

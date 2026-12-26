@@ -1,4 +1,5 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useEffect, useState } from "react";
 import EggDietCard from "@/app/components/EggDietCard";
 import { motion, AnimatePresence } from "framer-motion";
@@ -78,7 +79,7 @@ export default function DietProgramPanel() {
       {/* Header */}
       <button className="w-full flex items-center gap-3" onClick={() => setOpen(v => !v)}>
         <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base flex-shrink-0"
-          style={{ background: "rgba(56,189,248,0.12)" }}>{programId ? DIET_PROGRAMS[programId].icon : "🍽️"}</div>
+          style={{ background: "rgba(56,189,248,0.12)" }}><Glyph name={programId ? DIET_PROGRAMS[programId].icon : null} /></div>
         <div className="flex-1 min-w-0 text-left">
           <p className="font-semibold text-[13.5px]" style={{ color: "var(--text-primary)" }}>Programme diététique</p>
           <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>

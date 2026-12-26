@@ -294,7 +294,7 @@ export interface ActivityPlan {
 export interface NutritionPlan {
   programKey:              string;        // "keto"|"balanced"|"lowcarb"|"highprot"|"mediter"|"bulk"
   programLabel:            string;        // "Cétogène", "Équilibré", etc.
-  programEmoji:            string;        // "🥑", "⚖️", etc.
+  programEmoji:            string;        // nom d'icône (emoji dans les anciens documents, voir lib/glyph)
   startDate:               string;        // "YYYY-MM-DD"
   startWeightKg:           number | null;
   targetWeightKg:          number | null;

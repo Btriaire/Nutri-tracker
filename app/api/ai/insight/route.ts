@@ -77,11 +77,11 @@ Réponds directement sans intro ni conclusion générique.`,
 
 function buildUserMessage(type: InsightType, data: Record<string, unknown>): string {
   const hour = typeof data._hourOfDay === "number" ? data._hourOfDay : new Date().getHours();
-  const timeLabel = hour >= 5 && hour < 10 ? `🕐 Il est ${hour}h — début de matinée`
-    : hour >= 10 && hour < 13 ? `🕙 Il est ${hour}h — matinée`
-    : hour >= 13 && hour < 17 ? `🕑 Il est ${hour}h — après-midi`
-    : hour >= 17 && hour < 21 ? `🕔 Il est ${hour}h — fin de journée`
-    : `🌙 Il est ${hour}h — soirée/nuit`;
+  const timeLabel = hour >= 5 && hour < 10 ? `Il est ${hour}h — début de matinée`
+    : hour >= 10 && hour < 13 ? `Il est ${hour}h — matinée`
+    : hour >= 13 && hour < 17 ? `Il est ${hour}h — après-midi`
+    : hour >= 17 && hour < 21 ? `Il est ${hour}h — fin de journée`
+    : `Il est ${hour}h — soirée/nuit`;
   const timePrefix = type !== "progress" ? `${timeLabel}\n\n` : "";
   void hour; // used above
   switch (type) {
@@ -188,7 +188,7 @@ ${micronutrientLines ? `\nMicronutriments apportés (aliments + suppléments) :\
       if (d.weightTrend7d !== null && d.weightKg) {
         const trend7 = d.weightTrend7d;
         const sign7  = trend7 > 0 ? "+" : "";
-        weightLine += `\n- Tendance 7 jours : ${sign7}${trend7} kg ${trend7 < -0.1 ? "✅ en baisse" : trend7 > 0.1 ? "⚠️ en hausse" : "→ stable"}`;
+        weightLine += `\n- Tendance 7 jours : ${sign7}${trend7} kg ${trend7 < -0.1 ? "en baisse" : trend7 > 0.1 ? "en hausse" : "→ stable"}`;
       }
 
       return `${timePrefix}Bilan du jour :
@@ -200,7 +200,7 @@ ${micronutrientLines ? `\nMicronutriments apportés (aliments + suppléments) :\
 - Fréquence cardiaque moyenne : ${d.heartRate !== null ? `${d.heartRate} bpm` : "non renseigné"}
 - Hydratation : ${d.waterMl} / ${d.waterGoal} mL
 ${weightLine}
-${d.planLabel ? `- Plan actif : ${d.planEmoji ?? ""} ${d.planLabel} — Jour ${d.planDay ?? 1}${d.projectedTargetDate ? ` — cible visée le ${d.projectedTargetDate}` : ""}` : "Aucun plan actif"}`;
+${d.planLabel ? `- Plan actif : ${d.planLabel} — Jour ${d.planDay ?? 1}${d.projectedTargetDate ? ` — cible visée le ${d.projectedTargetDate}` : ""}` : "Aucun plan actif"}`;
     }
 
     case "activity": {
@@ -240,7 +240,7 @@ ${d.activityPlan ? `- Plan activité : ${d.activityPlan.sessionsPerWeek} séance
 ${d.avgHR ? `- FC moyenne : ${Math.round(d.avgHR)} bpm` : ""}
 - Poids de départ : ${d.startWeight ?? "—"} kg → actuel : ${d.currentWeight ?? "—"} kg (cible : ${d.targetWeight ?? "—"} kg)
 - Tendance poids : ${d.weightTrend === "down" ? "↘ en baisse" : d.weightTrend === "up" ? "↗ en hausse" : "→ stable"}
-${d.plan ? `- Plan : ${d.plan.emoji} ${d.plan.label} — Jour ${d.plan.day}${d.plan.weeklyLoss ? ` — perte estimée : ${d.plan.weeklyLoss} kg/sem` : ""}${d.plan.projectedDate ? ` — objectif le ${d.plan.projectedDate}` : ""}` : ""}`;
+${d.plan ? `- Plan : ${d.plan.label} — Jour ${d.plan.day}${d.plan.weeklyLoss ? ` — perte estimée : ${d.plan.weeklyLoss} kg/sem` : ""}${d.plan.projectedDate ? ` — objectif le ${d.plan.projectedDate}` : ""}` : ""}`;
     }
 
     case "micronutrients": {

@@ -11,22 +11,22 @@ const YOUTUBE_KEY = process.env.YOUTUBE_API_KEY ?? "";
 // ── Curated fallback pool (validated IDs) ────────────────────────────────────
 // Used when YouTube API key is not configured
 const CURATED_POOL: { videoId: string; title: string; emoji: string; tags: string[] }[] = [
-  { videoId: "77ZozI0rw7w", title: "Bols tibétains 3h",       emoji: "🔔", tags: ["bol","tibétain","stress","anxiété","guérison"] },
-  { videoId: "I0GnHkFgSIQ", title: "432 Hz Miracle Tone",     emoji: "✨", tags: ["432hz","fréquence","guérison","chakra"] },
-  { videoId: "puX7S3cOlKE", title: "Bols cristal 8h",         emoji: "💎", tags: ["cristal","bol","sommeil","profond"] },
-  { videoId: "q76bMs-NwRk", title: "Pluie douce 3h",          emoji: "🌧", tags: ["pluie","nature","sommeil","stress","focus"] },
-  { videoId: "nMfPqeZjc2c", title: "Vagues océan 8h",         emoji: "🌊", tags: ["ocean","vague","nature","relaxation","sommeil"] },
-  { videoId: "xNN7iTA57jM", title: "Forêt & oiseaux",         emoji: "🌲", tags: ["forêt","nature","oiseau","calme","pleine conscience"] },
-  { videoId: "jfKfPfyJRdk", title: "Lofi hip hop 24/7",       emoji: "🎵", tags: ["lofi","focus","travail","énergie","étude"] },
-  { videoId: "DWcJFNfaw9c", title: "Ondes Thêta 4Hz 8h",      emoji: "🧠", tags: ["theta","binaural","sommeil","profond","rêve"] },
-  { videoId: "5qap5aO4i9A", title: "Ambient spatial lofi",    emoji: "🌌", tags: ["ambient","espace","focus","créativité"] },
-  { videoId: "1ZYbU82GVz4", title: "528 Hz DNA Repair",       emoji: "💚", tags: ["528hz","guérison","chakra","réparation","énergie"] },
-  { videoId: "lCOF9LN_Zxs", title: "396 Hz Libère la peur",   emoji: "🌈", tags: ["396hz","chakra","racine","anxiété","libération"] },
-  { videoId: "iRoaEbCZiHE", title: "963 Hz Glande pinéale",   emoji: "🔮", tags: ["963hz","glande","pinéale","éveil","spirituel"] },
-  { videoId: "O4I7p4mSfcE", title: "Pleine lune méditation",  emoji: "🌕", tags: ["pleine lune","lune","intuition","féminin"] },
-  { videoId: "1w3GqMFhPm0", title: "Chakra Heart Green",      emoji: "💚", tags: ["chakra","cœur","amour","guérison","anahata"] },
-  { videoId: "ot3p2kGdJAM", title: "Forêt bambou Japon",      emoji: "🎋", tags: ["japon","zen","bambou","nature","sérénité"] },
-  { videoId: "YyBkAsfcXFg", title: "Pluie sur toit 10h",      emoji: "☔", tags: ["pluie","nuit","sommeil","cocon","confort"] },
+  { videoId: "77ZozI0rw7w", title: "Bols tibétains 3h",       emoji: "bell", tags: ["bol","tibétain","stress","anxiété","guérison"] },
+  { videoId: "I0GnHkFgSIQ", title: "432 Hz Miracle Tone",     emoji: "sparkles", tags: ["432hz","fréquence","guérison","chakra"] },
+  { videoId: "puX7S3cOlKE", title: "Bols cristal 8h",         emoji: "diamond", tags: ["cristal","bol","sommeil","profond"] },
+  { videoId: "q76bMs-NwRk", title: "Pluie douce 3h",          emoji: "cloud-rain", tags: ["pluie","nature","sommeil","stress","focus"] },
+  { videoId: "nMfPqeZjc2c", title: "Vagues océan 8h",         emoji: "ripple", tags: ["ocean","vague","nature","relaxation","sommeil"] },
+  { videoId: "xNN7iTA57jM", title: "Forêt & oiseaux",         emoji: "trees", tags: ["forêt","nature","oiseau","calme","pleine conscience"] },
+  { videoId: "jfKfPfyJRdk", title: "Lofi hip hop 24/7",       emoji: "music", tags: ["lofi","focus","travail","énergie","étude"] },
+  { videoId: "DWcJFNfaw9c", title: "Ondes Thêta 4Hz 8h",      emoji: "brain", tags: ["theta","binaural","sommeil","profond","rêve"] },
+  { videoId: "5qap5aO4i9A", title: "Ambient spatial lofi",    emoji: "galaxy", tags: ["ambient","espace","focus","créativité"] },
+  { videoId: "1ZYbU82GVz4", title: "528 Hz DNA Repair",       emoji: "heart", tags: ["528hz","guérison","chakra","réparation","énergie"] },
+  { videoId: "lCOF9LN_Zxs", title: "396 Hz Libère la peur",   emoji: "rainbow", tags: ["396hz","chakra","racine","anxiété","libération"] },
+  { videoId: "iRoaEbCZiHE", title: "963 Hz Glande pinéale",   emoji: "crystal-ball", tags: ["963hz","glande","pinéale","éveil","spirituel"] },
+  { videoId: "O4I7p4mSfcE", title: "Pleine lune méditation",  emoji: "moon", tags: ["pleine lune","lune","intuition","féminin"] },
+  { videoId: "1w3GqMFhPm0", title: "Chakra Heart Green",      emoji: "heart", tags: ["chakra","cœur","amour","guérison","anahata"] },
+  { videoId: "ot3p2kGdJAM", title: "Forêt bambou Japon",      emoji: "plant", tags: ["japon","zen","bambou","nature","sérénité"] },
+  { videoId: "YyBkAsfcXFg", title: "Pluie sur toit 10h",      emoji: "umbrella", tags: ["pluie","nuit","sommeil","cocon","confort"] },
 ];
 
 // ── YouTube Data API search ───────────────────────────────────────────────────
@@ -150,14 +150,14 @@ export async function POST(req: NextRequest) {
 
       // Map to emoji based on theme keywords
       const emojiMap: Record<string, string> = {
-        stress: "😮‍💨", sleep: "🌙", sommeil: "🌙", energy: "⚡", énergie: "⚡",
-        focus: "🎯", chakra: "🌈", heal: "💚", guérison: "💚", anxiety: "🌊",
-        anxiété: "🌊", hz: "✨", moon: "🌕", lune: "🌕", nature: "🌿",
-        rain: "🌧", ocean: "🌊", forest: "🌲", binaural: "🧠",
+        stress: "wind", sleep: "moon", sommeil: "moon", energy: "bolt", énergie: "bolt",
+        focus: "target", chakra: "rainbow", heal: "heart", guérison: "heart", anxiety: "ripple",
+        anxiété: "ripple", hz: "sparkles", moon: "moon", lune: "moon", nature: "leaf",
+        rain: "cloud-rain", ocean: "ripple", forest: "trees", binaural: "brain",
       };
       const themeEmoji = Object.entries(emojiMap).find(([k]) =>
         theme.toLowerCase().includes(k)
-      )?.[1] ?? "☸️";
+      )?.[1] ?? "yoga";
 
       const tracks = ytResults.slice(0, 3).map(r => ({
         videoId: r.videoId,

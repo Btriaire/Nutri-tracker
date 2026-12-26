@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import type { MealTimingData, MealTimingStats } from "@/app/api/meal-timing/route";
@@ -17,10 +18,10 @@ const PAD_T  = 6;  // top padding
 const MEALS = ["breakfast", "lunch", "dinner", "snacks"] as const;
 
 const MEAL_META: Record<string, { emoji: string; label: string; color: string }> = {
-  breakfast: { emoji: "🌅", label: "Petit-déj", color: "var(--carbs)" },
-  lunch:     { emoji: "🥗", label: "Déjeuner",  color: "var(--fiber)" },
-  dinner:    { emoji: "🍽️", label: "Dîner",     color: "var(--protein)" },
-  snacks:    { emoji: "🍎", label: "Collation", color: "var(--calories)" },
+  breakfast: { emoji: "sunrise", label: "Petit-déj", color: "var(--carbs)" },
+  lunch:     { emoji: "salad", label: "Déjeuner",  color: "var(--fiber)" },
+  dinner:    { emoji: "tools-kitchen-2", label: "Dîner",     color: "var(--protein)" },
+  snacks:    { emoji: "apple", label: "Collation", color: "var(--calories)" },
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -101,7 +102,7 @@ function MealTimingSVG({ stats }: { stats: MealTimingStats[] }) {
               textAnchor="middle" dominantBaseline="middle"
               fontSize={15}
             >
-              {meta.emoji}
+              <Glyph name={meta.emoji} />
             </text>
 
             {/* Track line */}
@@ -243,7 +244,7 @@ export default function MealTimingWidget() {
       {/* Header */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-[15px]">🕐</span>
+          <span className="text-[15px]"><Glyph name="clock" /></span>
           <p className="text-[13px] font-semibold" style={{ color: "var(--text-primary)" }}>
             Horaires des repas
           </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconBriefcase, IconSofa, IconPlaneInflight, IconLoader2, IconSparkles } from "@tabler/icons-react";
@@ -123,7 +124,7 @@ export default function DayTypeSelector({ date, initialType, initialJetlag }: Pr
               color:      jetlag ? "var(--danger)" : "var(--text-muted)",
             }}
           >
-            <span style={{ fontSize: 11 }}>⏱</span>
+            <span style={{ fontSize: 11 }}><Glyph name="clock" /></span>
             Jet lag
             <span className="ml-0.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
               style={{ background: jetlag ? "var(--danger)" : "rgba(255,255,255,0.15)" }} />

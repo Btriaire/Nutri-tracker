@@ -1,4 +1,5 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { levelBarStyle, levelBarBg, levelBarClip } from "@/app/lib/colors";
 
 import { useCallback, useEffect, useState } from "react";
@@ -798,7 +799,7 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
                 {/* Header — always visible, toggles the card */}
                 <button className="w-full flex items-center justify-between" onClick={() => setPlanOpen(v => !v)}>
                   <div className="flex items-center gap-2">
-                    <span className="text-[20px]">{plan.programEmoji}</span>
+                    <span className="text-[20px]"><Glyph name={plan.programEmoji} /></span>
                     <div className="text-left">
                       <p className="font-semibold text-[14px]" style={{ color: "var(--text-primary)" }}>{plan.programLabel}</p>
                       <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>Démarré le {format(new Date(plan.startDate + "T00:00:00"), "d MMMM yyyy", { locale: fr })}</p>
@@ -889,7 +890,7 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
                               {/* Target date */}
                               {plan.projectedTargetDate && (
                                 <p className="text-[12px] font-medium" style={{ color: "var(--fiber)" }}>
-                                  🎯 Objectif estimé le {format(new Date(plan.projectedTargetDate + "T00:00:00"), "d MMMM yyyy", { locale: fr })}
+                                  <Glyph name="target" /> Objectif estimé le {format(new Date(plan.projectedTargetDate + "T00:00:00"), "d MMMM yyyy", { locale: fr })}
                                 </p>
                               )}
                               {/* AI note */}
@@ -1103,14 +1104,14 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
                   <div className="flex gap-2 mb-3">
                     {adequacyWindows.map(({ days, actualDelta, status }) => {
                       const cfg = status === "onTrack"
-                        ? { emoji: "🙂", label: "Conforme",   color: "var(--fat)", bg: "rgba(96,165,250,0.1)",  border: "rgba(96,165,250,0.3)" }
+                        ? { emoji: "mood-smile", label: "Conforme",   color: "var(--fat)", bg: "rgba(96,165,250,0.1)",  border: "rgba(96,165,250,0.3)" }
                         : status === "offTrack"
-                        ? { emoji: "😕", label: "Sous rythme", color: "var(--danger)", bg: "rgba(248,113,113,0.08)", border: "rgba(248,113,113,0.25)" }
-                        : { emoji: "🤷", label: "Pas assez de données", color: "var(--text-muted)", bg: "var(--layer-1)", border: "var(--border)" };
+                        ? { emoji: "mood-sad", label: "Sous rythme", color: "var(--danger)", bg: "rgba(248,113,113,0.08)", border: "rgba(248,113,113,0.25)" }
+                        : { emoji: "question-mark", label: "Pas assez de données", color: "var(--text-muted)", bg: "var(--layer-1)", border: "var(--border)" };
                       return (
                         <div key={days} className="flex-1 flex flex-col items-center justify-center gap-1 py-3 rounded-xl"
                           style={{ background: cfg.bg, border: `1px solid ${cfg.border}` }}>
-                          <span className="text-[16px] leading-none">{cfg.emoji}</span>
+                          <span className="text-[16px] leading-none"><Glyph name={cfg.emoji} /></span>
                           <span className="text-[12px] font-bold tabular-nums" style={{ color: cfg.color }}>
                             {actualDelta != null ? `${actualDelta > 0 ? "+" : ""}${actualDelta.toFixed(1)} kg` : "—"}
                           </span>
@@ -1335,7 +1336,7 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
                     <div className="mt-2.5 px-3 py-2 rounded-xl"
                       style={{ background: "var(--layer-1)", border: "1px solid var(--border)" }}>
                       <p className="text-[12px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                        📉 <span style={{ color: "var(--text-secondary)" }}>Modèle par paliers</span> — 3 semaines de perte active
+                        <Glyph name="trending-down" /> <span style={{ color: "var(--text-secondary)" }}>Modèle par paliers</span> — 3 semaines de perte active
                         → 1 semaine de stagnation/rebond → répétition. Chaque cycle perd ~15% de moins (adaptation métabolique).
                         La fourchette indique l&apos;incertitude croissante.
                       </p>
@@ -1349,7 +1350,7 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
                           À ce rythme ({avgCalories} kcal/j) →
                         </p>
                         <p className="text-[12px] font-semibold" style={{ color: "var(--ok)" }}>
-                          🎯 {projectionDate}
+                          <Glyph name="target" /> {projectionDate}
                         </p>
                       </div>
                     )}
@@ -1459,7 +1460,7 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
                         <span className="text-[18px] select-none"
-                          style={{ filter: "drop-shadow(0 0 8px rgba(167,139,250,0.5))" }}>☸️</span>
+                          style={{ filter: "drop-shadow(0 0 8px rgba(167,139,250,0.5))" }}><Glyph name="yoga" /></span>
                         <p className="text-[12px] font-light tracking-[0.15em] uppercase"
                           style={{ color: "rgba(196,181,253,0.65)" }}>méditation</p>
                       </div>
@@ -1470,7 +1471,7 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
                             border: "1px solid rgba(139,92,246,0.2)",
                             color: "rgba(196,181,253,0.7)",
                           }}>
-                          🌙 {streak}j
+                          <Glyph name="moon" /> {streak}j
                         </span>
                       )}
                     </div>
@@ -1539,7 +1540,7 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
 
             {points.length === 0 && !loading && (
               <div className="flex flex-col items-center gap-3 py-16">
-                <span className="text-5xl">📊</span>
+                <span className="text-5xl"><Glyph name="chart-bar" /></span>
                 <p className="text-[14px] font-medium" style={{ color: "var(--text-secondary)" }}>Aucune donnée</p>
                 <p className="text-[12px] text-center" style={{ color: "var(--text-muted)" }}>Commencez à logger vos repas pour voir vos tendances.</p>
               </div>

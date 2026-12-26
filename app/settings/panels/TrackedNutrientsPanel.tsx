@@ -1,4 +1,5 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconCircleCheck, IconLoader2, IconChevronDown, IconChevronUp, IconDeviceFloppy } from "@tabler/icons-react";
@@ -12,7 +13,7 @@ const NUTRIENT_REFS = {
     type: "min" as const,
     unit: "g",
     label: "Protéines",
-    emoji: "💪",
+    emoji: "barbell",
     color: "var(--protein)",
     field: "proteinGrams" as const,
     refs: [
@@ -27,7 +28,7 @@ const NUTRIENT_REFS = {
     type: "max" as const,
     unit: "mg",
     label: "Sel / Sodium",
-    emoji: "🧂",
+    emoji: "salt",
     color: "var(--warn)",
     field: "sodiumMg" as const,
     refs: [
@@ -43,7 +44,7 @@ const NUTRIENT_REFS = {
     type: "max" as const,
     unit: "g",
     label: "Sucres",
-    emoji: "🍬",
+    emoji: "candy",
     color: "var(--weight)",
     field: "sugarGrams" as const,
     refs: [
@@ -58,7 +59,7 @@ const NUTRIENT_REFS = {
     type: "max" as const,
     unit: "g",
     label: "Lipides saturés",
-    emoji: "🧈",
+    emoji: "droplet",
     color: "var(--fat)",
     field: "saturatedFatGrams" as const,
     refs: [
@@ -146,7 +147,7 @@ export default function TrackedNutrientsPanel() {
       {/* Header */}
       <button className="w-full flex items-center gap-3" onClick={() => setOpen(v => !v)}>
         <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base flex-shrink-0"
-          style={{ background: "rgba(236,72,153,0.12)" }}>🔬</div>
+          style={{ background: "rgba(236,72,153,0.12)" }}><Glyph name="microscope" /></div>
         <div className="flex-1 min-w-0 text-left">
           <p className="font-semibold text-[13.5px]" style={{ color: "var(--text-primary)" }}>Suivi nutritionnel avancé</p>
           <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
@@ -195,7 +196,7 @@ export default function TrackedNutrientsPanel() {
 
                 {/* Row header */}
                 <div className="flex items-center gap-3 px-3 py-2.5">
-                  <span className="text-base">{cfg.emoji}</span>
+                  <span className="text-base"><Glyph name={cfg.emoji} /></span>
                   <div className="flex-1 min-w-0">
                     <p className="text-[13px] font-medium" style={{ color: "var(--text-primary)" }}>{cfg.label}</p>
                     <p className="text-[12px]" style={{ color: isMax ? "var(--danger)" : "var(--protein)" }}>

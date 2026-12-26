@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconSparkles, IconRefresh, IconChevronDown, IconChevronUp } from "@tabler/icons-react";
@@ -59,11 +60,11 @@ export default function AIInsightBox({ type, data, label, delay = 600, autoLoad 
     micronutrients: "Analyse micronutriments",
   };
   const ICONS: Record<Props["type"], string> = {
-    journal:        "🥗",
-    dashboard:      "🌟",
-    activity:       "🏅",
-    progress:       "📈",
-    micronutrients: "💊",
+    journal:        "salad",
+    dashboard:      "star",
+    activity:       "medal",
+    progress:       "trending-up",
+    micronutrients: "pill",
   };
 
   const displayLabel = label ?? LABELS[type];
@@ -173,7 +174,7 @@ export default function AIInsightBox({ type, data, label, delay = 600, autoLoad 
               className="mt-1"
             >
               <p className="text-[12px] truncate" style={{ color: "var(--text-muted)" }}>
-                {icon} {text.slice(0, 60)}…
+                <Glyph name={icon} /> {text.slice(0, 60)}…
               </p>
             </motion.div>
           )}
@@ -226,7 +227,7 @@ export default function AIInsightBox({ type, data, label, delay = 600, autoLoad 
             >
               {/* Decorative icon */}
               <span className="float-left text-[22px] mr-2 mt-0.5 leading-none select-none">
-                {icon}
+                <Glyph name={icon} />
               </span>
               <p
                 className="text-[13px] leading-relaxed"

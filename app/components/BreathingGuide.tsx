@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { alpha } from "@/app/lib/color";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -108,7 +109,7 @@ interface Program {
 
 const PROGRAMS: Program[] = [
   {
-    id: "coherence", emoji: "💙", name: "Cohérence cardiaque",
+    id: "coherence", emoji: "heart", name: "Cohérence cardiaque",
     desc: "5s inspire · 5s expire · réduit le cortisol",
     color: "var(--fat)", glow: "rgba(96,165,250,0.35)",
     recMin: 3,
@@ -118,7 +119,7 @@ const PROGRAMS: Program[] = [
     ],
   },
   {
-    id: "box", emoji: "🟦", name: "Box breathing",
+    id: "box", emoji: "square", name: "Box breathing",
     desc: "4s · 4s · 4s · 4s · technique Navy SEALs",
     color: "var(--fiber)", glow: "rgba(52,211,153,0.35)",
     recMin: 5,
@@ -130,7 +131,7 @@ const PROGRAMS: Program[] = [
     ],
   },
   {
-    id: "sleep", emoji: "🌙", name: "Sommeil 4-7-8",
+    id: "sleep", emoji: "moon", name: "Sommeil 4-7-8",
     desc: "4s · 7s · 8s · induction du sommeil",
     color: "var(--protein)", glow: "rgba(167,139,250,0.35)",
     recMin: 4,
@@ -248,7 +249,7 @@ export default function BreathingGuide() {
         className="w-full flex items-center justify-between"
         onClick={() => setCollapsed(v => !v)}
       >
-        <p className="label-xs">🫁 Respiration guidée</p>
+        <p className="label-xs"><Glyph name="lungs" /> Respiration guidée</p>
         {collapsed
           ? <IconChevronDown size={14} stroke={1.5} style={{ color: "var(--text-muted)" }} />
           : <IconChevronUp   size={14} stroke={1.5} style={{ color: "var(--text-muted)" }} />
@@ -278,7 +279,7 @@ export default function BreathingGuide() {
                 background: sel ? `color-mix(in srgb, ${p.color} 9%, transparent)` : "var(--layer-1)",
                 border: `1px solid ${sel ? alpha(p.color, 33) : "var(--border)"}`,
               }}>
-              <span className="text-[20px]">{p.emoji}</span>
+              <span className="text-[20px]"><Glyph name={p.emoji} /></span>
               <p className="text-[12px] font-semibold leading-tight" style={{ color: sel ? p.color : "var(--text-primary)" }}>
                 {p.name}
               </p>

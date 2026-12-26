@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { motion } from "framer-motion";
 import { format, parseISO, subDays } from "date-fns";
 import {
@@ -102,7 +103,7 @@ export default function FastingTracker({
       {/* Header + stats */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span style={{ fontSize: 13 }}>🌿</span>
+          <span style={{ fontSize: 13 }}><Glyph name="leaf" /></span>
           <p className="text-[12px] font-semibold" style={{ color: "var(--text-primary)" }}>
             Jeûne Intermittent · {durationH}h
           </p>
@@ -111,12 +112,12 @@ export default function FastingTracker({
           {streak > 0 && (
             <span className="text-[12px] font-bold px-2 py-0.5 rounded-full"
               style={{ background: "rgba(34,197,94,0.15)", color: "var(--ok)", border: "1px solid rgba(34,197,94,0.3)" }}>
-              {streak}🔥
+              {streak}<Glyph name="flame" />
             </span>
           )}
           <span className="text-[12px] font-semibold px-2 py-0.5 rounded-full"
             style={{ background: "rgba(129,140,248,0.12)", color: "var(--fit-indigo)", border: "1px solid rgba(129,140,248,0.25)" }}>
-            {withEnd.length} / {fullDone.length} ✓
+            {withEnd.length} / {fullDone.length} <Glyph name="check" />
           </span>
           {avgH > 0 && (
             <span className="text-[12px] font-semibold px-2 py-0.5 rounded-full"
@@ -156,7 +157,7 @@ export default function FastingTracker({
           { c: "#a855f7", label: "< 50%" },
           { c: "var(--carbs)", label: "50-74%" },
           { c: "#86efac", label: "75-99%" },
-          { c: "var(--ok)", label: "100% ✓" },
+          { c: "var(--ok)", label: "100%" },
         ].map(l => (
           <div key={l.label} className="flex items-center gap-1">
             <div className="w-2 h-2 rounded-sm" style={{ background: l.c }} />

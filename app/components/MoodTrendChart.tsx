@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import {
   AreaChart,
   Area,
@@ -55,9 +56,9 @@ function CustomTooltip({ active, payload, label }: {
       }}
     >
       <p className="font-medium mb-1" style={{ color: "var(--text-muted)" }}>{label}</p>
-      {mood   != null && <p style={{ color: "var(--accent)" }}>😊 Humeur&nbsp;&nbsp;<span className="font-bold">{mood}/5</span></p>}
-      {stress != null && <p style={{ color: "var(--danger)" }}>😰 Stress&nbsp;&nbsp;&nbsp;<span className="font-bold">{stress}/5</span></p>}
-      {energy != null && <p style={{ color: "var(--carbs)" }}>⚡ Énergie&nbsp;<span className="font-bold">{energy}/5</span></p>}
+      {mood   != null && <p style={{ color: "var(--accent)" }}><Glyph name="mood-smile" /> Humeur&nbsp;&nbsp;<span className="font-bold">{mood}/5</span></p>}
+      {stress != null && <p style={{ color: "var(--danger)" }}><Glyph name="mood-nervous" /> Stress&nbsp;&nbsp;&nbsp;<span className="font-bold">{stress}/5</span></p>}
+      {energy != null && <p style={{ color: "var(--carbs)" }}><Glyph name="bolt" /> Énergie&nbsp;<span className="font-bold">{energy}/5</span></p>}
     </div>
   );
 }
@@ -78,15 +79,15 @@ export default function MoodTrendChart({ points }: Props) {
         <div className="flex items-center gap-3 text-[12px]" style={{ color: "var(--text-muted)" }}>
           <span className="flex items-center gap-1">
             <span className="inline-block w-4 h-0.5 rounded" style={{ background: "#a855f7" }} />
-            😊 Humeur
+            <Glyph name="mood-smile" /> Humeur
           </span>
           <span className="flex items-center gap-1">
             <span className="inline-block w-4 h-0.5 rounded" style={{ background: "var(--danger)", borderBottom: "1px dashed var(--danger)" }} />
-            😰 Stress
+            <Glyph name="mood-nervous" /> Stress
           </span>
           <span className="flex items-center gap-1">
             <span className="inline-block w-4 h-0.5 rounded" style={{ background: "var(--carbs)" }} />
-            ⚡ Énergie
+            <Glyph name="bolt" /> Énergie
           </span>
         </div>
       </div>
@@ -160,15 +161,15 @@ export default function MoodTrendChart({ points }: Props) {
       <div className="flex items-center justify-center gap-5 mt-2 text-[12px]" style={{ color: "var(--text-muted)" }}>
         <span className="flex items-center gap-1.5">
           <span className="inline-block w-3 h-0.5 rounded" style={{ background: "#a855f7" }} />
-          😊 Humeur
+          <Glyph name="mood-smile" /> Humeur
         </span>
         <span className="flex items-center gap-1.5">
           <span className="inline-block w-3 h-0.5 rounded" style={{ background: "var(--danger)" }} />
-          😰 Stress
+          <Glyph name="mood-nervous" /> Stress
         </span>
         <span className="flex items-center gap-1.5">
           <span className="inline-block w-3 h-0.5 rounded" style={{ background: "var(--carbs)" }} />
-          ⚡ Énergie
+          <Glyph name="bolt" /> Énergie
         </span>
       </div>
     </div>

@@ -5,11 +5,11 @@ import type { HungerLevel } from "@/app/lib/types";
 // ─── Config ────────────────────────────────────────────────────────────────────
 
 export const HUNGER_CFG: Record<HungerLevel, { emoji: string; label: string; color: string }> = {
-  1: { emoji: "😌", label: "Pas faim",  color: "var(--ok)" },
-  2: { emoji: "🙂", label: "Peu faim",  color: "var(--hunger-mild)" },
-  3: { emoji: "😐", label: "Modéré",   color: "var(--warn)" },
-  4: { emoji: "😤", label: "Faim",      color: "var(--calories)" },
-  5: { emoji: "🤤", label: "Très faim", color: "var(--danger)" },
+  1: { emoji: "mood-smile", label: "Pas faim",  color: "var(--ok)" },
+  2: { emoji: "mood-smile", label: "Peu faim",  color: "var(--hunger-mild)" },
+  3: { emoji: "mood-neutral", label: "Modéré",   color: "var(--warn)" },
+  4: { emoji: "mood-angry", label: "Faim",      color: "var(--calories)" },
+  5: { emoji: "mood-tongue", label: "Très faim", color: "var(--danger)" },
 };
 
 interface Props {

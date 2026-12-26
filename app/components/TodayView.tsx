@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { motion } from "framer-motion";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
@@ -123,7 +124,7 @@ export default function TodayView({ todayPoint, loading, goals, targetWeightKg }
                         <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>Sommeil</p>
                         {todayPoint?.sleepMinutes && (
                           <p className="text-[12px]" style={{ color: (todayPoint.sleepMinutes >= 420) ? "var(--fit-green)" : "var(--carbs)" }}>
-                            {todayPoint.sleepMinutes >= 420 ? "✓ Récupéré" : "Insuffisant"}
+                            {todayPoint.sleepMinutes >= 420 ? <><Glyph name="check" /> Récupéré</> : "Insuffisant"}
                           </p>
                         )}
                       </div>

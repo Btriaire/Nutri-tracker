@@ -44,7 +44,7 @@ export async function POST(req: Request) {
   await db.doc(`users/${USER}/savedMeals/${id}`).set({
     id,
     name:           body.name,
-    icon:           body.icon ?? "🍽️",
+    icon:           body.icon ?? "tools-kitchen-2",
     entries:        body.entries,
     totalNutrition: sumNutrition(body.entries),
     createdAt:      now,

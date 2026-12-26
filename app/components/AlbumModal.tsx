@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { format, parseISO, subDays } from "date-fns";
@@ -93,7 +94,7 @@ export default function AlbumModal({ open, onClose }: Props) {
           style={{ borderBottom: "1px solid var(--layer-3)" }}>
           <div>
             <h2 className="text-[17px] font-semibold" style={{ color: "var(--text-primary)" }}>
-              📸 Album
+              <Glyph name="camera" /> Album
             </h2>
             <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
               {totalPhotos + totalActTh} photos · {daysWithPhoto} jours · {days.length} jours loggués
@@ -163,12 +164,12 @@ export default function AlbumModal({ open, onClose }: Props) {
                           )}
                           {day.activityNames.length > 0 && (
                             <span className="text-[12px]" style={{ color: "var(--fit-green)" }}>
-                              🏃 {day.activityNames.slice(0, 2).join(", ")}
+                              <Glyph name="run" /> {day.activityNames.slice(0, 2).join(", ")}
                             </span>
                           )}
                           {(day.photos.length + day.activityThumbnails.length) > 0 && (
                             <span className="text-[12px]" style={{ color: "var(--text-muted)" }}>
-                              📷 {day.photos.length + day.activityThumbnails.length}
+                              <Glyph name="camera" /> {day.photos.length + day.activityThumbnails.length}
                             </span>
                           )}
                         </div>

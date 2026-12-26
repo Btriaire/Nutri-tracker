@@ -1,4 +1,5 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconCircleCheck, IconLoader2, IconChevronDown, IconChevronUp, IconUser, IconDeviceFloppy } from "@tabler/icons-react";
@@ -106,15 +107,16 @@ export default function ProfilePanel({ initialPhotoUrl, initialDisplayName, init
             ) : (
               <div className="w-full h-full flex items-center justify-center text-[32px]"
                 style={{ background: "var(--layer-2)" }}>
-                👤
+                <Glyph name="user" />
               </div>
             )}
           </div>
           <button
             onClick={() => fileRef.current?.click()}
+            aria-label="Changer la photo"
             className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full flex items-center justify-center text-[13px]"
             style={{ background: "var(--calories)", border: "2px solid var(--bg)" }}>
-            📷
+            <Glyph name="camera" />
           </button>
         </div>
 
@@ -131,7 +133,7 @@ export default function ProfilePanel({ initialPhotoUrl, initialDisplayName, init
                 </span>
               ) : saved ? (
                 <span className="flex items-center gap-1.5 text-[12px]" style={{ color: "var(--fiber)" }}>
-                  <IconCircleCheck size={12} /> Sauvegardée ✓
+                  <IconCircleCheck size={12} /> Sauvegardée
                 </span>
               ) : (
                 <button onClick={handleSave}
@@ -222,7 +224,7 @@ export default function ProfilePanel({ initialPhotoUrl, initialDisplayName, init
           {saving ? (
             <><IconLoader2 size={14} className="animate-spin" /> Sauvegarde…</>
           ) : saved ? (
-            <><IconCircleCheck size={14} /> Profil sauvegardé ✓</>
+            <><IconCircleCheck size={14} /> Profil sauvegardé</>
           ) : (
             <><IconDeviceFloppy size={14} /> Sauvegarder le profil</>
           )}

@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { alpha } from "@/app/lib/color";
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -250,7 +251,7 @@ export default function ActivityCategoryPicker({
                           color: "var(--text-primary)",
                         }}
                       >
-                        <span className="flex-shrink-0">{e.emoji}</span>
+                        <span className="flex-shrink-0"><Glyph name={e.emoji} /></span>
                         <span className="truncate">{e.name.split(" ")[0]}</span>
                       </button>
                     ))}
@@ -340,7 +341,7 @@ export default function ActivityCategoryPicker({
                       {activeCat.label}
                     </p>
                     <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
-                      Tap pour personnaliser · ⭐ pour ajouter aux favoris
+                      Tap pour personnaliser · <Glyph name="star" /> pour ajouter aux favoris
                     </p>
                   </div>
                 </div>
@@ -363,7 +364,7 @@ export default function ActivityCategoryPicker({
                     <div className="px-5 pt-1 pb-4">
                       <p className="text-[12px] font-semibold uppercase tracking-widest mb-2.5"
                         style={{ color: "var(--text-muted)" }}>
-                        ⭐ Favoris
+                        <Glyph name="star" /> Favoris
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {favExercises.map(e => (
@@ -379,7 +380,7 @@ export default function ActivityCategoryPicker({
                               color: activeCat.c1,
                             }}
                           >
-                            <span>{e.emoji}</span>
+                            <span><Glyph name={e.emoji} /></span>
                             <span>{e.name}</span>
                           </button>
                         ))}
@@ -413,7 +414,7 @@ export default function ActivityCategoryPicker({
                       }}
                     >
                       {/* Emoji */}
-                      <span className="text-[22px] flex-shrink-0 w-8 text-center">{e.emoji}</span>
+                      <span className="text-[22px] flex-shrink-0 w-8 text-center"><Glyph name={e.emoji} /></span>
 
                       {/* Name + muscles */}
                       <div className="flex-1 min-w-0">
@@ -447,7 +448,7 @@ export default function ActivityCategoryPicker({
                           border: `1px solid ${isFav ? alpha(activeCat.c1, 25) : "var(--layer-2)"}`,
                         }}
                       >
-                        <span className="text-[15px] leading-none">{isFav ? "⭐" : "☆"}</span>
+                        <span className="text-[15px] leading-none"><Glyph name="star" style={isFav ? { fill: "currentColor" } : undefined} /></span>
                       </button>
                     </div>
                   );

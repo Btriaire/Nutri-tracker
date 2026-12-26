@@ -249,7 +249,7 @@ async function main() {
       updatedAt:        now,
     });
 
-    console.log(`✔ ${menu.name} → ${totalNutrition.calories} kcal (cible ${menu.targetKcal} kcal, écart ${(totalNutrition.calories - menu.targetKcal)} kcal)`);
+    console.log(`${menu.name} → ${totalNutrition.calories} kcal (cible ${menu.targetKcal} kcal, écart ${(totalNutrition.calories - menu.targetKcal)} kcal)`);
   }
   console.log("Done.");
 }

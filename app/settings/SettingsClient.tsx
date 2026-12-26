@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -448,7 +449,7 @@ export default function SettingsClient({ fitConnected: initialFit, withingsConne
                             {(fullSyncRunning || fullSyncDone) && (
                               <div className="pt-1" style={{ borderTop: "1px solid var(--border)" }}>
                                 <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
-                                  {fullSyncRunning ? `${totalSynced} jours traités…` : `✓ ${totalSynced} jours stockés`}
+                                  {fullSyncRunning ? `${totalSynced} jours traités…` : <><Glyph name="check" /> {totalSynced} jours stockés</>}
                                 </p>
                               </div>
                             )}
@@ -569,7 +570,7 @@ export default function SettingsClient({ fitConnected: initialFit, withingsConne
                 style={{ background: "rgba(251,191,36,0.08)", border: "1px solid rgba(251,191,36,0.25)", color: "var(--carbs)" }}>
                 {wDebug
                   ? <><IconLoader2 size={11} className="animate-spin" /> Diagnostic en cours…</>
-                  : <>🔍 Diagnostic Withings — voir ce que l&apos;API renvoie</>}
+                  : <><Glyph name="search" /> Diagnostic Withings — voir ce que l&apos;API renvoie</>}
               </button>
 
               {wDebugRes && (

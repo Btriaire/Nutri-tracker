@@ -36,7 +36,7 @@ function stepsColor(steps: number, goal: number): string { return levelColor(ste
 function stepsLabel(steps: number, goal: number): { label: string; color: string } {
   const pct = steps / goal;
   const color = levelColor(pct);
-  if (pct >= 1.0) return { label: "Objectif atteint 🎉", color };
+  if (pct >= 1.0) return { label: "Objectif atteint", color };
   if (pct >= 0.8) return { label: "Presque !", color };
   if (pct >= 0.5) return { label: "En bonne voie", color };
   return { label: "Encore un effort", color };

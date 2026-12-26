@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { IntermittentFasting } from "@/app/lib/types";
@@ -96,7 +97,7 @@ function TimeEditor({
         style={{ background: "rgba(34,197,94,0.15)", border: "1px solid rgba(34,197,94,0.3)" }}
         title="Confirmer"
       >
-        {saving ? "…" : "✓"}
+        {saving ? "…" : <Glyph name="check" />}
       </button>
       {onCancel && (
         <button
@@ -105,7 +106,7 @@ function TimeEditor({
           style={{ background: "var(--layer-2)", border: "1px solid var(--border)" }}
           title="Annuler"
         >
-          ✕
+          <Glyph name="x" />
         </button>
       )}
     </div>
@@ -229,7 +230,7 @@ export default function FastingTimer({ date, fastingConfig }: Props) {
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg"
             style={{ background: "rgba(129,140,248,0.12)", border: "1px solid rgba(129,140,248,0.25)" }}>
-            🌿
+            <Glyph name="leaf" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-[13px] font-semibold leading-tight" style={{ color: "var(--text-primary)" }}>
@@ -278,7 +279,7 @@ export default function FastingTimer({ date, fastingConfig }: Props) {
       >
         <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-xl"
           style={{ background: "rgba(34,197,94,0.15)", border: "1px solid rgba(34,197,94,0.25)" }}>
-          ✅
+          <Glyph name="circle-check" />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-[13px] font-semibold" style={{ color: "var(--ok)" }}>
@@ -307,7 +308,7 @@ export default function FastingTimer({ date, fastingConfig }: Props) {
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <span style={{ fontSize: 15 }}>🌿</span>
+            <span style={{ fontSize: 15 }}><Glyph name="leaf" /></span>
             <p className="text-[13px] font-semibold" style={{ color: "var(--text-primary)" }}>
               Jeûne Intermittent · {durationH}h
             </p>
@@ -401,7 +402,7 @@ export default function FastingTimer({ date, fastingConfig }: Props) {
                       style={{ background: "var(--layer-2)", border: "1px solid var(--border)" }}
                       title="Modifier l'heure de début"
                     >
-                      ✏️
+                      <Glyph name="pencil" />
                     </button>
                   </motion.div>
                 )}

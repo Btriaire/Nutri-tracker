@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -61,12 +62,12 @@ interface Props {
 
 function activityEmoji(type: number): string {
   const map: Record<number, string> = {
-    1: "🏃", 3: "🏃", 7: "🚴", 8: "🚴", 9: "💪", 10: "⛷️", 17: "🏋️",
-    37: "🚣", 41: "🏃", 45: "⚽", 46: "🚶", 49: "🏂", 54: "🎾", 55: "🪜",
-    56: "🚴", 60: "💪", 72: "🎾", 74: "🏐", 75: "🚶", 82: "🧘", 83: "💃",
-    93: "🏊", 104: "🥊", 108: "🧘", 109: "🏉",
+    1: "run", 3: "run", 7: "bike", 8: "bike", 9: "barbell", 10: "ski-jumping", 17: "barbell",
+    37: "kayak", 41: "run", 45: "ball-football", 46: "walk", 49: "snowboarding", 54: "ball-tennis", 55: "stairs",
+    56: "bike", 60: "barbell", 72: "ball-tennis", 74: "ball-volleyball", 75: "walk", 82: "yoga", 83: "music",
+    93: "swimming", 104: "karate", 108: "yoga", 109: "ball-american-football",
   };
-  return map[type] ?? "🏅";
+  return map[type] ?? "medal";
 }
 
 function fmtSleep(min: number): string {
@@ -184,8 +185,8 @@ export default function DashboardClient({
       // Read response bodies (don't throw if not ok)
       const fitJson = fitRes.ok   ? await fitRes.json() as { ok: boolean } : { ok: false };
       const wJson   = wRes.ok     ? await wRes.json()   as { ok: boolean } : { ok: false };
-      // Show per-service indicator: ✓ = synced, · = not connected / no new data
-      const label = `${fitJson.ok ? "✓" : "·"}F  ${wJson.ok ? "✓" : "·"}W`;
+      // Show per-service indicator: ok = synced, · = not connected / no new data
+      const label = `${fitJson.ok ? "+" : "·"}F  ${wJson.ok ? "+" : "·"}W`;
       setSyncMsg(label);
       localStorage.setItem("nutri_last_autosync", String(Date.now()));
       setTimeout(() => { window.location.reload(); }, 900);
@@ -381,7 +382,7 @@ export default function DashboardClient({
               style={{
                 background: "var(--layer-2)",
                 border: "1px solid var(--border)",
-                color: syncMsg.includes("✓") ? "var(--fit-green)" : syncMsg === "!" ? "var(--fit-red)" : "var(--text-muted)",
+                color: syncMsg.includes("+") ? "var(--fit-green)" : syncMsg === "!" ? "var(--fit-red)" : "var(--text-muted)",
               }}>
               {syncing
                 ? <IconRefresh size={15} stroke={1.5} className="animate-spin" />
@@ -430,7 +431,7 @@ export default function DashboardClient({
                 }}>
                 {plan && (
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[13px]">{plan.programEmoji}</span>
+                    <span className="text-[13px]"><Glyph name={plan.programEmoji} /></span>
                     <span className="text-[12px] font-semibold" style={{ color: "var(--text-secondary)" }}>{plan.programLabel}</span>
                     {daysInPlan !== null && (
                       <span className="text-[12px] px-1 py-px rounded"
@@ -893,7 +894,7 @@ export default function DashboardClient({
             </div>
             <div className="flex items-center justify-between">
               <span className="text-[12px]" style={{ color: sleepOk ? levelColor(1) : "var(--text-muted)" }}>
-                {sleepMinutes ? (sleepOk ? "✓ Ok" : `/${sleepGoalH}h`) : "—"}
+                {sleepMinutes ? (sleepOk ? <><Glyph name="check" /> Ok</> : `/${sleepGoalH}h`) : "—"}
               </span>
               <IconChevronRight size={10} stroke={1.5} style={{ color: "var(--text-muted)" }} />
             </div>
@@ -964,7 +965,7 @@ export default function DashboardClient({
             <div className="flex items-center justify-between">
               <span className="text-[12px]" style={{ color: activePct >= 100 ? levelColor(1) : "var(--text-muted)" }}>
                 {activeMinutes
-                  ? activePct >= 100 ? "✓ Ok" : `${30 - (activeMinutes ?? 0)} restantes`
+                  ? activePct >= 100 ? <><Glyph name="check" /> Ok</> : `${30 - (activeMinutes ?? 0)} restantes`
                   : "—"}
               </span>
               <IconChevronRight size={10} stroke={1.5} style={{ color: "var(--text-muted)" }} />

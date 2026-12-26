@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useRef, useEffect } from "react";
 import { format, subDays, subMonths, subYears, startOfYear } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
@@ -156,7 +157,7 @@ export default function ReportClient() {
           <a href="/report/history"
             className="flex items-center justify-center gap-2 py-2.5 rounded-xl text-[12px] font-medium mb-4"
             style={{ background: "var(--layer-1)", border: "1px solid var(--border)", color: "var(--text-muted)" }}>
-            📁 Voir l&apos;historique des rapports générés automatiquement
+            <Glyph name="folder" /> Voir l&apos;historique des rapports générés automatiquement
           </a>
         </div>
 

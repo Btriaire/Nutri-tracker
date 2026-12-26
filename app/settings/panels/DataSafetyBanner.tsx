@@ -1,4 +1,5 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { IconCircleCheck, IconLoader2, IconDatabase } from "@tabler/icons-react";
@@ -55,7 +56,7 @@ export default function DataSafetyBanner() {
         border: "1px solid rgba(52,211,153,0.2)",
       }}
     >
-      <span className="text-[18px] flex-shrink-0">🔒</span>
+      <span className="text-[18px] flex-shrink-0"><Glyph name="lock" /></span>
       <div className="flex-1 min-w-0">
         <p className="text-[12px] font-semibold" style={{ color: stale ? "var(--carbs)" : "var(--fiber)" }}>
           {stale ? "Sauvegarde à vérifier" : "Tes données sont en sécurité"}

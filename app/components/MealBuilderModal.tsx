@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -14,7 +15,7 @@ import { scaleNutrition } from "@/app/lib/nutrition";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const MEAL_ICONS = ["🍽️","☕","🥗","🍱","🍜","🥙","🥪","🍛","🥘","🫕","🥞","🍳","🌯","🫔","🌮","🍔","🥩","🐟"];
+const MEAL_ICONS = ["tools-kitchen-2","coffee","salad","bowl-chopsticks","soup","burger","bowl-spoon","bowl","cookie","egg","meat","fish"];
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -69,7 +70,7 @@ export default function MealBuilderModal({ open, lang = "fr", onClose, onSaved, 
 
   // Meal
   const [mealName, setMealName] = useState("");
-  const [mealIcon, setMealIcon] = useState("🍽️");
+  const [mealIcon, setMealIcon] = useState("tools-kitchen-2");
   const [items,    setItems]    = useState<MealItem[]>([]);
   const [saving,   setSaving]   = useState(false);
 
@@ -97,7 +98,7 @@ export default function MealBuilderModal({ open, lang = "fr", onClose, onSaved, 
 
   useEffect(() => {
     if (open) {
-      setMealName(editFood?.name ?? ""); setMealIcon("🍽️"); setItems(editFood?.items ?? []);
+      setMealName(editFood?.name ?? ""); setMealIcon("tools-kitchen-2"); setItems(editFood?.items ?? []);
       setQuery(""); setResults([]); setEditingFood(null);
       setPasteOpen(false); setPasteText(""); setParseError("");
       setTimeout(() => searchRef.current?.focus(), 120);
@@ -300,10 +301,10 @@ export default function MealBuilderModal({ open, lang = "fr", onClose, onSaved, 
               {/* ── Meal meta ── */}
               <div className="px-4 pt-4 pb-3 space-y-3">
                 <div className="flex gap-2 items-center">
-                  <button onClick={cycleIcon}
+                  <button onClick={cycleIcon} aria-label="Changer l'icône du repas"
                     className="w-11 h-11 rounded-xl flex items-center justify-center text-[22px] flex-shrink-0 transition-transform active:scale-95"
                     style={{ background: "var(--layer-2)", border: "1px solid var(--border)" }}>
-                    {mealIcon}
+                    <Glyph name={mealIcon} />
                   </button>
                   <input
                     value={mealName}
@@ -483,7 +484,7 @@ export default function MealBuilderModal({ open, lang = "fr", onClose, onSaved, 
                       value={query}
                       onChange={(e) => doSearch(e.target.value)}
                       placeholder="Rechercher un aliment…"
-                      className="input pl-9 text-[13px]"
+                      className="input !pl-9 text-[13px]"
                     />
                   </div>
                   {query.trim().length > 1 && (

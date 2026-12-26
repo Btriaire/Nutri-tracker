@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { alpha } from "@/app/lib/color";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -43,12 +44,12 @@ const ACCENT = "#38bdf8"; // Activity sky-blue
 // (icones, bordures, traits de graphique) gardent ACCENT tel quel.
 const ACCENT_SOLID = "#067baf";
 
-// Emoji by Google Fit activity code (fallback 🏅)
+// Icône par code d'activité Google Fit (défaut : médaille)
 const TYPE_EMOJI: Record<number, string> = {
-  1: "🏃", 7: "🚴", 9: "🤸", 10: "🎿", 17: "🏋️", 37: "🚣",
-  45: "⚽", 46: "🚶", 49: "🏂", 54: "🎾", 55: "🪜", 72: "🏓",
-  74: "🏐", 82: "🧘", 83: "💃", 93: "🏊", 104: "🥊", 108: "🧘",
-  109: "🏉", 0: "🏅",
+  1: "run", 7: "bike", 9: "stretching", 10: "ski-jumping", 17: "barbell", 37: "kayak",
+  45: "ball-football", 46: "walk", 49: "snowboarding", 54: "ball-tennis", 55: "stairs", 72: "ball-tennis",
+  74: "ball-volleyball", 82: "yoga", 83: "music", 93: "swimming", 104: "karate", 108: "yoga",
+  109: "ball-american-football", 0: "medal",
 };
 
 // ─── Pulsing mic orb ────────────────────────────────────────────────────────
@@ -324,7 +325,7 @@ export default function VoiceActivityModal({ date, onAdded, onClose }: Props) {
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[12px]" style={{ color: "var(--text-muted)" }}>
-                  ✨ {items.length} activité{items.length > 1 ? "s" : ""} reconnue{items.length > 1 ? "s" : ""}
+                  <Glyph name="sparkles" /> {items.length} activité{items.length > 1 ? "s" : ""} reconnue{items.length > 1 ? "s" : ""}
                 </span>
                 <button onClick={() => { setPhase("idle"); setItems([]); }}
                   className="text-[12px] px-2 py-0.5 rounded-md" style={{ background: "var(--layer-3)", color: "var(--text-muted)" }}>
@@ -345,7 +346,7 @@ export default function VoiceActivityModal({ date, onAdded, onClose }: Props) {
               <div className="space-y-2 mb-4">
                 {items.map((item, idx) => {
                   const isSaving = phase === "saving";
-                  const emoji = TYPE_EMOJI[item.activityType] ?? "🏅";
+                  const emoji = TYPE_EMOJI[item.activityType] ?? "medal";
                   return (
                     <motion.div key={idx} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.06, duration: 0.25 }}
@@ -365,7 +366,7 @@ export default function VoiceActivityModal({ date, onAdded, onClose }: Props) {
 
                         <div className="flex-1 min-w-0">
                           <p className="text-[13px] font-medium leading-snug truncate" style={{ color: "var(--text-primary)" }}>
-                            <span className="mr-1">{emoji}</span>{item.name}
+                            <span className="mr-1"><Glyph name={emoji} /></span>{item.name}
                           </p>
                           {item.caloriesBurned != null && (
                             <p className="inline-flex items-center gap-1 mt-1 text-[12px] font-semibold" style={{ color: "var(--fit-red, var(--danger))" }}>
@@ -408,7 +409,7 @@ export default function VoiceActivityModal({ date, onAdded, onClose }: Props) {
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl text-[14px] font-semibold transition-all active:scale-[0.98]"
                 style={{ background: phase === "saving" ? `color-mix(in srgb, ${ACCENT} 44%, transparent)` : ACCENT_SOLID, color: "#fff", boxShadow: phase !== "saving" ? `0 4px 20px color-mix(in srgb, ${ACCENT} 21%, transparent)` : "none" }}>
                 {phase === "saving" ? (
-                  <><motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}>⏳</motion.span> Ajout en cours…</>
+                  <><motion.span animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: "linear" }}><Glyph name="hourglass" /></motion.span> Ajout en cours…</>
                 ) : (
                   <><IconCheck size={16} stroke={2.5} /> Ajouter {selected.length} activité{selected.length > 1 ? "s" : ""} · {totalMin} min · {totalKcal} kcal</>
                 )}

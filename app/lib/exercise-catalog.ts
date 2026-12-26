@@ -15,7 +15,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "run-slow",
     name: "Course lente",
-    emoji: "🏃",
+    emoji: "run",
     category: "cardio",
     met: 7,
     activityType: 1,
@@ -26,7 +26,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "run-moderate",
     name: "Course modérée",
-    emoji: "🏃",
+    emoji: "run",
     category: "cardio",
     met: 9,
     activityType: 1,
@@ -37,7 +37,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "run-fast",
     name: "Course rapide",
-    emoji: "🏃",
+    emoji: "run",
     category: "cardio",
     met: 11.5,
     activityType: 1,
@@ -48,7 +48,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "sprint",
     name: "Sprint",
-    emoji: "⚡",
+    emoji: "bolt",
     category: "cardio",
     met: 14,
     activityType: 1,
@@ -59,7 +59,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "bike-flat",
     name: "Vélo plat",
-    emoji: "🚴",
+    emoji: "bike",
     category: "cardio",
     met: 6,
     activityType: 7,
@@ -70,7 +70,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "bike-hill",
     name: "Vélo en côte",
-    emoji: "🚵",
+    emoji: "bike",
     category: "cardio",
     met: 10,
     activityType: 7,
@@ -81,7 +81,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "spinning",
     name: "Spinning / Vélo d'appartement",
-    emoji: "🚴",
+    emoji: "bike",
     category: "cardio",
     met: 8.5,
     activityType: 7,
@@ -92,7 +92,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "swim-crawl",
     name: "Natation crawl",
-    emoji: "🏊",
+    emoji: "swimming",
     category: "cardio",
     met: 8,
     activityType: 93,
@@ -103,7 +103,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "swim-backstroke",
     name: "Natation dos crawlé",
-    emoji: "🏊",
+    emoji: "swimming",
     category: "cardio",
     met: 7,
     activityType: 93,
@@ -114,7 +114,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "jump-rope",
     name: "Corde à sauter",
-    emoji: "🪢",
+    emoji: "repeat",
     category: "cardio",
     met: 10,
     activityType: 9,
@@ -125,7 +125,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "rowing",
     name: "Rameur",
-    emoji: "🚣",
+    emoji: "kayak",
     category: "cardio",
     met: 7,
     activityType: 37,
@@ -136,7 +136,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "fast-walk",
     name: "Marche rapide",
-    emoji: "🚶",
+    emoji: "walk",
     category: "cardio",
     met: 4.5,
     activityType: 46,
@@ -147,7 +147,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "elliptical",
     name: "Elliptique",
-    emoji: "🏋️",
+    emoji: "barbell",
     category: "cardio",
     met: 6.5,
     activityType: 0,
@@ -158,7 +158,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "step",
     name: "Step",
-    emoji: "👟",
+    emoji: "shoe",
     category: "cardio",
     met: 7.5,
     activityType: 9,
@@ -171,7 +171,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "squat",
     name: "Squat",
-    emoji: "🏋️",
+    emoji: "barbell",
     category: "musculation",
     met: 6,
     activityType: 17,
@@ -182,7 +182,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "bench-press",
     name: "Développé couché",
-    emoji: "🏋️",
+    emoji: "barbell",
     category: "musculation",
     met: 5,
     activityType: 17,
@@ -193,7 +193,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "deadlift",
     name: "Soulevé de terre",
-    emoji: "🏋️",
+    emoji: "barbell",
     category: "musculation",
     met: 6,
     activityType: 17,
@@ -204,7 +204,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "pull-ups",
     name: "Tractions",
-    emoji: "💪",
+    emoji: "barbell",
     category: "musculation",
     met: 5,
     activityType: 17,
@@ -215,7 +215,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "dips",
     name: "Dips",
-    emoji: "💪",
+    emoji: "barbell",
     category: "musculation",
     met: 5,
     activityType: 17,
@@ -226,7 +226,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "bicep-curl",
     name: "Curl biceps",
-    emoji: "💪",
+    emoji: "barbell",
     category: "musculation",
     met: 4.5,
     activityType: 17,
@@ -237,7 +237,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "overhead-press",
     name: "Presse militaire",
-    emoji: "🏋️",
+    emoji: "barbell",
     category: "musculation",
     met: 5,
     activityType: 17,
@@ -248,7 +248,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "leg-press",
     name: "Leg press",
-    emoji: "🦵",
+    emoji: "barbell",
     category: "musculation",
     met: 5,
     activityType: 17,
@@ -259,7 +259,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "tricep-ext",
     name: "Extensions triceps",
-    emoji: "💪",
+    emoji: "barbell",
     category: "musculation",
     met: 4,
     activityType: 17,
@@ -270,7 +270,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "barbell-row",
     name: "Rowing barre",
-    emoji: "🏋️",
+    emoji: "barbell",
     category: "musculation",
     met: 5,
     activityType: 17,
@@ -281,7 +281,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "lunges",
     name: "Fentes",
-    emoji: "🦵",
+    emoji: "barbell",
     category: "musculation",
     met: 5,
     activityType: 17,
@@ -292,7 +292,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "hip-thrust",
     name: "Hip thrust",
-    emoji: "🍑",
+    emoji: "apple",
     category: "musculation",
     met: 5,
     activityType: 17,
@@ -303,7 +303,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "plank",
     name: "Gainage",
-    emoji: "🧱",
+    emoji: "stairs",
     category: "musculation",
     met: 4,
     activityType: 17,
@@ -316,7 +316,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "football",
     name: "Football",
-    emoji: "⚽",
+    emoji: "ball-football",
     category: "sport",
     met: 7,
     activityType: 45,
@@ -327,7 +327,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "tennis",
     name: "Tennis",
-    emoji: "🎾",
+    emoji: "ball-tennis",
     category: "sport",
     met: 6.5,
     activityType: 54,
@@ -338,7 +338,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "basketball",
     name: "Basketball",
-    emoji: "🏀",
+    emoji: "ball-basketball",
     category: "sport",
     met: 7,
     activityType: 0,
@@ -349,7 +349,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "badminton",
     name: "Badminton",
-    emoji: "🏸",
+    emoji: "ball-tennis",
     category: "sport",
     met: 5.5,
     activityType: 0,
@@ -360,7 +360,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "volleyball",
     name: "Volleyball",
-    emoji: "🏐",
+    emoji: "ball-volleyball",
     category: "sport",
     met: 5,
     activityType: 74,
@@ -371,7 +371,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "boxing",
     name: "Boxe",
-    emoji: "🥊",
+    emoji: "karate",
     category: "sport",
     met: 9,
     activityType: 104,
@@ -382,7 +382,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "martial-arts",
     name: "Arts martiaux / MMA",
-    emoji: "🥋",
+    emoji: "karate",
     category: "sport",
     met: 8,
     activityType: 0,
@@ -393,7 +393,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "skiing",
     name: "Ski",
-    emoji: "⛷️",
+    emoji: "ski-jumping",
     category: "sport",
     met: 7,
     activityType: 10,
@@ -406,7 +406,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "hiit",
     name: "HIIT",
-    emoji: "🔥",
+    emoji: "flame",
     category: "fonctionnel",
     met: 9,
     activityType: 9,
@@ -417,7 +417,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "burpees",
     name: "Burpees",
-    emoji: "💥",
+    emoji: "bolt",
     category: "fonctionnel",
     met: 8,
     activityType: 9,
@@ -428,7 +428,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "kettlebell",
     name: "Kettlebell",
-    emoji: "🏋️",
+    emoji: "barbell",
     category: "fonctionnel",
     met: 7,
     activityType: 17,
@@ -439,7 +439,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "crossfit",
     name: "CrossFit",
-    emoji: "🏅",
+    emoji: "medal",
     category: "fonctionnel",
     met: 9.5,
     activityType: 9,
@@ -450,7 +450,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "circuit-training",
     name: "Circuit training",
-    emoji: "🔄",
+    emoji: "repeat",
     category: "fonctionnel",
     met: 8,
     activityType: 9,
@@ -461,7 +461,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "trx",
     name: "TRX / Sangles",
-    emoji: "🔗",
+    emoji: "link",
     category: "fonctionnel",
     met: 6.5,
     activityType: 17,
@@ -472,7 +472,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "tabata",
     name: "Tabata",
-    emoji: "⏱️",
+    emoji: "clock",
     category: "fonctionnel",
     met: 9,
     activityType: 9,
@@ -485,7 +485,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "yoga",
     name: "Yoga",
-    emoji: "🧘",
+    emoji: "yoga",
     category: "flexibilite",
     met: 3,
     activityType: 82,
@@ -496,7 +496,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "yoga-hot",
     name: "Yoga chaud (Bikram)",
-    emoji: "🧘",
+    emoji: "yoga",
     category: "flexibilite",
     met: 4,
     activityType: 82,
@@ -507,7 +507,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "pilates",
     name: "Pilates",
-    emoji: "🤸",
+    emoji: "stretching",
     category: "flexibilite",
     met: 3.5,
     activityType: 82,
@@ -518,7 +518,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "stretching",
     name: "Stretching",
-    emoji: "🙆",
+    emoji: "yoga",
     category: "flexibilite",
     met: 2.5,
     activityType: 82,
@@ -529,7 +529,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "tai-chi",
     name: "Tai Chi",
-    emoji: "☯️",
+    emoji: "yin-yang",
     category: "flexibilite",
     met: 3,
     activityType: 82,
@@ -540,7 +540,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "foam-roll",
     name: "Récupération / Foam roller",
-    emoji: "🧸",
+    emoji: "stretching",
     category: "flexibilite",
     met: 2,
     activityType: 82,
@@ -552,7 +552,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "hiit-cycling",
     name: "HIIT vélo",
-    emoji: "🚴",
+    emoji: "bike",
     category: "cardio",
     met: 10,
     activityType: 7,
@@ -563,7 +563,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "stair-climber",
     name: "Stepper / Escaliers",
-    emoji: "🪜",
+    emoji: "stairs",
     category: "cardio",
     met: 8,
     activityType: 55,
@@ -575,7 +575,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "push-ups",
     name: "Pompes",
-    emoji: "💪",
+    emoji: "barbell",
     category: "musculation",
     met: 4,
     activityType: 17,
@@ -586,7 +586,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "ab-crunches",
     name: "Abdos / Crunchs",
-    emoji: "🧱",
+    emoji: "stairs",
     category: "musculation",
     met: 4,
     activityType: 17,
@@ -597,7 +597,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "calf-raises",
     name: "Mollets debout",
-    emoji: "🦵",
+    emoji: "barbell",
     category: "musculation",
     met: 3.5,
     activityType: 17,
@@ -609,7 +609,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "handball",
     name: "Handball",
-    emoji: "🤾",
+    emoji: "play-handball",
     category: "sport",
     met: 7,
     activityType: 0,
@@ -620,7 +620,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "cycling-road",
     name: "Vélo de route",
-    emoji: "🚵",
+    emoji: "bike",
     category: "cardio",
     met: 9,
     activityType: 7,
@@ -631,7 +631,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "swimming-breaststroke",
     name: "Natation brasse",
-    emoji: "🏊",
+    emoji: "swimming",
     category: "cardio",
     met: 7.5,
     activityType: 93,
@@ -642,7 +642,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "rugby",
     name: "Rugby",
-    emoji: "🏉",
+    emoji: "ball-american-football",
     category: "sport",
     met: 8.3,
     activityType: 109,
@@ -653,7 +653,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "golf",
     name: "Golf",
-    emoji: "⛳",
+    emoji: "golf",
     category: "sport",
     met: 4.5,
     activityType: 0,
@@ -664,7 +664,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "dance",
     name: "Danse",
-    emoji: "💃",
+    emoji: "music",
     category: "sport",
     met: 5,
     activityType: 83,
@@ -675,7 +675,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "zumba",
     name: "Zumba",
-    emoji: "🕺",
+    emoji: "music",
     category: "fonctionnel",
     met: 6,
     activityType: 83,
@@ -686,7 +686,7 @@ export const EXERCISE_CATALOG: ExerciseEntry[] = [
   {
     id: "bodyweight-training",
     name: "Entraînement poids du corps",
-    emoji: "🤸",
+    emoji: "stretching",
     category: "fonctionnel",
     met: 5,
     activityType: 17,

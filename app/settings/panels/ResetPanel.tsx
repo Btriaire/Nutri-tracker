@@ -1,12 +1,13 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconCircleCheck, IconLoader2, IconChevronDown, IconTrash, IconAlertCircle } from "@tabler/icons-react";
 
 const RESET_OPTIONS = [
-  { key: "calories", label: "Journal alimentaire", desc: "Toutes les entrées repas", emoji: "🍽️" },
-  { key: "sports",   label: "Activités sportives", desc: "Séances manuelles",        emoji: "🏃" },
-  { key: "sleep",    label: "Données de sommeil",  desc: "Historique Google Fit",    emoji: "🌙" },
+  { key: "calories", label: "Journal alimentaire", desc: "Toutes les entrées repas", emoji: "tools-kitchen-2" },
+  { key: "sports",   label: "Activités sportives", desc: "Séances manuelles",        emoji: "run" },
+  { key: "sleep",    label: "Données de sommeil",  desc: "Historique Google Fit",    emoji: "moon" },
 ] as const;
 
 export default function ResetPanel() {
@@ -95,7 +96,7 @@ export default function ResetPanel() {
                 background: checked ? "rgba(248,113,113,0.08)" : "var(--layer-1)",
                 border: `1px solid ${checked ? "rgba(248,113,113,0.35)" : "var(--border)"}`,
               }}>
-              <span className="text-[18px]">{emoji}</span>
+              <span className="text-[18px]"><Glyph name={emoji} /></span>
               <div className="flex-1 min-w-0">
                 <p className="text-[13px] font-medium" style={{ color: "var(--text-primary)" }}>{label}</p>
                 <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>{desc}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -22,22 +23,22 @@ import { scaleNutrition } from "@/app/lib/nutrition";
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const CATEGORIES = [
-  { emoji: "🥩", label: "Viandes",        query: "viande bœuf poulet porc",          g1: "#ef4444", g2: "#9f1239" },
-  { emoji: "🐟", label: "Poissons",       query: "poisson saumon thon",              g1: "#0ea5e9", g2: "#0369a1" },
-  { emoji: "🥚", label: "Œufs",           query: "œuf",                              g1: "var(--carbs)", g2: "#d97706" },
-  { emoji: "🧀", label: "Laitages",       query: "lait yaourt fromage",              g1: "#f59e0b", g2: "#b45309" },
-  { emoji: "🌾", label: "Céréales",       query: "riz pâtes avoine quinoa",          g1: "#d97706", g2: "#92400e" },
-  { emoji: "🥖", label: "Pain",           query: "pain baguette brioche",            g1: "#d97706", g2: "#78350f" },
-  { emoji: "🥦", label: "Légumes",        query: "carotte brocoli courgette tomate", g1: "#22c55e", g2: "#15803d" },
-  { emoji: "🍎", label: "Fruits",         query: "pomme banane fraise raisin",       g1: "#ef4444", g2: "#b91c1c" },
-  { emoji: "🫘", label: "Légumineuses",   query: "lentilles pois chiche haricots",   g1: "#d97706", g2: "#92400e" },
-  { emoji: "🥜", label: "Oléagineux",     query: "amandes noix noisettes",           g1: "#d97706", g2: "#78350f" },
-  { emoji: "🧈", label: "Corps gras",     query: "beurre huile",                     g1: "var(--carbs)", g2: "#ca8a04" },
-  { emoji: "🍫", label: "Sucreries",      query: "chocolat gâteau biscuit",          g1: "#7c3aed", g2: "#3b0764" },
-  { emoji: "🥤", label: "Boissons",       query: "jus soda café thé",                g1: "#0ea5e9", g2: "#0284c7" },
-  { emoji: "🍿", label: "Snacks",         query: "chips crackers barre céréales",    g1: "#f59e0b", g2: "#d97706" },
-  { emoji: "🫕", label: "Plats cuisinés", query: "plat cuisiné lasagne pizza",       g1: "var(--calories)", g2: "#9a3412" },
-  { emoji: "🌿", label: "Épices",         query: "herbe épice sel ail",              g1: "#4ade80", g2: "#15803d" },
+  { emoji: "meat", label: "Viandes",        query: "viande bœuf poulet porc",          g1: "#ef4444", g2: "#9f1239" },
+  { emoji: "fish", label: "Poissons",       query: "poisson saumon thon",              g1: "#0ea5e9", g2: "#0369a1" },
+  { emoji: "egg", label: "Œufs",           query: "œuf",                              g1: "var(--carbs)", g2: "#d97706" },
+  { emoji: "cheese", label: "Laitages",       query: "lait yaourt fromage",              g1: "#f59e0b", g2: "#b45309" },
+  { emoji: "wheat", label: "Céréales",       query: "riz pâtes avoine quinoa",          g1: "#d97706", g2: "#92400e" },
+  { emoji: "baguette", label: "Pain",           query: "pain baguette brioche",            g1: "#d97706", g2: "#78350f" },
+  { emoji: "carrot", label: "Légumes",        query: "carotte brocoli courgette tomate", g1: "#22c55e", g2: "#15803d" },
+  { emoji: "apple", label: "Fruits",         query: "pomme banane fraise raisin",       g1: "#ef4444", g2: "#b91c1c" },
+  { emoji: "seedling", label: "Légumineuses",   query: "lentilles pois chiche haricots",   g1: "#d97706", g2: "#92400e" },
+  { emoji: "acorn", label: "Oléagineux",     query: "amandes noix noisettes",           g1: "#d97706", g2: "#78350f" },
+  { emoji: "droplet", label: "Corps gras",     query: "beurre huile",                     g1: "var(--carbs)", g2: "#ca8a04" },
+  { emoji: "chocolate", label: "Sucreries",      query: "chocolat gâteau biscuit",          g1: "#7c3aed", g2: "#3b0764" },
+  { emoji: "cup", label: "Boissons",       query: "jus soda café thé",                g1: "#0ea5e9", g2: "#0284c7" },
+  { emoji: "cookie", label: "Snacks",         query: "chips crackers barre céréales",    g1: "#f59e0b", g2: "#d97706" },
+  { emoji: "bowl", label: "Plats cuisinés", query: "plat cuisiné lasagne pizza",       g1: "var(--calories)", g2: "#9a3412" },
+  { emoji: "leaf", label: "Épices",         query: "herbe épice sel ail",              g1: "#4ade80", g2: "#15803d" },
 ];
 
 const SOURCE_BADGE: Record<string, { label: string; color: string }> = {
@@ -53,7 +54,7 @@ const SOURCE_BADGE: Record<string, { label: string; color: string }> = {
 };
 
 
-const MEAL_ICONS = ["🍽️","☕","🥗","🍱","🍜","🥙","🥪","🍛","🥘","🫕"];
+const MEAL_ICONS = ["tools-kitchen-2","coffee","salad","bowl-chopsticks","soup","burger","bowl-spoon","bowl"];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -194,7 +195,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
   const [editFood, setEditFood] = useState<{ id: string; name: string; items: MealItem[] } | null>(null);
   const [savingMeal, setSavingMeal]       = useState(false);
   const [newMealName, setNewMealName]     = useState("");
-  const [newMealIcon, setNewMealIcon]     = useState("🍽️");
+  const [newMealIcon, setNewMealIcon]     = useState("tools-kitchen-2");
   const [deletingMealId, setDeletingMealId] = useState<string | null>(null);
   const [addingMealId, setAddingMealId]   = useState<string | null>(null);
 
@@ -250,7 +251,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
     setShowDetails(false);
     setNotes("");
     setNewMealName("");
-    setNewMealIcon("🍽️");
+    setNewMealIcon("tools-kitchen-2");
   };
 
   // Reset on open
@@ -260,7 +261,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
       setQuery(""); setResults([]); setAiResults([]); setSavedAiIds(new Set()); setSelected(null);
       setSelectedUnit(null); setCustomQty("1"); setUseCustomG(false); setCustomGrams("100");
       setNotes("");
-      setNewMealName(""); setNewMealIcon("🍽️");
+      setNewMealName(""); setNewMealIcon("tools-kitchen-2");
       setSelectedRecipe(null); setRecipeServings("1");
       setTimeout(() => inputRef.current?.focus(), 120);
     }
@@ -442,7 +443,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
       }
       if (json.results?.length) {
         setResults(json.results);
-        setQuery("📷 Reconnaissance photo");
+        setQuery("Reconnaissance photo");
         setStep("browse");
       } else {
         setScanError("Aucun aliment reconnu sur cette photo");
@@ -776,7 +777,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                     value={query}
                     onChange={(e) => doSearch(e.target.value)}
                     placeholder="Rechercher un aliment…"
-                    className="input pl-10 text-[14px]"
+                    className="input !pl-10 text-[14px]"
                     style={{ height: "44px" }}
                   />
                 </div>
@@ -837,7 +838,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                         >
                           {aiSearching
                             ? <IconLoader2 size={11} stroke={2} className="animate-spin" />
-                            : <span className="text-[13px] leading-none">✨</span>
+                            : <span className="text-[13px] leading-none"><Glyph name="sparkles" /></span>
                           }
                           {aiSearching
                             ? "Recherche IA en cours…"
@@ -885,7 +886,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                       <p className="label-xs mb-3">Catégories</p>
                       <div className="grid grid-cols-4 gap-2">
                         {CATEGORIES.map((cat, i) => (
-                          <motion.button key={cat.emoji}
+                          <motion.button key={cat.label}
                             initial={{ opacity: 0, scale: 0.88 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.18, delay: i * 0.022, ease: [0.34, 1.56, 0.64, 1] }}
@@ -894,7 +895,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                             style={{ background: "var(--layer-1)", border: "1px solid var(--layer-2)" }}
                             whileHover={{ scale: 1.06, y: -2 }} whileTap={{ scale: 0.93 }}>
                             {/* Pictogram icon */}
-                            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-[22px] relative overflow-hidden flex-shrink-0"
+                            <div className="w-10 h-10 rounded-xl flex items-center justify-center text-[22px] text-white relative overflow-hidden flex-shrink-0"
                               style={{
                                 background: `linear-gradient(145deg, ${cat.g1} 0%, ${cat.g2} 100%)`,
                                 boxShadow: `0 3px 10px color-mix(in srgb, ${cat.g1} 33%, transparent), inset 0 1px 0 rgba(255,255,255,0.22)`,
@@ -902,7 +903,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                               {/* Glass highlight */}
                               <div className="absolute inset-x-0 top-0 h-[48%] pointer-events-none"
                                 style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 100%)", borderRadius: "10px 10px 60% 60%" }} />
-                              <span style={{ position: "relative", zIndex: 1 }}>{cat.emoji}</span>
+                              <span style={{ position: "relative", zIndex: 1 }}><Glyph name={cat.emoji} /></span>
                             </div>
                             <span className="text-[12px] font-medium leading-tight text-center" style={{ color: "var(--text-secondary)" }}>{cat.label}</span>
                           </motion.button>
@@ -912,7 +913,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                   )}
                   {query && !searching && results.length === 0 && aiResults.length === 0 && myFoodsMatching.length === 0 && !aiSearching && (
                     <div className="flex flex-col items-center gap-2 py-10">
-                      <span className="text-3xl">🔍</span>
+                      <span className="text-3xl"><Glyph name="search" /></span>
                       <p className="text-[13px]" style={{ color: "var(--text-muted)" }}>
                         Aucun résultat pour &ldquo;{query}&rdquo;
                       </p>
@@ -970,7 +971,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                   {aiResults.length > 0 && (
                     <div className="mb-3 mt-3">
                       <div className="flex items-center gap-1.5 mb-2">
-                        <span className="text-[12px]">✨</span>
+                        <span className="text-[12px]"><Glyph name="sparkles" /></span>
                         <p className="label-xs" style={{ color: "var(--accent)" }}>Résultats Nutri-AI</p>
                         <p className="text-[12px] ml-1" style={{ color: "var(--text-muted)" }}>— valeurs estimées</p>
                       </div>
@@ -1108,7 +1109,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                   )}
                   {!loadingMeals && savedMeals.length === 0 && (
                     <div className="flex flex-col items-center gap-3 py-12">
-                      <span className="text-4xl">🍽️</span>
+                      <span className="text-4xl"><Glyph name="tools-kitchen-2" /></span>
                       <p className="text-[13px] text-center" style={{ color: "var(--text-muted)" }}>
                         Aucun repas sauvegardé.<br />Ajoutez un aliment, puis sauvegardez-le comme repas.
                       </p>
@@ -1118,7 +1119,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                     {savedMeals.map((m) => (
                       <div key={m.id} className="flex items-center gap-3 p-3 rounded-xl"
                         style={{ background: "var(--layer-1)", border: "1px solid var(--border)" }}>
-                        <span className="text-2xl flex-shrink-0">{m.icon}</span>
+                        <span className="text-2xl flex-shrink-0"><Glyph name={m.icon} /></span>
                         <div className="flex-1 min-w-0">
                           <p className="text-[13px] font-medium" style={{ color: "var(--text-primary)" }}>{m.name}</p>
                           <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
@@ -1155,7 +1156,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                   )}
                   {!loadingRecipes && recipes.length === 0 && (
                     <div className="flex flex-col items-center gap-3 py-12">
-                      <span className="text-4xl">📖</span>
+                      <span className="text-4xl"><Glyph name="book" /></span>
                       <p className="text-[13px] text-center" style={{ color: "var(--text-muted)" }}>
                         Aucune recette créée.<br />Créez vos recettes dans la bibliothèque.
                       </p>
@@ -1167,7 +1168,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                         className="w-full flex items-center gap-3 p-3 rounded-xl text-left"
                         style={{ background: "var(--layer-1)", border: "1px solid var(--border)" }}
                         whileHover={{ background: "rgba(255,255,255,0.055)" }}>
-                        <span className="text-2xl flex-shrink-0">🍳</span>
+                        <span className="text-2xl flex-shrink-0"><Glyph name="egg" /></span>
                         <div className="flex-1 min-w-0">
                           <p className="text-[13px] font-medium" style={{ color: "var(--text-primary)" }}>{r.name}</p>
                           <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
@@ -1195,7 +1196,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
 
                   {!loadingPrevLogs && prevLogs.length === 0 && (
                     <div className="flex flex-col items-center gap-3 py-12">
-                      <span className="text-4xl">📅</span>
+                      <span className="text-4xl"><Glyph name="calendar" /></span>
                       <p className="text-[13px] text-center" style={{ color: "var(--text-muted)" }}>
                         Pas encore d&apos;historique.<br />Loggez vos repas au quotidien pour les retrouver ici.
                       </p>
@@ -1204,10 +1205,10 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
 
                   {!loadingPrevLogs && prevLogs.map((dayLog) => {
                     const MEAL_GROUPS: Array<{ key: MealType; emoji: string; label: string }> = [
-                      { key: "breakfast", emoji: "🌅", label: "Petit-déjeuner" },
-                      { key: "lunch",     emoji: "🥗", label: "Déjeuner" },
-                      { key: "dinner",    emoji: "🍽️", label: "Dîner" },
-                      { key: "snacks",    emoji: "🍎", label: "Collations" },
+                      { key: "breakfast", emoji: "sunrise", label: "Petit-déjeuner" },
+                      { key: "lunch",     emoji: "salad", label: "Déjeuner" },
+                      { key: "dinner",    emoji: "tools-kitchen-2", label: "Dîner" },
+                      { key: "snacks",    emoji: "apple", label: "Collations" },
                     ];
                     // Format label: "Hier — lun. 9 juin"
                     const [y, m, d] = dayLog.date.split("-").map(Number);
@@ -1268,7 +1269,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                                 {/* Meal header */}
                                 <div className="flex items-center gap-2 px-3 py-2"
                                   style={{ background: "var(--layer-1)", borderBottom: "1px solid var(--layer-2)" }}>
-                                  <span className="text-[14px]">{emoji}</span>
+                                  <span className="text-[14px]"><Glyph name={emoji} /></span>
                                   <span className="text-[12px] font-semibold flex-1" style={{ color: "var(--text-primary)" }}>{label}</span>
                                   <span className="text-[12px] font-medium tabular-nums" style={{ color: "var(--calories)" }}>
                                     {totalKcal} kcal
@@ -1351,7 +1352,7 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
 
                   {!loadingMyFoods && myFoods.length === 0 && (
                     <div className="flex flex-col items-center gap-3 py-12">
-                      <span className="text-4xl">⭐</span>
+                      <span className="text-4xl"><Glyph name="star" /></span>
                       <p className="text-[13px] text-center" style={{ color: "var(--text-muted)" }}>
                         Aucun aliment personnel.<br />
                         Sélectionnez un résultat Nutri-AI pour l&apos;ajouter automatiquement.
@@ -1718,13 +1719,13 @@ export default function FoodSearchModal({ open, meal, date, lang = "fr", onClose
                           <p className="label-xs mb-2">Icône</p>
                           <div className="flex flex-wrap gap-2">
                             {MEAL_ICONS.map((icon) => (
-                              <button key={icon} onClick={() => setNewMealIcon(icon)}
+                              <button key={icon} aria-label={`Icône ${icon}`} aria-pressed={newMealIcon === icon} onClick={() => setNewMealIcon(icon)}
                                 className="w-9 h-9 rounded-lg flex items-center justify-center text-xl transition-all"
                                 style={{
                                   background: newMealIcon === icon ? "rgba(167,139,250,0.15)" : "var(--layer-1)",
                                   border: `1px solid ${newMealIcon === icon ? "rgba(167,139,250,0.5)" : "var(--border)"}`,
                                 }}>
-                                {icon}
+                                <Glyph name={icon} />
                               </button>
                             ))}
                           </div>

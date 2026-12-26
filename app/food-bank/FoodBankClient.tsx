@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -164,7 +165,7 @@ function FoodRow({ food, expanded, onToggle }: { food: BankFood; expanded: boole
       <button onClick={onToggle} className="w-full flex items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-white/5">
         <span className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-[15px]"
           style={{ background: "var(--layer-1)" }}>
-          {cat.emoji}
+          <Glyph name={cat.emoji} />
         </span>
         <div className="flex-1 min-w-0">
           <p className="text-[12.5px] font-medium truncate" style={{ color: "var(--text-primary)" }}>
@@ -302,7 +303,7 @@ export default function FoodBankClient() {
                   border: `1px solid ${active ? "rgba(167,139,250,0.4)" : "var(--border)"}`,
                   color: active ? "var(--protein)" : "var(--text-secondary)",
                 }}>
-                {meta.emoji} {meta.label} · {count}
+                <Glyph name={meta.emoji} /> {meta.label} · {count}
               </button>
             );
           })}
@@ -330,7 +331,7 @@ export default function FoodBankClient() {
           </div>
         ) : foods.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-12 text-center">
-            <span className="text-3xl">🍽️</span>
+            <span className="text-3xl"><Glyph name="tools-kitchen-2" /></span>
             <p className="text-[13px]" style={{ color: "var(--text-muted)" }}>
               Aucun aliment loggé pour l&apos;instant
             </p>
@@ -342,7 +343,7 @@ export default function FoodBankClient() {
               return (
                 <div key={cat}>
                   <p className="text-[12px] font-semibold uppercase tracking-wide mb-2" style={{ color: "var(--text-muted)" }}>
-                    {meta.emoji} {meta.label} · {items.length}
+                    <Glyph name={meta.emoji} /> {meta.label} · {items.length}
                   </p>
                   <div className="space-y-1.5">
                     {items.map((f) => (

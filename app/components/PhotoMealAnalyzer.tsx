@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { alpha } from "@/app/lib/color";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -114,7 +115,7 @@ function SpinArc({ color, size = 48 }: { color: string; size?: number }) {
         animate={{ rotate: 360 }}
         transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}
       />
-      <text x={cx} y={cx} textAnchor="middle" dominantBaseline="middle" fontSize={16}>✨</text>
+      <svg x={cx - 8} y={cx - 8} width={16} height={16}><Glyph name="sparkles" size={16} /></svg>
     </svg>
   );
 }
@@ -407,7 +408,7 @@ export default function PhotoMealAnalyzer({ meal, date, mealColor, onAdded, onCl
                 >
                   <svg width="52" height="52" viewBox="0 0 52 52" style={{ display: "block" }}>
                     <circle cx="26" cy="26" r="24" fill={`color-mix(in srgb, ${mealColor} 8%, transparent)`} />
-                    <text x="26" y="26" textAnchor="middle" dominantBaseline="middle" fontSize="22">📷</text>
+                    <svg x="15" y="15" width="22" height="22"><Glyph name="camera" size={22} /></svg>
                   </svg>
                   <span className="text-[13px] font-semibold px-2 text-center" style={{ color: "var(--text-primary)" }}>
                     Appareil photo
@@ -422,7 +423,7 @@ export default function PhotoMealAnalyzer({ meal, date, mealColor, onAdded, onCl
                 >
                   <svg width="52" height="52" viewBox="0 0 52 52" style={{ display: "block" }}>
                     <circle cx="26" cy="26" r="24" fill="var(--layer-2)" />
-                    <text x="26" y="26" textAnchor="middle" dominantBaseline="middle" fontSize="22">🖼️</text>
+                    <svg x="15" y="15" width="22" height="22"><Glyph name="photo" size={22} /></svg>
                   </svg>
                   <span className="text-[13px] font-semibold px-2 text-center" style={{ color: "var(--text-primary)" }}>
                     Galerie photo
@@ -433,7 +434,7 @@ export default function PhotoMealAnalyzer({ meal, date, mealColor, onAdded, onCl
               {/* Tip */}
               <div className="mt-4 flex items-start gap-2 px-3 py-2.5 rounded-xl"
                 style={{ background: "var(--layer-1)", border: "1px solid var(--layer-2)" }}>
-                <span className="text-[13px] flex-shrink-0">💡</span>
+                <span className="text-[13px] flex-shrink-0"><Glyph name="bulb" /></span>
                 <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>
                   Pour de meilleurs résultats : photo de dessus, bonne lumière, assiette entière visible. Vous pouvez aussi utiliser une photo déjà prise.
                 </p>
@@ -490,7 +491,7 @@ export default function PhotoMealAnalyzer({ meal, date, mealColor, onAdded, onCl
                     style={{ background: "linear-gradient(to bottom, transparent 35%, rgba(0,0,0,0.65))" }} />
                   <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between">
                     <span className="text-[12px] font-medium" style={{ color: "rgba(255,255,255,0.75)" }}>
-                      ✨ {items.length} aliment{items.length > 1 ? "s" : ""} détecté{items.length > 1 ? "s" : ""}
+                      <Glyph name="sparkles" /> {items.length} aliment{items.length > 1 ? "s" : ""} détecté{items.length > 1 ? "s" : ""}
                     </span>
                     <button
                       onClick={() => { setPhase("idle"); setItems([]); }}
@@ -694,7 +695,7 @@ export default function PhotoMealAnalyzer({ meal, date, mealColor, onAdded, onCl
                     <motion.span
                       animate={{ rotate: 360 }}
                       transition={{ duration: 1, repeat: Infinity, ease: "linear" }}>
-                      ⏳
+                      <Glyph name="hourglass" />
                     </motion.span>
                     Ajout en cours…
                   </>

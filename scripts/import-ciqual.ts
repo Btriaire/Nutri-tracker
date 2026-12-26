@@ -21,7 +21,7 @@ const clientEmail = process.env.FIREBASE_ADMIN_CLIENT_EMAIL!;
 const privateKey  = process.env.FIREBASE_ADMIN_PRIVATE_KEY!.replace(/\\n/g, "\n");
 
 if (!projectId || !clientEmail || !privateKey) {
-  console.error("❌  Missing Firebase Admin env vars");
+  console.error("Missing Firebase Admin env vars");
   process.exit(1);
 }
 
@@ -80,13 +80,13 @@ const FIELD_MAP: Record<string, string> = {
 async function main() {
   const jsonPath = path.join(__dirname, "ciqual.json");
   if (!fs.existsSync(jsonPath)) {
-    console.error(`❌  File not found: ${jsonPath}`);
+    console.error(`File not found: ${jsonPath}`);
     console.error("   Download from https://ciqual.anses.fr/ and save as scripts/ciqual.json");
     process.exit(1);
   }
 
   const raw = JSON.parse(fs.readFileSync(jsonPath, "utf-8")) as RawCiqualFlat[];
-  console.log(`📦  Loaded ${raw.length} Ciqual entries`);
+  console.log(`Loaded ${raw.length} Ciqual entries`);
 
   const collection = db.collection("ciqual_foods");
   let batch: WriteBatch = db.batch();
@@ -153,17 +153,17 @@ async function main() {
     if (count % 500 === 0) {
       await batch.commit();
       batch = db.batch();
-      process.stdout.write(`\r✓  ${count} / ${raw.length}`);
+      process.stdout.write(`\r${count} / ${raw.length}`);
     }
   }
 
   if (count % 500 !== 0) await batch.commit();
 
-  console.log(`\n\n✅  Imported ${count} foods (${skipped} skipped) into Firestore ciqual_foods`);
+  console.log(`\n\nImported ${count} foods (${skipped} skipped) into Firestore ciqual_foods`);
   process.exit(0);
 }
 
 main().catch((err) => {
-  console.error("❌ ", err);
+  console.error(err);
   process.exit(1);
 });

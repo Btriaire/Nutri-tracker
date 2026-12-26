@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -14,22 +15,22 @@ import { format } from "date-fns";
 // ─── Categories ───────────────────────────────────────────────────────────────
 
 const CATEGORIES = [
-  { id: "viandes",      emoji: "🥩", label: "Viandes",          query: "viande bœuf poulet porc agneau" },
-  { id: "poissons",     emoji: "🐟", label: "Poissons",         query: "poisson saumon thon cabillaud sardine" },
-  { id: "oeufs",        emoji: "🥚", label: "Œufs",             query: "œuf" },
-  { id: "laitages",     emoji: "🧀", label: "Laitages",         query: "lait yaourt fromage crème" },
-  { id: "cereales",     emoji: "🌾", label: "Céréales",         query: "riz pâtes avoine quinoa blé" },
-  { id: "pain",         emoji: "🥖", label: "Pain & viennois",  query: "pain baguette brioche croissant" },
-  { id: "legumes",      emoji: "🥦", label: "Légumes",          query: "carotte brocoli courgette épinard tomate" },
-  { id: "fruits",       emoji: "🍎", label: "Fruits",           query: "pomme banane fraise raisin mangue" },
-  { id: "legumineuses", emoji: "🫘", label: "Légumineuses",     query: "lentilles pois chiche haricots fèves" },
-  { id: "noix",         emoji: "🥜", label: "Noix & graines",   query: "amandes noix noisettes graines chia" },
-  { id: "matieres",     emoji: "🧈", label: "Corps gras",       query: "beurre huile margarine" },
-  { id: "sucreries",    emoji: "🍫", label: "Sucreries",        query: "chocolat gâteau biscuit confiture miel" },
-  { id: "boissons",     emoji: "🥤", label: "Boissons",         query: "jus soda thé café boisson" },
-  { id: "plats",        emoji: "🍲", label: "Plats cuisinés",   query: "plat cuisiné lasagne pizza quiche" },
-  { id: "epices",       emoji: "🌿", label: "Herbes & épices",  query: "herbe épice sel poivre ail" },
-  { id: "snacks",       emoji: "🍿", label: "Snacks",           query: "chips crackers popcorn barre céréales" },
+  { id: "viandes",      emoji: "meat", label: "Viandes",          query: "viande bœuf poulet porc agneau" },
+  { id: "poissons",     emoji: "fish", label: "Poissons",         query: "poisson saumon thon cabillaud sardine" },
+  { id: "oeufs",        emoji: "egg", label: "Œufs",             query: "œuf" },
+  { id: "laitages",     emoji: "cheese", label: "Laitages",         query: "lait yaourt fromage crème" },
+  { id: "cereales",     emoji: "wheat", label: "Céréales",         query: "riz pâtes avoine quinoa blé" },
+  { id: "pain",         emoji: "baguette", label: "Pain & viennois",  query: "pain baguette brioche croissant" },
+  { id: "legumes",      emoji: "carrot", label: "Légumes",          query: "carotte brocoli courgette épinard tomate" },
+  { id: "fruits",       emoji: "apple", label: "Fruits",           query: "pomme banane fraise raisin mangue" },
+  { id: "legumineuses", emoji: "seedling", label: "Légumineuses",     query: "lentilles pois chiche haricots fèves" },
+  { id: "noix",         emoji: "acorn", label: "Noix & graines",   query: "amandes noix noisettes graines chia" },
+  { id: "matieres",     emoji: "droplet", label: "Corps gras",       query: "beurre huile margarine" },
+  { id: "sucreries",    emoji: "chocolate", label: "Sucreries",        query: "chocolat gâteau biscuit confiture miel" },
+  { id: "boissons",     emoji: "cup", label: "Boissons",         query: "jus soda thé café boisson" },
+  { id: "plats",        emoji: "soup", label: "Plats cuisinés",   query: "plat cuisiné lasagne pizza quiche" },
+  { id: "epices",       emoji: "leaf", label: "Herbes & épices",  query: "herbe épice sel poivre ail" },
+  { id: "snacks",       emoji: "cookie", label: "Snacks",           query: "chips crackers popcorn barre céréales" },
 ];
 
 const MEAL_LABELS: Record<MealType, string> = {
@@ -179,7 +180,7 @@ export default function LibraryClient() {
                 value={query}
                 onChange={(e) => doSearch(e.target.value)}
                 placeholder="Rechercher un aliment…"
-                className="input pl-10 text-[14px]"
+                className="input !pl-10 text-[14px]"
                 style={{ height: "44px" }}
               />
               {query && (
@@ -221,7 +222,7 @@ export default function LibraryClient() {
                         whileHover={{ scale: 1.03, background: "var(--layer-2)" }}
                         whileTap={{ scale: 0.97 }}
                       >
-                        <span className="text-[26px] leading-none">{cat.emoji}</span>
+                        <span className="text-[26px] leading-none"><Glyph name={cat.emoji} /></span>
                         <span className="text-[12px] font-medium leading-tight" style={{ color: "var(--text-secondary)" }}>
                           {cat.label}
                         </span>
@@ -249,7 +250,7 @@ export default function LibraryClient() {
                         <IconChevronLeft size={13} />
                       </button>
                       <span className="text-[13px]" style={{ color: "var(--text-secondary)" }}>
-                        {CATEGORIES.find((c) => c.id === activeCat)?.emoji}{" "}
+                        <Glyph name={CATEGORIES.find((c) => c.id === activeCat)?.emoji} />{" "}
                         {CATEGORIES.find((c) => c.id === activeCat)?.label}
                       </span>
                     </div>

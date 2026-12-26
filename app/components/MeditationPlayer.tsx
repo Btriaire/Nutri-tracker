@@ -1,5 +1,6 @@
 "use client";
 
+import Glyph from "@/app/components/Glyph";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -27,19 +28,19 @@ interface Track {
 
 const TRACKS: Record<SoundCategory, Track[]> = {
   bowl: [
-    { id: "tibetan3h",  label: "Bols tibétains", emoji: "🔔", videoId: "77ZozI0rw7w" },  // Jason Stephenson 3h
-    { id: "hz432",      label: "432 Hz heal",    emoji: "✨", videoId: "I0GnHkFgSIQ" },  // 432 Hz Miracle Tone
-    { id: "crystal",    label: "Bols cristal",   emoji: "💎", videoId: "puX7S3cOlKE" },  // Crystal bowls 8h
+    { id: "tibetan3h",  label: "Bols tibétains", emoji: "bell", videoId: "77ZozI0rw7w" },  // Jason Stephenson 3h
+    { id: "hz432",      label: "432 Hz heal",    emoji: "sparkles", videoId: "I0GnHkFgSIQ" },  // 432 Hz Miracle Tone
+    { id: "crystal",    label: "Bols cristal",   emoji: "diamond", videoId: "puX7S3cOlKE" },  // Crystal bowls 8h
   ],
   nature: [
-    { id: "rain",       label: "Pluie douce",    emoji: "🌧", videoId: "q76bMs-NwRk" },  // Rain 3h Relaxing White Noise
-    { id: "ocean",      label: "Vagues océan",   emoji: "🌊", videoId: "nMfPqeZjc2c" },  // Ocean waves 8h
-    { id: "forest",     label: "Forêt & oiseaux",emoji: "🌲", videoId: "xNN7iTA57jM" },  // Forest birds
+    { id: "rain",       label: "Pluie douce",    emoji: "cloud-rain", videoId: "q76bMs-NwRk" },  // Rain 3h Relaxing White Noise
+    { id: "ocean",      label: "Vagues océan",   emoji: "ripple", videoId: "nMfPqeZjc2c" },  // Ocean waves 8h
+    { id: "forest",     label: "Forêt & oiseaux",emoji: "trees", videoId: "xNN7iTA57jM" },  // Forest birds
   ],
   binaural: [
-    { id: "lofi",       label: "Lofi hip hop",   emoji: "🎵", videoId: "jfKfPfyJRdk" },  // Lofi Girl — très stable
-    { id: "theta",      label: "Ondes Thêta 4Hz",emoji: "🧠", videoId: "DWcJFNfaw9c" },  // Theta binaural 8h
-    { id: "ambient",    label: "Ambient spatial", emoji: "🌌", videoId: "5qap5aO4i9A" }, // Peaceful lofi ambient
+    { id: "lofi",       label: "Lofi hip hop",   emoji: "music", videoId: "jfKfPfyJRdk" },  // Lofi Girl — très stable
+    { id: "theta",      label: "Ondes Thêta 4Hz",emoji: "brain", videoId: "DWcJFNfaw9c" },  // Theta binaural 8h
+    { id: "ambient",    label: "Ambient spatial", emoji: "galaxy", videoId: "5qap5aO4i9A" }, // Peaceful lofi ambient
   ],
 };
 
@@ -65,7 +66,7 @@ interface Program {
 
 const PROGRAMS: Program[] = [
   {
-    id: "express", label: "Pause éclair", durationMin: 3, emoji: "⚡",
+    id: "express", label: "Pause éclair", durationMin: 3, emoji: "bolt",
     description: "Micro-pause · 3 respirations · retour au calme immédiat",
     color: "var(--carbs)", soundCat: "bowl" as SoundCategory,
     steps: [
@@ -74,7 +75,7 @@ const PROGRAMS: Program[] = [
     ],
   },
   {
-    id: "court", label: "Pleine présence", durationMin: 5, emoji: "🌸",
+    id: "court", label: "Pleine présence", durationMin: 5, emoji: "flower",
     description: "Ancrage rapide · respiration · calme l'esprit en 5 minutes",
     color: "var(--weight)", soundCat: "bowl" as SoundCategory,
     steps: [
@@ -85,7 +86,7 @@ const PROGRAMS: Program[] = [
     ],
   },
   {
-    id: "moyen", label: "Scan corporel", durationMin: 15, emoji: "🪷",
+    id: "moyen", label: "Scan corporel", durationMin: 15, emoji: "yoga",
     description: "Relaxation profonde · libération des tensions · conscience du corps",
     color: "var(--fiber)", soundCat: "nature" as SoundCategory,
     steps: [
@@ -99,7 +100,7 @@ const PROGRAMS: Program[] = [
     ],
   },
   {
-    id: "long", label: "Méditation profonde", durationMin: 30, emoji: "☸️",
+    id: "long", label: "Méditation profonde", durationMin: 30, emoji: "yoga",
     description: "Pleine conscience · visualisation · transformation intérieure",
     color: "var(--protein)", soundCat: "binaural" as SoundCategory,
     steps: [
@@ -118,18 +119,18 @@ const PROGRAMS: Program[] = [
 // ─── AI Themes ────────────────────────────────────────────────────────────────
 
 const AI_THEMES = [
-  { label: "Stress",      emoji: "😮‍💨" },
-  { label: "Sommeil",     emoji: "🌙" },
-  { label: "Énergie",     emoji: "⚡" },
-  { label: "Focus",       emoji: "🎯" },
-  { label: "Chakras",     emoji: "🌈" },
-  { label: "Guérison",    emoji: "💚" },
-  { label: "Anxiété",     emoji: "🌊" },
-  { label: "Confiance",   emoji: "✨" },
-  { label: "Gratitude",   emoji: "🙏" },
-  { label: "432 Hz",      emoji: "🔮" },
-  { label: "528 Hz",      emoji: "💎" },
-  { label: "Pleine lune", emoji: "🌕" },
+  { label: "Stress",      emoji: "wind" },
+  { label: "Sommeil",     emoji: "moon" },
+  { label: "Énergie",     emoji: "bolt" },
+  { label: "Focus",       emoji: "target" },
+  { label: "Chakras",     emoji: "rainbow" },
+  { label: "Guérison",    emoji: "heart" },
+  { label: "Anxiété",     emoji: "ripple" },
+  { label: "Confiance",   emoji: "sparkles" },
+  { label: "Gratitude",   emoji: "pray" },
+  { label: "432 Hz",      emoji: "crystal-ball" },
+  { label: "528 Hz",      emoji: "diamond" },
+  { label: "Pleine lune", emoji: "moon" },
 ];
 
 // ─── YouTube URL builder ──────────────────────────────────────────────────────
@@ -428,12 +429,12 @@ function NowPlaying({
 
           {/* Central figure */}
           <div style={{ position: "relative", zIndex: 2, textAlign: "center" }}>
-            <div style={{ fontSize: 52, lineHeight: 1, marginBottom: 10 }}>🧘</div>
+            <div style={{ fontSize: 52, lineHeight: 1, marginBottom: 10 }}><Glyph name="yoga" /></div>
             <p style={{ color: "rgba(255,255,255,0.85)", fontSize: 13, fontWeight: 600, marginBottom: 4 }}>
               {track.label}
             </p>
             <p style={{ color: "rgba(255,255,255,0.35)", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              {track.emoji} {isPlaying ? "♪ en lecture" : "toucher pour démarrer"}
+              <Glyph name={track.emoji} /> {isPlaying ? <><Glyph name="music" /> en lecture</> : "toucher pour démarrer"}
             </p>
           </div>
 
@@ -475,7 +476,7 @@ function NowPlaying({
               color:      t.id === track.id ? "var(--fiber)" : "var(--text-muted)",
             }}
           >
-            <span>{t.emoji}</span> {t.label}
+            <span><Glyph name={t.emoji} /></span> {t.label}
           </button>
         ))}
       </div>
@@ -752,7 +753,7 @@ export default function MeditationPlayer() {
           {/* Header controls */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-[24px]">{selected.emoji}</span>
+              <span className="text-[24px]"><Glyph name={selected.emoji} /></span>
               <div>
                 <p className="text-[14px] font-semibold" style={{ color: "var(--text-primary)" }}>{selected.label}</p>
                 <p className="text-[12px]" style={{ color: "var(--fiber)" }}>{fmtTime(totalElapsed)} / {fmtTime(totalDuration)}</p>
@@ -841,11 +842,11 @@ export default function MeditationPlayer() {
       <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
         className="p-6 rounded-2xl text-center"
         style={{ background: "linear-gradient(135deg, rgba(52,211,153,0.08) 0%, rgba(16,185,129,0.05) 100%)", border: "1px solid rgba(52,211,153,0.25)" }}>
-        <div className="text-[40px] mb-2">{prog.emoji}</div>
+        <div className="text-[40px] mb-2"><Glyph name={prog.emoji} /></div>
         <div className="flex justify-center mb-3">
           <IconCircleCheck size={32} stroke={1.5} style={{ color: "var(--fiber)" }} />
         </div>
-        <p className="text-[16px] font-semibold mb-1" style={{ color: "var(--fiber)" }}>Séance complète ✨</p>
+        <p className="text-[16px] font-semibold mb-1" style={{ color: "var(--fiber)" }}>Séance complète <Glyph name="sparkles" /></p>
         <p className="text-[13px] mb-1" style={{ color: "var(--text-secondary)" }}>{prog.label} · {prog.durationMin} min</p>
         <p className="text-[12px] mb-4" style={{ color: "var(--text-muted)" }}>
           Prenez un moment pour ressentir les bénéfices de cette pratique.
@@ -868,7 +869,7 @@ export default function MeditationPlayer() {
       {/* Header */}
       <div className="flex items-center justify-between mb-1">
         <div className="flex items-center gap-2">
-          <span className="text-[18px]">☸️</span>
+          <span className="text-[18px]"><Glyph name="yoga" /></span>
           <div>
             <p className="text-[14px] font-semibold" style={{ color: "var(--text-primary)" }}>Méditation</p>
             <p className="text-[12px]" style={{ color: "var(--text-muted)" }}>IA · programmes guidés · suivi</p>
@@ -930,7 +931,7 @@ export default function MeditationPlayer() {
                   border: `1px solid ${aiTheme === label ? "rgba(139,92,246,0.5)" : "var(--border)"}`,
                   color: aiTheme === label ? "var(--protein)" : "var(--text-muted)",
                 }}>
-                {emoji} {label}
+                <Glyph name={emoji} /> {label}
               </button>
             ))}
           </div>
@@ -1007,7 +1008,7 @@ export default function MeditationPlayer() {
                     style={{ background: "rgba(139,92,246,0.06)", border: "1px solid rgba(139,92,246,0.15)" }}>
                     <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 text-[18px]"
                       style={{ background: "rgba(139,92,246,0.12)" }}>
-                      {track.emoji}
+                      <Glyph name={track.emoji} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-[13px] font-medium truncate" style={{ color: "var(--text-primary)" }}>
@@ -1049,7 +1050,7 @@ export default function MeditationPlayer() {
                   border: `1px solid ${hasSess ? "rgba(52,211,153,0.4)" : "var(--border)"}`,
                 }}>
                 {hasSess
-                  ? <span className="text-[12px]">🧘</span>
+                  ? <span className="text-[12px]"><Glyph name="yoga" /></span>
                   : <span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--layer-3)", display: "inline-block" }} />
                 }
               </div>
@@ -1161,7 +1162,7 @@ export default function MeditationPlayer() {
                     <div key={s.id} className="flex items-center gap-3 px-3 py-2 rounded-xl"
                       style={{ background: "var(--layer-1)", border: "1px solid var(--border)" }}>
                       <span className="text-[16px]">
-                        {PROGRAMS.find(p => p.id === s.programId)?.emoji ?? "🧘"}
+                        <Glyph name={PROGRAMS.find(p => p.id === s.programId)?.emoji ?? "yoga"} />
                       </span>
                       <div className="flex-1 min-w-0">
                         <p className="text-[12px] font-medium truncate" style={{ color: "var(--text-primary)" }}>
@@ -1185,7 +1186,7 @@ export default function MeditationPlayer() {
       )}
 
       <p className="text-[12px] text-center" style={{ color: "var(--text-muted)" }}>
-        🎵 Musique ambiante · Nécessite une connexion internet
+        <Glyph name="music" /> Musique ambiante · Nécessite une connexion internet
       </p>
     </div>
   );

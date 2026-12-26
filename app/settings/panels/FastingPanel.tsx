@@ -1,4 +1,5 @@
 "use client";
+import Glyph from "@/app/components/Glyph";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { IconCircleCheck, IconLoader2, IconChevronDown, IconChevronUp, IconDeviceFloppy } from "@tabler/icons-react";
@@ -73,7 +74,7 @@ export default function FastingPanel() {
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base flex-shrink-0"
             style={{ background: "rgba(129,140,248,0.12)", border: "1px solid rgba(129,140,248,0.22)" }}>
-            🌿
+            <Glyph name="leaf" />
           </div>
           <div className="text-left">
             <p className="font-semibold text-[13.5px]" style={{ color: "var(--text-primary)" }}>Jeûne Intermittent</p>
