@@ -5,6 +5,8 @@ import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import type { NutritionPlan, NutritionGoals } from "@/app/lib/types";
 import { GROQ_TEXT_MODEL } from "@/app/lib/groq";
+import { loadPauses } from "@/app/lib/pause-store";
+import { pauseContext } from "@/app/lib/pause-context";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
@@ -45,7 +47,11 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const userMessage = `
+  const today = new Date().toISOString().slice(0, 10);
+  const pauses = await loadPauses(session.userId);
+  const { pausedDays } = pauseContext(pauses, null, plan.startDate, today);
+  
+  let userMessage = `
 Programme : ${plan.programLabel} (${plan.programKey})
 Date de départ : ${plan.startDate}
 Poids de départ : ${plan.startWeightKg} kg
@@ -57,6 +63,10 @@ Niveau d'activité : ${goals.activityLevel}
 Taille : ${goals.heightCm ?? "non renseigné"} cm
 Genre : ${goals.gender ?? "non renseigné"}
 `.trim();
+
+  if (pausedDays > 0) {
+    userMessage += `\nPause déclarée : ${pausedDays} jour(s) sans suivi depuis le départ. Décale la date cible d'autant, garde le même rythme hebdomadaire (jamais plus restrictif pour rattraper) et écris une note encourageante.`;
+  }
 
   try {
     const res = await fetch(GROQ_URL, {

@@ -4,6 +4,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { MICRONUTRIENT_DB } from "@/app/lib/micronutrients";
 import { GROQ_TEXT_MODEL } from "@/app/lib/groq";
+import { getAdminFirestore } from "@/app/lib/firebase-admin";
+import { format } from "date-fns";
+import { addDays, isIsoDate } from "@/app/lib/pause";
+import { loadPauses } from "@/app/lib/pause-store";
+import { pauseContext } from "@/app/lib/pause-context";
+import type { UserProfile } from "@/app/lib/types";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
@@ -280,7 +286,21 @@ export async function POST(req: NextRequest) {
 
   const hour        = typeof data._hourOfDay === "number" ? (data._hourOfDay as number) : new Date().getHours();
   const systemPrompt = buildSystemPrompt(type, hour);
-  const userMessage  = buildUserMessage(type, data);
+  // Pause declaree : remise en perspective ; une lecture en echec ne bloque pas l'analyse
+  let pause: ReturnType<typeof pauseContext> | null = null;
+  try {
+    const [pauses, profileSnap] = await Promise.all([
+      loadPauses(session.userId),
+      getAdminFirestore().doc(`users/${session.userId}`).get(),
+    ]);
+    const to = isIsoDate(data.date) ? data.date : format(new Date(), "yyyy-MM-dd");
+    const n = (type === "progress" || type === "micronutrients") && Number.isFinite(data.days) ? Math.round(data.days as number) : 1;
+    const from = addDays(to, 1 - Math.min(Math.max(n, 1), 400));
+    pause = pauseContext(pauses, (profileSnap.data() as UserProfile | undefined)?.resume, from, to);
+  } catch (e) {
+    console.error("Insight pause context:", e);
+  }
+  const userMessage = buildUserMessage(type, data) + (pause?.prompt ?? "");
 
   try {
     const res = await fetch(GROQ_URL, {
@@ -306,7 +326,7 @@ export async function POST(req: NextRequest) {
 
     const groqData = await res.json() as { choices: { message: { content: string } }[] };
     const insight = groqData.choices?.[0]?.message?.content?.trim() ?? "";
-    return NextResponse.json({ insight });
+    return NextResponse.json({ insight, pauseNote: pause?.note ?? "" });
   } catch (e) {
     console.error("Insight error:", e);
     return NextResponse.json({ error: "Insight failed" }, { status: 500 });

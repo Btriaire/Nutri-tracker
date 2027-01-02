@@ -454,6 +454,7 @@ export default function LogClient({ date, initialLog, goals, lang = "fr", tracke
   };
 
   const journalInsightData = useMemo(() => ({
+    date,
     entries: entries.map((e) => ({
       name:     e.name,
       grams:    e.servingGrams,
@@ -499,7 +500,7 @@ export default function LogClient({ date, initialLog, goals, lang = "fr", tracke
       unit: micronutrientData?.intakes?.find((i) => i.code === code)?.unit ?? "",
     })),
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [entries.length, Math.round(totals.calories), waterMl, mealHunger, supplementLog, micronutrientData]);
+  }), [date, entries.length, Math.round(totals.calories), waterMl, mealHunger, supplementLog, micronutrientData]);
 
   // Extracts + logs micronutrients for freshly-added entries — shared by every path that
   // can introduce new food entries, so none of them can silently skip this step.

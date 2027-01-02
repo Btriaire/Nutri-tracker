@@ -4,7 +4,7 @@ import { levelBarStyle, levelBarBg, levelBarClip } from "@/app/lib/colors";
 
 import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { format, subDays, parseISO } from "date-fns";
+import { differenceInCalendarDays, format, subDays, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
 import {
   ComposedChart, AreaChart, Area, Bar, Line,
@@ -530,12 +530,13 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
     ? Math.round(caloriePoints.reduce((s, p) => s + p.calories, 0) / caloriePoints.length) : 0;
   const avgProtein = caloriePoints.length
     ? Math.round(caloriePoints.reduce((s, p) => s + p.proteinG, 0) / caloriePoints.length) : 0;
-  const avgSteps = activityPoints.filter((p) => (p.steps ?? 0) > 0).length
-    ? Math.round(activityPoints.filter((p) => (p.steps ?? 0) > 0).reduce((s, p) => s + (p.steps ?? 0), 0)
-        / activityPoints.filter((p) => (p.steps ?? 0) > 0).length) : 0;
-  const avgActiveMins = activityPoints.filter((p) => (p.activeMinutes ?? 0) > 0).length
-    ? Math.round(activityPoints.filter((p) => (p.activeMinutes ?? 0) > 0).reduce((s, p) => s + (p.activeMinutes ?? 0), 0)
-        / activityPoints.filter((p) => (p.activeMinutes ?? 0) > 0).length) : 0;
+  const countedActivity = activityPoints.filter((p) => !p.paused);
+  const avgSteps = countedActivity.filter((p) => (p.steps ?? 0) > 0).length
+    ? Math.round(countedActivity.filter((p) => (p.steps ?? 0) > 0).reduce((s, p) => s + (p.steps ?? 0), 0)
+        / countedActivity.filter((p) => (p.steps ?? 0) > 0).length) : 0;
+  const avgActiveMins = countedActivity.filter((p) => (p.activeMinutes ?? 0) > 0).length
+    ? Math.round(countedActivity.filter((p) => (p.activeMinutes ?? 0) > 0).reduce((s, p) => s + (p.activeMinutes ?? 0), 0)
+        / countedActivity.filter((p) => (p.activeMinutes ?? 0) > 0).length) : 0;
 
   // ── Weight-specific data (independent range) ───────────────────────────
   // weightPts (= points, the shared fetch) always covers >=35 days for this range; slice
@@ -660,7 +661,8 @@ export default function ProgressClient({ goals, currentWeightKg, targetWeightKg,
   const weightChartDataColored = attachAdequacySegments(weightChartData, isLossOverall);
 
   const progressInsightData = {
-    days:           pointsForRange.length,
+    date: format(new Date(), "yyyy-MM-dd"),
+    days: pointsForRange.length ? differenceInCalendarDays(new Date(), parseISO(pointsForRange[0].date)) + 1 : 0,
     avgCalories,
     avgSteps,
     avgSleepH,

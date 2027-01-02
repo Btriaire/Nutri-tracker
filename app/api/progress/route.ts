@@ -86,6 +86,7 @@ export async function GET(req: NextRequest) {
       sodiumMg:         (log.totals?.sodiumMg ?? 0) > 0 ? Math.round(log.totals!.sodiumMg!) : undefined,
       saturatedFatG:    (log.totals?.saturatedFatG ?? 0) > 0 ? Math.round(log.totals!.saturatedFatG!) : undefined,
       waterMl:          log.waterMl ?? 0,
+      paused: isPaused(pauses, d.id) || undefined,
       steps:            gf?.steps ?? undefined,
       weightKg:         fitness?.withings?.weightKg ?? gf?.weightKg ?? undefined,
       burned:           gf?.activeCaloriesBurned ?? undefined,
@@ -116,6 +117,7 @@ export async function GET(req: NextRequest) {
     if (weightKg || gf?.steps || gf?.activeMinutes || bp) {
       points.push({
         date,
+        paused:        isPaused(pauses, date) || undefined,
         calories:      0,
         proteinG:      0,
         carbsG:        0,

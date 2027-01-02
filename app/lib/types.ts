@@ -628,6 +628,7 @@ export interface DayTrendPoint {
   hungerDinner?:    number;
   hungerSnacks?:    number;
   alcoolUnits?:     number;  // sum of units from alcoolDrinks[]
+  paused?:       boolean; // jour de pause declare : hors moyennes
 }
 
 // ─── Health Vitals ────────────────────────────────────────────────────────────

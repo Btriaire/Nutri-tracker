@@ -662,6 +662,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
 
 
   const activityInsightData = useMemo(() => ({
+    date,
     sessions: (fitnessDay?.googleFit?.sessions ?? []).map((s) => ({
       name:        s.name,
       durationMin: s.durationMin,
@@ -679,7 +680,7 @@ export default function ActivityClient({ date: initialDate, fitnessDay: initialF
     activityPlan:  goals?.activityPlan
       ? { sessionsPerWeek: goals.activityPlan.sessionsPerWeek, weeklyKcalBurned: goals.activityPlan.weeklyKcalBurned }
       : undefined,
-  }), [activities.length, totalBurned, fitnessDay]);
+  }), [date, activities.length, totalBurned, fitnessDay]);
 
   return (
     <div className="relative min-h-screen" style={{ paddingBottom: "80px" }}>

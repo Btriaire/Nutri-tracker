@@ -46,7 +46,7 @@ export default function StepsClient({ points, stepsGoal }: Props) {
   const [rangeDays, setRangeDays] = useState<7 | 14 | 30>(30);
 
   const visible    = points.slice(-rangeDays);
-  const withSteps  = visible.filter((p) => p.steps > 0);
+  const withSteps  = visible.filter((p) => p.steps > 0 && !p.paused);
   const today      = visible[visible.length - 1];
   const todaySteps = today?.steps ?? 0;
   const prevSteps  = visible[visible.length - 2]?.steps ?? null;
@@ -63,12 +63,13 @@ export default function StepsClient({ points, stepsGoal }: Props) {
   let streak = 0;
   for (let i = points.length - 1; i >= 0; i--) {
     if (points[i].steps >= stepsGoal) streak++;
+    else if (points[i].paused) continue;
     else break;
   }
 
   // 7 vs previous 7
-  const last7  = points.slice(-7).filter((p) => p.steps > 0);
-  const prev7  = points.slice(-14, -7).filter((p) => p.steps > 0);
+  const last7  = points.slice(-7).filter((p) => p.steps > 0 && !p.paused);
+  const prev7  = points.slice(-14, -7).filter((p) => p.steps > 0 && !p.paused);
   const avg7   = last7.length  ? Math.round(last7.reduce((s, p) => s + p.steps, 0) / last7.length)  : null;
   const avgP7  = prev7.length  ? Math.round(prev7.reduce((s, p) => s + p.steps, 0) / prev7.length)  : null;
   const weekDelta = avg7 !== null && avgP7 !== null ? avg7 - avgP7 : null;

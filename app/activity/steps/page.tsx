@@ -6,7 +6,8 @@ import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { format, subDays } from "date-fns";
 import type { GoogleFitDay, UserProfile, WithingsActivityDay } from "@/app/lib/types";
 // WithingsActivityDay used for fallback steps/calories when Google Fit isn't connected
-import { applyResume } from "@/app/lib/pause";
+import { applyResume, isPaused } from "@/app/lib/pause";
+import { loadPauses } from "@/app/lib/pause-store";
 import { defaultGoals } from "@/app/lib/nutrition";
 import StepsClient from "./StepsClient";
 
@@ -16,6 +17,7 @@ export interface StepsPoint {
   activeMinutes:  number;
   activeCalories: number;
   distanceKm:     number | null;
+  paused?:        boolean;      // pause declaree : hors moyennes
 }
 
 export default async function StepsPage() {
@@ -28,6 +30,7 @@ export default async function StepsPage() {
   const dates: string[] = [];
   for (let i = 29; i >= 0; i--) dates.push(format(subDays(today, i), "yyyy-MM-dd"));
 
+  const pauses = await loadPauses(userId);
   const [profileSnap, ...snaps] = await Promise.all([
     db.doc(`users/${userId}`).get(),
     ...dates.map((d) => db.doc(`users/${userId}/fitnessData/${d}`).get()),
@@ -42,6 +45,7 @@ export default async function StepsPage() {
     const wa   = data?.withingsActivity;
     return {
       date:           dates[i],
+      paused:         isPaused(pauses, dates[i]),
       // Google Fit preferred; fallback to Withings activity tracker
       steps:          gf?.steps          ?? wa?.steps          ?? 0,
       activeMinutes:  gf?.activeMinutes  ?? (wa ? (wa.moderateMinutes ?? 0) + (wa.intenseMinutes ?? 0) : 0),

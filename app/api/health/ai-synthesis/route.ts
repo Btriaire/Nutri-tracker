@@ -1,6 +1,8 @@
 export const dynamic = "force-dynamic";
 
-import { isIsoDate } from "@/app/lib/pause";
+import { isIsoDate, applyResume } from "@/app/lib/pause";
+import { loadPauses } from "@/app/lib/pause-store";
+import { pauseContext } from "@/app/lib/pause-context";
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/app/lib/session";
 import { getAdminFirestore } from "@/app/lib/firebase-admin";
@@ -69,11 +71,12 @@ export async function POST(req: NextRequest) {
   const userId  = session.userId;
 
   // ── Fetch all data in parallel ─────────────────────────────────────────────
-  const [healthSnap, foodSnap, fitnessSnap, profileSnap] = await Promise.all([
+  const [healthSnap, foodSnap, fitnessSnap, profileSnap, pauses] = await Promise.all([
     db.doc(`users/${userId}/healthLog/${date}`).get(),
     db.doc(`users/${userId}/foodLog/${date}`).get(),
     db.doc(`users/${userId}/fitnessData/${date}`).get(),
     db.doc(`users/${userId}`).get(),
+    loadPauses(userId),
   ]);
 
   const health  = healthSnap.exists  ? (healthSnap.data()  as HealthEntry)  : null;
@@ -81,7 +84,7 @@ export async function POST(req: NextRequest) {
   const fitness = fitnessSnap.exists ? (fitnessSnap.data() as FitnessDay)   : null;
   const profile = profileSnap.exists ? (profileSnap.data() as UserProfile)  : null;
 
-  const goals  = profile?.goals ?? defaultGoals();
+  const goals  = applyResume(profile?.goals ?? defaultGoals(), profile?.resume, date);
   const age    = null; // age not stored in profile currently
   const gf     = fitness?.googleFit;
   const wi     = fitness?.withings;
@@ -175,7 +178,7 @@ ${nutritionLines.length ? nutritionLines.join("\n") : "Aucun aliment enregistré
 
 === ACTIVITÉ PHYSIQUE ===
 ${activityLines.length ? activityLines.join("\n") : "Aucune donnée d'activité"}
-`.trim();
+`.trim() + pauseContext(pauses, profile?.resume, date, date).prompt;
 
   // ── Call Groq ──────────────────────────────────────────────────────────────
   try {

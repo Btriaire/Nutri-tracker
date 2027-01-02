@@ -53,9 +53,12 @@ RÈGLES :
 function buildUserMessage(data: ReportData): string {
   const proposalLines = (data.proposals ?? []).map(p => `- ${p.text}`).join("\n");
   const lines: string[] = [];
-  lines.push(`Période : ${data.meta.from} au ${data.meta.to} (${data.meta.totalDays} jours)`);
+  let periodLine = `Période : ${data.meta.from} au ${data.meta.to} (${data.meta.totalDays} jours`;
+  if (data.meta.pausedDays > 0) periodLine += `, dont ${data.meta.pausedDays} en pause`;
+  periodLine += `)`;
+  lines.push(periodLine);
 
-  lines.push(`\n— Nutrition (${data.nutrition.daysLogged}/${data.meta.totalDays} jours loggés) —`);
+  lines.push(`\n— Nutrition (${data.nutrition.daysLogged}/${data.meta.totalDays - data.meta.pausedDays} jours loggés) —`);
   lines.push(`Calories moy: ${data.nutrition.avgCalories} kcal/j (objectif ${data.profile.goals.dailyCalories}, ${data.nutrition.pctCalGoal}%)`);
   lines.push(`Protéines: ${data.nutrition.avgProteinG}g, Glucides: ${data.nutrition.avgCarbsG}g, Lipides: ${data.nutrition.avgFatG}g, Fibres: ${data.nutrition.avgFiberG}g`);
   lines.push(`Eau: ${data.nutrition.avgWaterMl}mL/j (objectif ${data.profile.goals.waterMl}mL, ${data.nutrition.pctWaterGoal}%)`);
@@ -97,7 +100,7 @@ function buildUserMessage(data: ReportData): string {
     lines.push(`${data.health.symptomsTotal} occurrences. Top: ${data.health.topSymptoms.map(s => `${s.name} (${s.count}x)`).join(", ")}`);
   }
 
-  if (data.supplements.productsCount > 0) {
+  if (data.supplements.productsCount > 0 && data.meta.totalDays > data.meta.pausedDays) {
     lines.push(`\n— Suppléments (observance ${data.supplements.overallAdherencePct}%) —`);
     for (const p of data.supplements.perProduct) {
       lines.push(`${p.name}: ${p.adherencePct}% (${p.actualTotal}/${p.expectedTotal} prises, ${p.daysMissed}j manqués)`);
@@ -150,7 +153,7 @@ function buildUserMessage(data: ReportData): string {
   }
 
   if (proposalLines) lines.push(`\n— Propositions concrètes (quantités calculées sur tes aliments réels) —\n${proposalLines}`);
-  return lines.join("\n");
+  return lines.join("\n") + data.meta.pausePrompt;
 }
 
 export async function generateReportSynthesis(data: ReportData): Promise<ReportSynthesis | null> {

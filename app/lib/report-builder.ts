@@ -8,6 +8,7 @@ import { mealGlucoseResponses, computeDayStats, DEFAULT_GLUCOSE_TARGET } from "@
 import type { GlucoseDay, MealType } from "@/app/lib/types";
 import { loadPauses } from "@/app/lib/pause-store";
 import { isPaused } from "@/app/lib/pause";
+import { pauseContext } from "@/app/lib/pause-context";
 import { MICRONUTRIENT_DB, mergeCustomNutrients } from "@/app/lib/micronutrients";
 import { generateReportSynthesis, type ReportSynthesis } from "@/app/lib/report-synthesis";
 import type {
@@ -147,6 +148,9 @@ export interface ReportData {
     from:        string;
     to:          string;
     totalDays:   number;
+    pausedDays:  number;
+    pauseNote:   string;
+    pausePrompt: string;
     generatedAt: string;
   };
   profile: {
@@ -377,10 +381,11 @@ export async function buildReportData(userId: string, from: string, to: string):
     };
   });
 
-  const withData   = dailyActivity.filter(d => d.steps !== null || d.activeMin !== null);
-  const stepsArr   = dailyActivity.filter(d => d.steps   !== null).map(d => d.steps!);
-  const activeArr  = dailyActivity.filter(d => d.activeMin !== null).map(d => d.activeMin!);
-  const calBArr    = dailyActivity.filter(d => d.caloriesBurned !== null).map(d => d.caloriesBurned!);
+  const activeOnly = dailyActivity.filter(d => !isPaused(pauses, d.date));
+  const withData   = activeOnly.filter(d => d.steps !== null || d.activeMin !== null);
+  const stepsArr   = activeOnly.filter(d => d.steps   !== null).map(d => d.steps!);
+  const activeArr  = activeOnly.filter(d => d.activeMin !== null).map(d => d.activeMin!);
+  const calBArr    = activeOnly.filter(d => d.caloriesBurned !== null).map(d => d.caloriesBurned!);
   const sleepArr   = dailyActivity.filter(d => d.sleepMin !== null).map(d => d.sleepMin!);
 
   const avgSteps          = avg(stepsArr);
@@ -504,6 +509,8 @@ export async function buildReportData(userId: string, from: string, to: string):
   const fromMs     = new Date(from).getTime();
   const toMs       = new Date(to).getTime();
   const totalDays  = Math.round((toMs - fromMs) / msPerDay) + 1;
+  const pause = pauseContext(pauses, (profileSnap.data() as UserProfile | undefined)?.resume, from, to);
+  const countedDays = totalDays - pause.pausedDays;
 
   // ── Supplements adherence ─────────────────────────────────────────────────
   const FREQ_COUNT: Record<SupplementFrequency, number> = { once: 1, twice: 2, thrice: 3, four_times: 4 };
@@ -514,6 +521,7 @@ export async function buildReportData(userId: string, from: string, to: string):
   let totalIntakes = 0;
   for (const d of supplementLogsSnap.docs) {
     const log = d.data() as SupplementLog;
+    if (isPaused(pauses, log.date)) continue;
     for (const intake of log.intakes ?? []) {
       totalIntakes++;
       intakeCountByProduct.set(intake.supplementId, (intakeCountByProduct.get(intake.supplementId) ?? 0) + 1);
@@ -523,7 +531,7 @@ export async function buildReportData(userId: string, from: string, to: string):
   }
 
   const perProduct: SupplementAdherenceRow[] = supplementProducts.map(p => {
-    const expectedTotal = FREQ_COUNT[p.frequency] * totalDays;
+      const expectedTotal = FREQ_COUNT[p.frequency] * (countedDays - data.meta.pausedDays);
     const actualTotal   = intakeCountByProduct.get(p.id) ?? 0;
     const daysTaken      = intakeDaysByProduct.get(p.id)?.size ?? 0;
     return {
@@ -545,6 +553,7 @@ export async function buildReportData(userId: string, from: string, to: string):
   const micronutrientDaysSet = new Set<string>();
   for (const d of micronutrientLogsSnap.docs) {
     const log = d.data() as MicronutrientDay;
+    if (isPaused(pauses, log.date)) continue;
     if ((log.intakes ?? []).length) micronutrientDaysSet.add(log.date);
     for (const intake of log.intakes ?? []) {
       micronutrientTotals.set(intake.code, (micronutrientTotals.get(intake.code) ?? 0) + intake.amount);
@@ -552,7 +561,7 @@ export async function buildReportData(userId: string, from: string, to: string):
   }
   const perNutrient: MicronutrientRow[] = Array.from(micronutrientTotals.entries()).map(([code, total]) => {
     const info = MICRONUTRIENT_DB[code];
-    const avgPerDay = totalDays ? Math.round((total / totalDays) * 100) / 100 : 0;
+      const avgPerDay = (countedDays - data.meta.pausedDays) ? Math.round((total / countedDays) * 100) / 100 : 0;
     const rda = info?.recommendedDailyIntake ?? null;
     const pctRda = rda ? Math.round((avgPerDay / rda) * 100) : null;
     const status: MicronutrientRow["status"] =
@@ -644,6 +653,9 @@ export async function buildReportData(userId: string, from: string, to: string):
       from,
       to,
       totalDays,
+      pausedDays: pause.pausedDays,
+      pauseNote: pause.note,
+      pausePrompt: pause.prompt,
       generatedAt: new Date().toISOString(),
     },
     profile: {

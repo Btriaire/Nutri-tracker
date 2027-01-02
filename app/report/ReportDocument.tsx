@@ -377,6 +377,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
             {[
               { icon: "calendar", label: "Période analysée", value: `${fmtDate(data.meta.from)} → ${fmtDate(data.meta.to)}` },
               { icon: "chart-bar", label: "Durée",            value: `${data.meta.totalDays} jours calendaires` },
+              ...(data.meta.pausedDays > 0 ? [{ icon: "leaf", label: "Pause", value: `${data.meta.pausedDays} jour${data.meta.pausedDays === 1 ? '' : 's'} hors moyennes` }] : []),
               { icon: "tools-kitchen-2", label: "Jours enregistrés (nutrition)", value: `${data.nutrition.daysLogged} jours` },
               { icon: "run", label: "Jours avec activité",           value: `${data.activity.daysWithData} jours` },
               { icon: "ruler", label: "Relevés de mensurations",       value: data.measurements.entriesCount ? `${data.measurements.entriesCount}` : "—" },
@@ -511,7 +512,7 @@ export default function ReportDocument({ data }: { data: ReportData }) {
             {[
               { icon: "droplet", label: "Eau / jour",     val: data.nutrition.avgWaterMl,  goal: data.profile.goals.waterMl,   unit: " mL",  color: "var(--fat)" },
               { icon: "leaf", label: "Fibres / jour",  val: data.nutrition.avgFiberG,   goal: data.profile.goals.fiberGrams, unit: " g",  color: "var(--fiber)" },
-              { icon: "calendar", label: "Jours loggés",   val: data.nutrition.daysLogged,  goal: data.meta.totalDays,          unit: " j",  color: "var(--calories)" },
+              { icon: "calendar", label: "Jours loggés",   val: data.nutrition.daysLogged,  goal: data.meta.totalDays - data.meta.pausedDays,          unit: " j",  color: "var(--calories)" },
             ].map(({ icon, label, val, goal, unit, color }) => (
               <div key={label} className="flex items-center justify-between px-3 py-2 rounded-xl"
                 style={{ background: "var(--layer-1)", border: "1px solid var(--border)" }}>
@@ -1383,6 +1384,11 @@ export default function ReportDocument({ data }: { data: ReportData }) {
           <p className="text-[12px] leading-relaxed mb-4" style={{ color: "var(--text-secondary)" }}>
             {data.reportSynthesis.resume}
           </p>
+          {data.meta.pauseNote && (
+            <p className="text-[12px] leading-relaxed mb-4" style={{ color: "var(--text-primary)" }}>
+              {data.meta.pauseNote}
+            </p>
+          )}
 
           <div className="space-y-2 mb-4">
             <div className="flex items-start gap-2.5 px-3 py-2.5 rounded-xl"

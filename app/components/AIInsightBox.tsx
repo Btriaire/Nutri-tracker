@@ -3,7 +3,7 @@
 import Glyph from "@/app/components/Glyph";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { IconSparkles, IconRefresh, IconChevronDown, IconChevronUp } from "@tabler/icons-react";
+import { IconSparkles, IconRefresh, IconChevronDown, IconChevronUp, IconLeaf } from "@tabler/icons-react";
 
 interface Props {
   type:       "journal" | "dashboard" | "activity" | "progress" | "micronutrients";
@@ -20,6 +20,7 @@ export default function AIInsightBox({ type, data, label, delay = 600, autoLoad 
   const [error,     setError]     = useState(false);
   const [launched,  setLaunched]  = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [pauseNote, setPauseNote] = useState("");
   const didLoad = useRef(false);
 
   const load = useCallback(async () => {
@@ -33,8 +34,9 @@ export default function AIInsightBox({ type, data, label, delay = 600, autoLoad 
         body:    JSON.stringify({ type, data: { ...data, _hourOfDay: new Date().getHours() } }),
       });
       if (!res.ok) throw new Error("API error");
-      const json = await res.json() as { insight: string };
+      const json = await res.json() as { insight: string; pauseNote: string };
       setText(json.insight ?? "");
+      setPauseNote(json.pauseNote ?? "");
     } catch {
       setError(true);
     } finally {
@@ -238,6 +240,12 @@ export default function AIInsightBox({ type, data, label, delay = 600, autoLoad 
               {loading && (
                 <span className="inline-block w-2 h-2 rounded-full ml-1 animate-pulse"
                   style={{ background: "var(--protein)", verticalAlign: "middle" }} />
+              )}
+              {pauseNote && (
+                <p className="text-[12px] leading-relaxed mt-2 flex items-start gap-1.5" style={{ color: "var(--text-secondary)" }}>
+                  <IconLeaf size={13} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: "var(--fiber)" }} />
+                  {pauseNote}
+                </p>
               )}
             </motion.div>
           )}

@@ -65,6 +65,8 @@ export default function SupplementsProgressSection() {
   const adherenceByDate = new Map((data?.adherence ?? []).map(a => [a.date, new Set(a.taken)]));
   const micronutrientSeries = data?.micronutrientSeries ?? {};
   const trackedCodes = Object.keys(micronutrientSeries) as MicronutrientCode[];
+  const paused = new Set(data?.pausedDates ?? []);
+  const activeDates = dateRange.filter(d => !paused.has(d));
 
   const aiNutrients = trackedCodes
     .map(code => {
@@ -111,11 +113,16 @@ export default function SupplementsProgressSection() {
         </p>
       ) : (
         <div className="space-y-3 mb-5">
+          {paused.size > 0 && (
+            <p className="text-[12px] mb-3" style={{ color: "var(--text-secondary)" }}>
+              {paused.size} jour{paused.size > 1 ? "s" : ""} de pause non compté{paused.size > 1 ? "s" : ""} dans la régularité.
+            </p>
+          )}
           {products.map(product => {
             const expectedPerDay = FREQUENCY_PER_DAY[product.frequency] ?? 1;
-            const daysTaken = dateRange.filter(d => adherenceByDate.get(d)?.has(product.id)).length;
-            const pct = Math.round((daysTaken / days) * 100);
-            const color = pct >= 80 ? "var(--fiber)" : pct >= 50 ? "var(--carbs)" : "var(--danger)";
+            const daysTaken = activeDates.filter(d => adherenceByDate.get(d)?.has(product.id)).length;
+            const pct = activeDates.length ? Math.round((daysTaken / activeDates.length) * 100) : 0;
+            const color = activeDates.length === 0 ? "var(--text-muted)" : (pct >= 80 ? "var(--fiber)" : pct >= 50 ? "var(--carbs)" : "var(--danger)");
 
             return (
               <div key={product.id}>
@@ -124,22 +131,24 @@ export default function SupplementsProgressSection() {
                     {product.name}
                   </span>
                   <span className="text-[12px] font-bold tabular-nums" style={{ color }}>
-                    {daysTaken}/{days}j ({pct}%)
+                    {activeDates.length === 0 ? "en pause" : `${daysTaken}/${activeDates.length}j (${pct}%)`}
                   </span>
                 </div>
                 {/* Mini habit-tracker dot grid */}
                 <div className="flex gap-1 flex-wrap">
                   {dateRange.map(d => {
                     const taken = adherenceByDate.get(d)?.has(product.id) ?? false;
+                    const isPausedDay = paused.has(d);
                     return (
                       <div
                         key={d}
-                        title={d}
+                        title={isPausedDay ? `${d} (pause)` : d}
                         className="rounded-sm"
                         style={{
                           width: days > 14 ? 6 : 10,
                           height: days > 14 ? 6 : 10,
-                          background: taken ? color : "var(--layer-2)",
+                          background: taken ? color : (isPausedDay ? "transparent" : "var(--layer-2)"),
+                          border: isPausedDay && !taken ? "1px dashed var(--border-strong)" : "none",
                         }}
                       />
                     );

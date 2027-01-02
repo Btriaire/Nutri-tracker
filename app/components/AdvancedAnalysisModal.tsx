@@ -4,7 +4,7 @@ import Glyph from "@/app/components/Glyph";
 import { parseAnalysis } from "@/app/lib/parse-analysis";
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { IconX, IconLoader2, IconBrain, IconFlame, IconScale, IconRun, IconMoon, IconHeart } from "@tabler/icons-react";
+import { IconX, IconLoader2, IconBrain, IconFlame, IconScale, IconRun, IconMoon, IconHeart, IconLeaf } from "@tabler/icons-react";
 
 type Period = "7d" | "1m" | "3m";
 
@@ -70,7 +70,7 @@ function StatRow({ icon, label, value, unit, color }: {
 export default function AdvancedAnalysisModal({ open, onClose }: Props) {
   const [period,   setPeriod]   = useState<Period>("1m");
   const [loading,  setLoading]  = useState(false);
-  const [result,   setResult]   = useState<{ text: string; data: AnalysisData; periodLabel: string } | null>(null);
+  const [result,   setResult]   = useState<{ text: string; data: AnalysisData; periodLabel: string; pauseNote?: string } | null>(null);
   const [error,    setError]    = useState<string | null>(null);
 
   const run = useCallback(async (p: Period) => {
@@ -80,7 +80,7 @@ export default function AdvancedAnalysisModal({ open, onClose }: Props) {
     try {
       const res = await fetch(`/api/ai/advanced-analysis?period=${p}`);
       if (!res.ok) { setError("Erreur serveur"); return; }
-      const json = await res.json() as { text: string; data: AnalysisData; periodLabel: string };
+      const json = await res.json() as { text: string; data: AnalysisData; periodLabel: string; pauseNote?: string };
       setResult(json);
     } catch {
       setError("Impossible de générer l'analyse");
@@ -207,7 +207,13 @@ export default function AdvancedAnalysisModal({ open, onClose }: Props) {
                 Analyse sur les {result.periodLabel} · {d.logDays} jours de nutrition · {d.fitDays} jours fitness
               </p>
 
-              {/* Stats grid */}
+              {result?.pauseNote && (
+  <p className="text-[12px] leading-relaxed flex items-start gap-1.5" style={{ color: "var(--text-secondary)" }}>
+    <IconLeaf size={13} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: "var(--fiber)" }} />
+    {result.pauseNote}
+  </p>
+)}
+{/* Stats grid */}
               <div className="glass p-4 rounded-2xl space-y-0">
                 <p className="text-[12px] font-semibold mb-2 uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
                   Données brutes

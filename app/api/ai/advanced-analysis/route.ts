@@ -6,9 +6,10 @@ import { getAdminFirestore } from "@/app/lib/firebase-admin";
 import { FieldPath } from "firebase-admin/firestore";
 import { format, subDays, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
-import type { DayLog, FitnessDay, HealthEntry, ManualActivity } from "@/app/lib/types";
+import type { DayLog, FitnessDay, HealthEntry, ManualActivity, UserProfile } from "@/app/lib/types";
 import { loadPauses } from "@/app/lib/pause-store";
 import { isPaused } from "@/app/lib/pause";
+import { pauseContext } from "@/app/lib/pause-context";
 import { GROQ_TEXT_MODEL } from "@/app/lib/groq";
 
 const USER    = "owner";
@@ -38,7 +39,7 @@ export async function GET(req: NextRequest) {
 
   const db = getAdminFirestore();
 
-  const [logSnap, fitnessSnap, healthSnap, actSnap, pauses] = await Promise.all([
+  const [logSnap, fitnessSnap, healthSnap, actSnap, pauses, profileSnap] = await Promise.all([
     db.collection(`users/${USER}/foodLog`)
       .where(FieldPath.documentId(), ">=", from)
       .where(FieldPath.documentId(), "<=", today)
@@ -56,7 +57,10 @@ export async function GET(req: NextRequest) {
       .where("date", "<=", today)
       .get(),
     loadPauses(USER),
+    db.doc(`users/${USER}`).get(),
   ]);
+
+  const pause = pauseContext(pauses, (profileSnap.data() as UserProfile | undefined)?.resume, from, today);
 
   // ── Nutrition aggregation ──────────────────────────────────────────────────
   const calArr: number[] = [], protArr: number[] = [], carbArr: number[] = [],
@@ -83,12 +87,13 @@ export async function GET(req: NextRequest) {
     const fd = d.data() as FitnessDay;
     const w  = fd.withings?.weightKg ?? fd.googleFit?.weightKg;
     const gf = fd.googleFit;
+    const off = isPaused(pauses, d.id); // jour de pause : hors moyennes d activite
     if (w) weightArr.push(w);
-    if (gf?.steps)               stepsArr.push(gf.steps);
+    if (!off && gf?.steps)               stepsArr.push(gf.steps);
     if (gf?.sleepMinutes)        sleepArr.push(gf.sleepMinutes);
     if (gf?.heartRateAvg)        hrArr.push(gf.heartRateAvg);
-    if (gf?.activeCaloriesBurned) burnedArr.push(gf.activeCaloriesBurned);
-    if (gf?.activeMinutes)       activeMinArr.push(gf.activeMinutes);
+    if (!off && gf?.activeCaloriesBurned) burnedArr.push(gf.activeCaloriesBurned);
+    if (!off && gf?.activeMinutes)       activeMinArr.push(gf.activeMinutes);
   }
 
   // ── Blood pressure ─────────────────────────────────────────────────────────
@@ -160,7 +165,7 @@ SOMMEIL
 
 CARDIO & SANTÉ
 - FC repos moy. : ${avg(hrArr) ?? "—"} bpm
-- PA moy. : ${avgBpSys ? `${avgBpSys}/${avgBpDia} mmHg` : "—"} (${bpReadings.length} mesures)`;
+- PA moy. : ${avgBpSys ? `${avgBpSys}/${avgBpDia} mmHg` : "—"} (${bpReadings.length} mesures)${pause.prompt}`;
 
   const systemPrompt = `Tu es un expert en santé holistique, nutrition, sport et bien-être. On te donne un bilan complet sur ${periodLabel}.
 
@@ -208,6 +213,7 @@ Réponds en français. Maximum 300 mots.`;
       text,
       period,
       periodLabel,
+      pauseNote: pause.note,
       data: {
         logDays,
         fitDays,
