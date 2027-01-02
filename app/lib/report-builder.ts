@@ -531,7 +531,7 @@ export async function buildReportData(userId: string, from: string, to: string):
   }
 
   const perProduct: SupplementAdherenceRow[] = supplementProducts.map(p => {
-      const expectedTotal = FREQ_COUNT[p.frequency] * (countedDays - data.meta.pausedDays);
+    const expectedTotal = FREQ_COUNT[p.frequency] * countedDays;
     const actualTotal   = intakeCountByProduct.get(p.id) ?? 0;
     const daysTaken      = intakeDaysByProduct.get(p.id)?.size ?? 0;
     return {
@@ -541,7 +541,7 @@ export async function buildReportData(userId: string, from: string, to: string):
       expectedTotal,
       actualTotal,
       adherencePct: expectedTotal ? Math.min(100, Math.round(actualTotal / expectedTotal * 100)) : 0,
-      daysMissed: Math.max(0, totalDays - daysTaken),
+      daysMissed: Math.max(0, countedDays - daysTaken),
     };
   });
   const overallAdherencePct = perProduct.length
@@ -561,7 +561,7 @@ export async function buildReportData(userId: string, from: string, to: string):
   }
   const perNutrient: MicronutrientRow[] = Array.from(micronutrientTotals.entries()).map(([code, total]) => {
     const info = MICRONUTRIENT_DB[code];
-      const avgPerDay = (countedDays - data.meta.pausedDays) ? Math.round((total / countedDays) * 100) / 100 : 0;
+    const avgPerDay = countedDays ? Math.round((total / countedDays) * 100) / 100 : 0;
     const rda = info?.recommendedDailyIntake ?? null;
     const pctRda = rda ? Math.round((avgPerDay / rda) * 100) : null;
     const status: MicronutrientRow["status"] =

@@ -78,7 +78,8 @@ export async function POST(req: NextRequest) {
     });
     try {
       const page = await browser.newPage();
-      await page.goto(printUrl, { waitUntil: "networkidle0", timeout: 45000 });
+      const res = await page.goto(printUrl, { waitUntil: "networkidle0", timeout: 45000 });
+      if (!res?.ok()) throw new Error(`Page du rapport en erreur (${res?.status() ?? "sans reponse"})`);
       const uint8 = await page.pdf({ format: "A4", printBackground: true });
       pdfBuffer = Buffer.from(uint8);
     } finally {
